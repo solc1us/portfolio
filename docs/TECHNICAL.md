@@ -115,7 +115,7 @@ Reinspect manifest and use existing commands. If missing, add useful local scrip
 
 ```bash
 npm ci
-npm pkg set 'scripts.check=astro check'
+npm pkg set 'scripts.check=astro check && svelte-check'
 npm pkg set 'scripts.format=prettier --write src'
 npm pkg set 'scripts.format:check=prettier --check src'
 npm run check
@@ -123,7 +123,7 @@ npm run build
 npm run dev
 ```
 
-Add `svelte-check` once Svelte islands exist. Configure Prettier Astro/Svelte plugins and overrides as needed; avoid reformatting vendored `.agents` skills or lockfiles unintentionally. If a script fails due to version/tooling, diagnose and report before changing dependencies. Do not treat a command proposal as tested. Use repo's documented Astro background commands only after confirming installed CLI support; normal dev script is fallback. Use Playwright CLI skill and available Chromium for interactive checks/screenshots. No need for a separate comprehensive automated test framework unless repeated state defects warrant it.
+Configure Prettier Astro/Svelte plugins and overrides as needed; avoid reformatting vendored `.agents` skills or lockfiles unintentionally. If a script fails due to version/tooling, diagnose and report before changing dependencies. Do not treat a command proposal as tested. Use repo's documented Astro background commands only after confirming installed CLI support; normal dev script is fallback. Use Playwright CLI skill and available Chromium for interactive checks/screenshots. No need for a separate comprehensive automated test framework unless repeated state defects warrant it.
 
 Skills: read applicable local `.agents/skills/*/SKILL.md` and framework docs for the current task. frontend-design for composition; relevant gsap-* for motion; playwright-cli for browser feedback; web-design-guidelines for final usability. Skills are supplementary, not authority to override portfolio decisions or execute unrelated actions. Do not install new skills/packages without a concrete need and owner approval.
 

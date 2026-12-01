@@ -1,5 +1,6 @@
 ---
 import CaseStudyLayout from "../../layouts/CaseStudyLayout.astro";
+import DeepReadStudy from "../../components/DeepReadStudy.astro";
 import { projects } from "../../content/projects";
 
 export function getStaticPaths() {
@@ -12,28 +13,34 @@ export function getStaticPaths() {
 const { project } = Astro.props;
 ---
 
-<CaseStudyLayout {...project}>
-  {project.views.length > 0 && (
-    <section aria-labelledby="evidence-heading">
-      <h2 id="evidence-heading">Evidence</h2>
-      {project.views.map((view) => (
-        <div class="evidence-view">
-          <h3>
-            {view.label}
-            {view.state === "simplified" && " (simplified)"}
-          </h3>
-          <p>{view.description}</p>
-        </div>
-      ))}
-    </section>
-  )}
-  {project.vision && (
-    <section aria-labelledby="vision-heading">
-      <h2 id="vision-heading">Product vision</h2>
-      <p>{project.vision}</p>
-    </section>
-  )}
-</CaseStudyLayout>
+{project.slug === "deepread" ? (
+  <DeepReadStudy {project} />
+) : (
+  <CaseStudyLayout {...project}>
+    {project.views.length > 0 && (
+      <section aria-labelledby="evidence-heading">
+        <h2 id="evidence-heading">
+          {project.slug === "resora" ? "Delivery workflow" : "Project details"}
+        </h2>
+        {project.views.map((view) => (
+          <div class="evidence-view">
+            <h3>
+              {view.label}
+              {view.state === "simplified" && " (simplified)"}
+            </h3>
+            <p>{view.description}</p>
+          </div>
+        ))}
+      </section>
+    )}
+    {project.vision && (
+      <section aria-labelledby="vision-heading">
+        <h2 id="vision-heading">Product vision</h2>
+        <p>{project.vision}</p>
+      </section>
+    )}
+  </CaseStudyLayout>
+)}
 
 <style>
   h2 {

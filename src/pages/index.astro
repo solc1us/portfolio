@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import StudioEntrance from "../components/StudioEntrance.astro";
+import WorkArchive from "../islands/WorkArchive.svelte";
 import { contactLinks, experience, profile } from "../content/profile";
 import { projectPath, projects } from "../content/projects";
 ---
@@ -8,41 +10,8 @@ import { projectPath, projects } from "../content/projects";
   title={`${profile.name} | ${profile.title}`}
   description={profile.tagline}
 >
-  <section class="entrance" aria-labelledby="name">
-    <h1 id="name" class="display">
-      {profile.name}
-    </h1>
-    <div class="editorial-grid identity">
-      <p class="role">{profile.title}</p>
-      <div class="measure">
-        <p class="tagline">{profile.tagline}</p>
-        <p class="introduction">{profile.introduction}</p>
-        <a class="inline-action" href="#work">
-          View selected work
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <section
-    id="work"
-    class="editorial-grid editorial-section"
-    aria-labelledby="work-heading"
-  >
-    <h2 id="work-heading">Selected Work</h2>
-    <ol class="index" role="list">
-      {projects.map((project) => (
-        <li class="entry">
-          <h3>
-            <a href={projectPath(project.slug)}>{project.title}</a>
-          </h3>
-          <p class="status">{project.status}</p>
-          <p class="measure summary">{project.summary}</p>
-          <p class="entry-meta">{project.role}</p>
-        </li>
-      ))}
-    </ol>
-  </section>
+  <StudioEntrance />
+  <WorkArchive {projects} client:load />
 
   <section
     id="practice"
@@ -100,37 +69,10 @@ import { projectPath, projects } from "../content/projects";
 </BaseLayout>
 
 <style>
-  .entrance {
-    padding-block: var(--section-space);
-  }
-
-  .identity {
-    margin-block-start: clamp(1.25rem, 3vw, 2.5rem);
-  }
-
-  .role,
-  .tagline {
-    font-size: var(--type-lead);
-    font-weight: 600;
-  }
-
-  .role {
-    color: var(--color-accent);
-  }
-
-  .introduction {
-    margin-block-start: 0.75rem;
-    color: var(--color-muted);
-  }
-
   .inline-action {
     display: inline-flex;
     align-items: center;
     min-block-size: 2.75rem;
-  }
-
-  .identity .inline-action {
-    margin-block-start: 0.75rem;
   }
 
   .editorial-section {
@@ -162,23 +104,8 @@ import { projectPath, projects } from "../content/projects";
     padding-block-start: 1.5rem;
   }
 
-  .entry h3 a {
-    display: inline-flex;
-    align-items: center;
-    min-block-size: 2.75rem;
-  }
-
-  .status {
-    color: var(--color-accent);
-    font-size: var(--type-small);
-  }
-
   .entry-meta {
     color: var(--color-muted);
     font-size: var(--type-small);
-  }
-
-  .summary {
-    margin-block: 0.75rem 0.5rem;
   }
 </style>

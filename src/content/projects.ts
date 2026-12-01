@@ -11,9 +11,11 @@ type EvidenceView = {
   description: string;
 };
 
-type Project = {
+export type Project = {
   slug: string;
   title: string;
+  shortTitle?: string;
+  accent: string;
   subtitle: string;
   role: string;
   status: string;
@@ -26,6 +28,7 @@ export const projects: readonly Project[] = [
   {
     slug: "resora",
     title: "RESORA",
+    accent: "#a9c1a3",
     subtitle: "Dormitory management platform",
     role: "Project Manager & Engineering Contributor",
     status: "Operational · Active development",
@@ -44,6 +47,8 @@ export const projects: readonly Project[] = [
   {
     slug: "alumni-attendance",
     title: "Alumni Event & Attendance System",
+    shortTitle: "Alumni Attendance",
+    accent: "#a0b9ce",
     subtitle: "QR-based event attendance and alumni engagement",
     role: "Software Developer (collaborative project)",
     status: "Used at real events (owner-reported)",
@@ -54,6 +59,7 @@ export const projects: readonly Project[] = [
   {
     slug: "deepread",
     title: "DeepRead",
+    accent: "#d1ba95",
     subtitle: "Academic reading and paper discovery",
     role: "Independent Software Engineer",
     status: "V1 deployed · Further development possible",
@@ -79,6 +85,7 @@ export const projects: readonly Project[] = [
   {
     slug: "solyn",
     title: "Solyn",
+    accent: "#b6a9d4",
     subtitle: "AI-powered personal work management assistant",
     role: "Product Creator & Software Engineer",
     status: "In development · Not released",
@@ -91,6 +98,7 @@ export const projects: readonly Project[] = [
   {
     slug: "fall-detection",
     title: "Fall Detection",
+    accent: "#caa49b",
     subtitle: "Assistive technology research for elderly care",
     role: "Business Analyst & Engineering Contributor",
     status: "Research stage",

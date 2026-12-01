@@ -1,0 +1,624 @@
+---
+import { profile } from "../content/profile";
+
+// The same oblique projection is used for every floor, seam and datum.
+type Point = [number, number];
+const project = ([x, y]: Point, z = 0): Point => [
+  270 + (x - y) * 13,
+  326 + (x + y) * 5.4 - z,
+];
+const path = (points: Point[], z = 0, close = false) =>
+  points.map((p, i) => `${i ? "L" : "M"}${project(p, z).join(" ")}`).join(" ") +
+  (close ? "Z" : "");
+const plate = (outline: Point[], z: number, depth: number) => ({
+  top: path(outline, z, true),
+  faces: outline.flatMap((a, i) => {
+    const b = outline[(i + 1) % outline.length];
+    const [ax, ay] = project(a, z);
+    const [bx, by] = project(b, z);
+    return bx < ax
+      ? [`M${ax} ${ay}L${bx} ${by}v${depth}L${ax} ${ay + depth}Z`]
+      : [];
+  }),
+});
+const foundation = plate(
+  [
+    [0, 0],
+    [23, 0],
+    [23, 13],
+    [15, 13],
+    [15, 16],
+    [0, 16],
+  ],
+  14,
+  11,
+);
+const lower = plate(
+  [
+    [2, 2],
+    [23, 2],
+    [23, 8],
+    [14, 8],
+    [14, 13],
+    [2, 13],
+  ],
+  85,
+  20,
+);
+const middle = plate(
+  [
+    [3, 2],
+    [20, 2],
+    [20, 10],
+    [11, 10],
+    [11, 14],
+    [3, 14],
+  ],
+  163,
+  28,
+);
+const aperture = path(
+  [
+    [13, 6],
+    [18, 6],
+    [18, 9],
+    [13, 9],
+  ],
+  163,
+  true,
+);
+const upper = plate(
+  [
+    [4, 1],
+    [18, 1],
+    [18, 6],
+    [13, 6],
+    [13, 11],
+    [4, 11],
+  ],
+  241,
+  29,
+);
+const risers: Point[] = [
+  [4, 3],
+  [17, 3],
+  [17, 6],
+  [7, 10],
+  [10, 9],
+];
+const [firstName, ...lastName] = profile.name.split(" ");
+---
+
+<section class="entrance" aria-labelledby="name">
+  <div class="identity">
+    <p class="profession">{profile.title}</p>
+    <h1 id="name">
+      <span>{firstName}</span>{" "}
+      <span>
+        {lastName.join(" ")}
+        <span class="point" aria-hidden="true">
+          .
+        </span>
+      </span>
+    </h1>
+    <p class="positioning">{profile.tagline}</p>
+    <a class="work-link" href="#work">
+      View selected work
+      <svg aria-hidden="true" viewBox="0 0 20 20" fill="none">
+        <path
+          d="M10 3v13m-5-5 5 5 5-5"
+          stroke="currentColor"
+          stroke-width="1.5"
+        />
+      </svg>
+    </a>
+  </div>
+  <studio-section class="section-drawing" aria-hidden="true">
+    <svg viewBox="0 42 630 498" fill="none">
+      <defs>
+        <pattern
+          id="section-hatch"
+          width="5"
+          height="5"
+          patternUnits="userSpaceOnUse"
+          patternTransform="rotate(36)"
+        >
+          <path d="M0 0v5" stroke="#c4d0a4" stroke-width="1.25" opacity=".37" />
+        </pattern>
+      </defs>
+      <g class="datums" data-datum>
+        <path d="M18 424H598M512 54v380M78 82v352M18 82h146M486 111h113M578 109v303" />
+        <path d="M72 82h12m-6-6v12m428 23h12m-6-6v12M72 424h12m-6-6v12m428-6h12m-6-6v12M572 111h12m-12 301h12" />
+        <path
+          class="guide"
+          d="M78 306h68m-68 63h83m351-194h66m-66 68h66m-66 70h66m-66 55h66"
+        />
+      </g>
+      <g data-depth="0.12">
+        <g data-plate>
+          {foundation.faces.map((d) => (
+            <path class="foot-face" d={d} />
+          ))}
+          <path class="foot" d={foundation.top} />
+          {[3, 6, 9, 12, 15, 18, 21].map((x) => (
+            <path
+              class="floor-line"
+              d={path(
+                [
+                  [x, 0],
+                  [x, x < 15 ? 16 : 13],
+                ],
+                14,
+              )}
+            />
+          ))}
+          {[3, 6, 9, 12].map((y) => (
+            <path
+              class="floor-line"
+              d={path(
+                [
+                  [0, y],
+                  [23, y],
+                ],
+                14,
+              )}
+            />
+          ))}
+        </g>
+      </g>
+      <g data-datum class="risers">
+        {risers.map((p) => (
+          <path d={`${path([p], 22)}V${project(p, 249)[1]}`} />
+        ))}
+      </g>
+      <g data-depth="0.35">
+        <g data-plate>
+          {lower.faces.map((d) => (
+            <path class="lower-face" d={d} />
+          ))}
+          <path class="lower" d={lower.top} />
+          {[4, 6, 8, 10, 12, 15, 17, 19, 21].map((x) => (
+            <path
+              class="floor-line"
+              d={path(
+                [
+                  [x, 2],
+                  [x, x < 14 ? 13 : 8],
+                ],
+                85,
+              )}
+            />
+          ))}
+          <path
+            class="accent-stroke"
+            d={path(
+              [
+                [14, 13],
+                [2, 13],
+                [2, 9],
+              ],
+              85,
+            )}
+          />
+        </g>
+      </g>
+      <g data-depth="0.66">
+        <g data-plate>
+          {middle.faces.map((d) => (
+            <path class="middle-face" d={d} />
+          ))}
+          <path
+            class="middle"
+            d={`${middle.top} ${aperture}`}
+            fill-rule="evenodd"
+          />
+          <path class="cut-edge" d={aperture} />
+          <path
+            d={path(
+              [
+                [3, 10],
+                [11, 10],
+                [11, 14],
+                [3, 14],
+              ],
+              163,
+              true,
+            )}
+            fill="url(#section-hatch)"
+          />
+          <path
+            class="seam"
+            d={path(
+              [
+                [3, 10],
+                [20, 10],
+              ],
+              163,
+            )}
+          />
+          <path
+            class="seam"
+            d={path(
+              [
+                [11, 2],
+                [11, 14],
+              ],
+              163,
+            )}
+          />
+          <path
+            class="accent-stroke"
+            d={path(
+              [
+                [20, 10],
+                [11, 10],
+                [11, 14],
+                [3, 14],
+              ],
+              163,
+            )}
+          />
+        </g>
+      </g>
+      <g data-depth="1">
+        <g data-plate>
+          {upper.faces.map((d) => (
+            <path class="upper-face" d={d} />
+          ))}
+          <path class="upper" d={upper.top} />
+          <path
+            class="insert"
+            d={path(
+              [
+                [4, 1],
+                [18, 1],
+                [18, 6],
+                [13, 6],
+                [13, 4],
+                [4, 4],
+              ],
+              241,
+              true,
+            )}
+          />
+          <path
+            d={path(
+              [
+                [4, 7],
+                [13, 7],
+                [13, 11],
+                [4, 11],
+              ],
+              241,
+              true,
+            )}
+            fill="url(#section-hatch)"
+          />
+          <path
+            class="seam"
+            d={path(
+              [
+                [8, 4],
+                [8, 11],
+              ],
+              241,
+            )}
+          />
+          <path
+            class="accent-stroke"
+            d={path(
+              [
+                [13, 11],
+                [4, 11],
+                [4, 7],
+              ],
+              241,
+            )}
+          />
+        </g>
+      </g>
+      <g data-datum class="marks">
+        <path d="M469 128h51l20-18h35M115 280H57l-19 21H18M352 390h123l29 25h72" />
+        <circle cx="469" cy="128" r="3" />
+        <circle cx="115" cy="280" r="3" />
+        <circle cx="352" cy="390" r="3" />
+      </g>
+    </svg>
+    <div class="figure-caption">
+      <span>Fig. 01</span>
+      <span>Exploded section</span>
+      <span>A—A</span>
+    </div>
+  </studio-section>
+</section>
+
+<script>
+  import { gsap } from "gsap";
+
+  class StudioSection extends HTMLElement {
+    #motion?: gsap.MatchMedia;
+    #formed = false;
+
+    connectedCallback() {
+      const motion = (this.#motion = gsap.matchMedia());
+      motion.add("(prefers-reduced-motion: no-preference)", () => {
+        const bounds = this.getBoundingClientRect();
+        if (
+          this.#formed ||
+          bounds.bottom <= 0 ||
+          bounds.top >= innerHeight ||
+          document.hidden
+        )
+          return;
+        this.#formed = true;
+        gsap
+          .timeline({ defaults: { ease: "power3.out" } })
+          .from(
+            this.querySelectorAll("[data-datum]"),
+            { opacity: 0.25, duration: 0.48 },
+            0,
+          )
+          .from(
+            this.querySelectorAll("[data-plate]"),
+            {
+              y: (i: number) => 14 + i * 16,
+              opacity: 0.28,
+              duration: 0.56,
+              stagger: 0.075,
+            },
+            0.04,
+          );
+      });
+      motion.add(
+        "(min-width: 56rem) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
+        () => {
+          const events = new AbortController();
+          const options = { signal: events.signal, passive: true };
+          const layers = Array.from(
+            this.querySelectorAll<SVGGElement>("[data-depth]"),
+            (layer) => ({
+              depth: Number(layer.dataset.depth),
+              x: gsap.quickTo(layer, "x", {
+                duration: 0.42,
+                ease: "power3.out",
+              }),
+              y: gsap.quickTo(layer, "y", {
+                duration: 0.42,
+                ease: "power3.out",
+              }),
+            }),
+          );
+          let box: DOMRect | undefined;
+          let entryScroll = 0;
+          const rest = () => {
+            box = undefined;
+            layers.forEach(({ x, y }) => {
+              x(0);
+              y(0);
+            });
+          };
+          const reset = () => {
+            rest();
+            layers.forEach(({ x, y }) => {
+              x.tween.progress(1);
+              y.tween.progress(1);
+            });
+          };
+          this.addEventListener(
+            "pointermove",
+            (event) => {
+              if (event.pointerType === "touch" || document.hidden) return;
+              if (!box) {
+                box = this.getBoundingClientRect();
+                entryScroll = scrollY;
+              }
+              const dx = gsap.utils.clamp(
+                -1,
+                1,
+                (2 * (event.clientX - box.left)) / box.width - 1,
+              );
+              const dy = gsap.utils.clamp(
+                -1,
+                1,
+                (2 * (event.clientY - box.top + scrollY - entryScroll)) /
+                  box.height -
+                  1,
+              );
+              layers.forEach(({ depth, x, y }) => {
+                x(dx * depth * 11);
+                y(dy * depth * 9);
+              });
+            },
+            options,
+          );
+          this.addEventListener("pointerleave", rest, options);
+          window.addEventListener("resize", rest, options);
+          window.addEventListener("blur", reset, options);
+          document.addEventListener("visibilitychange", reset, options);
+          const observer = new IntersectionObserver(([entry]) => {
+            if (!entry.isIntersecting) reset();
+          });
+          observer.observe(this);
+          return () => {
+            events.abort();
+            observer.disconnect();
+          };
+        },
+      );
+    }
+
+    disconnectedCallback() {
+      this.#motion?.revert();
+    }
+  }
+
+  if (!customElements.get("studio-section"))
+    customElements.define("studio-section", StudioSection);
+</script>
+
+<style>
+  .entrance {
+    display: grid;
+    align-items: center;
+    gap: 1.5rem;
+    padding-block: clamp(2.75rem, 4.25vw, 4.6rem) 2rem;
+  }
+  .identity {
+    align-self: center;
+  }
+  .profession {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    color: var(--color-accent);
+    font-family: var(--font-detail);
+    font-size: clamp(0.8rem, 0.65rem + 0.55vw, 1rem);
+    margin-block-end: 1.25rem;
+  }
+  .profession::before {
+    content: "";
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    background: currentColor;
+  }
+  h1 {
+    font-size: clamp(3.8rem, 16.8vw, 5.4rem);
+    font-weight: 600;
+    letter-spacing: -0.067em;
+    line-height: 0.92;
+  }
+  h1 > span {
+    display: block;
+  }
+  .point {
+    color: var(--color-accent);
+  }
+  .positioning {
+    margin-block-start: 1.6rem;
+    max-inline-size: 26ch;
+    color: var(--color-ink);
+    font-size: var(--type-lead);
+    line-height: 1.4;
+  }
+  .work-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.15rem;
+    min-block-size: 2.75rem;
+    margin-block-start: 0.85rem;
+    font-weight: 650;
+  }
+  .work-link svg {
+    inline-size: 1.125rem;
+  }
+  .section-drawing {
+    display: block;
+    min-inline-size: 0;
+  }
+  .section-drawing > svg {
+    display: block;
+    inline-size: 100%;
+    height: auto;
+  }
+  .figure-caption {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.85rem;
+    padding-block: 0.62rem;
+    border-block-start: 1px solid var(--color-line);
+    font-family: var(--font-detail);
+    font-size: 0.78rem;
+    letter-spacing: 0.045em;
+    color: var(--color-muted);
+  }
+  .datums {
+    stroke: #596256;
+    stroke-width: 0.75;
+  }
+  .guide,
+  .risers {
+    stroke: #93a082;
+    stroke-width: 1;
+    stroke-dasharray: 3 5;
+    opacity: 0.58;
+  }
+  .marks {
+    stroke: #a9ba95;
+    stroke-width: 0.85;
+  }
+  .marks circle {
+    fill: #b5caa9;
+  }
+  .foot {
+    fill: #1b211a;
+    stroke: #66795e;
+  }
+  .foot-face {
+    fill: #242c22;
+    stroke: #66795e;
+  }
+  .floor-line {
+    stroke: #8fa384;
+    stroke-width: 0.7;
+    opacity: 0.54;
+  }
+  .lower {
+    fill: #303a2c;
+    stroke: #a2b394;
+  }
+  .lower-face {
+    fill: #20291e;
+    stroke: #879b7d;
+  }
+  .middle {
+    fill: #4a5944;
+    stroke: #aebc9e;
+  }
+  .middle-face {
+    fill: #303e2e;
+    stroke: #a2ad90;
+  }
+  .cut-edge {
+    stroke: #cfdbb4;
+    stroke-width: 1.5;
+  }
+  .upper {
+    fill: #4a5b45;
+    stroke: #c0cdac;
+  }
+  .upper-face {
+    fill: #323e30;
+    stroke: #a5ba92;
+  }
+  .insert {
+    fill: #bdcda2;
+    stroke: #d0dcbb;
+  }
+  .seam {
+    stroke: #a5ba92;
+    stroke-width: 0.85;
+  }
+  .accent-stroke {
+    stroke: #d0dcbb;
+    stroke-width: 1.75;
+  }
+  @media (min-width: 48rem) {
+    .entrance {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: 0;
+      padding-block-end: clamp(2.5rem, 6vw, 5.5rem);
+    }
+    h1 {
+      font-size: clamp(3.8rem, 7.45vw, 7.4rem);
+    }
+    .identity {
+      z-index: 1;
+    }
+    .positioning {
+      margin-block-start: 1.85rem;
+    }
+    .section-drawing {
+      margin-inline-start: -1.4rem;
+    }
+  }
+</style>

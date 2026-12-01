@@ -1,5 +1,21 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/fonts/space-grotesk.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Manrope;
+  src: url("/fonts/manrope.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
 @layer base {
   :root {
     color-scheme: dark;
@@ -9,8 +25,9 @@
     --color-muted: #a2aca0;
     --color-accent: #b5caa9;
     --color-line: #3c453b;
-    --font-body: system-ui, sans-serif;
-    --font-display: var(--font-body);
+    --font-body: Manrope, system-ui, sans-serif;
+    --font-display: "Space Grotesk", system-ui, sans-serif;
+    --font-detail: var(--font-display);
     --type-small: 0.875rem;
     --type-lead: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
     --gutter: clamp(1.25rem, 5vw, 4.5rem);
