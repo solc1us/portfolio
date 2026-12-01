@@ -5,24 +5,7 @@ import ProfessionalJourney from "../components/ProfessionalJourney.astro";
 import EngineeringApproach from "../islands/EngineeringApproach.svelte";
 import WorkArchive from "../islands/WorkArchive.svelte";
 import { contactLinks, engineeringStages, profile } from "../content/profile";
-import { projectPath, projects } from "../content/projects";
-
-const stages = engineeringStages.map(
-  ({ id, title, description, projects: refs }) => ({
-    id,
-    title,
-    description,
-    links: refs.map(({ slug, context }) => {
-      const project = projects.find((item) => item.slug === slug);
-      if (!project) throw new Error(`Unknown approach project: ${slug}`);
-      return {
-        label: project.shortTitle ?? project.title,
-        href: projectPath(slug),
-        context,
-      };
-    }),
-  }),
-);
+import { projects } from "../content/projects";
 ---
 
 <BaseLayout
@@ -38,14 +21,13 @@ const stages = engineeringStages.map(
     aria-labelledby="practice-heading"
   >
     <header>
-      <h2 id="practice-heading">Engineering Approach</h2>
-      <p class="section-intro">{profile.introduction}</p>
+      <h2 id="practice-heading">How I Work</h2>
+      <h3>Built in Layers</h3>
       <p class="section-intro">
-        These are recurring parts of my work, not a fixed sequence for every
-        project.
+        From understanding what people need to improving the software they use.
       </p>
     </header>
-    <EngineeringApproach {stages} client:load />
+    <EngineeringApproach stages={engineeringStages} client:load />
   </section>
 
   <ProfessionalJourney />
@@ -64,9 +46,6 @@ const stages = engineeringStages.map(
             <a href={href}>{label}</a>
           </li>
         ))}
-        <li>
-          <a href="#work">Back to Selected Work</a>
-        </li>
       </ul>
     </div>
   </section>
@@ -84,6 +63,16 @@ const stages = engineeringStages.map(
     font-weight: 550;
     line-height: 1;
     letter-spacing: -0.055em;
+  }
+  #practice h3 {
+    margin-block-start: 0.9rem;
+    color: var(--color-accent);
+    font: 550 clamp(1.2rem, 2vw, 1.55rem)/1.2 var(--font-display);
+  }
+  @media (min-width: 48rem) {
+    #practice {
+      align-items: center;
+    }
   }
   .section-intro {
     max-inline-size: 38ch;

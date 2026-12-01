@@ -1,181 +1,235 @@
 <script lang="ts">
-  import { onMount } from "svelte";
+  import { onMount, tick } from "svelte";
+  import { gsap } from "gsap";
+  import type { engineeringStages } from "../content/profile";
 
-  type Stage = {
-    id: string;
-    title: string;
-    description: string;
-    links: readonly { label: string; href: string; context: string }[];
-  };
-
-  let { stages }: { stages: readonly Stage[] } = $props();
-  let active = $state(0);
+  let { stages }: { stages: typeof engineeringStages } = $props();
   let ready = $state(false);
-  let currentStage = $derived(stages[active]);
+  let active = $state(0);
+  let detail = $state<HTMLElement>();
+  let motion: gsap.core.Timeline | undefined;
+  let preference: MediaQueryList;
+  let revision = 0;
+
+  function reset() {
+    revision++;
+    motion?.revert();
+    motion = undefined;
+  }
+
   onMount(() => {
+    preference = matchMedia("(prefers-reduced-motion: reduce)");
+    preference.addEventListener("change", reset);
     ready = true;
+    return () => {
+      ready = false;
+      reset();
+      preference.removeEventListener("change", reset);
+    };
   });
+
+  async function select(index: number, event: MouseEvent) {
+    if (index === active) return;
+    const plane = (event.currentTarget as HTMLButtonElement).querySelector(
+      ".plane",
+    );
+    reset();
+    const change = revision;
+    active = index;
+    await tick();
+    if (change !== revision || preference.matches || !plane || !detail) return;
+    motion = gsap.timeline({ defaults: { ease: "power3.out" } });
+    motion
+      .from(plane, { x: -14, duration: 0.42 }, 0)
+      .from(detail, { y: 7, opacity: 0.62, duration: 0.3 }, 0.04);
+  }
 </script>
 
-{#snippet stageDetails(stage: Stage)}
-  <p class="description">{stage.description}</p>
-  <ul class="examples" role="list">
-    {#each stage.links as link (link.href)}
-      <li><a href={link.href}>{link.label}</a><span>{link.context}</span></li>
-    {/each}
-  </ul>
+{#snippet drawing(index: number)}
+  <svg class="plane" viewBox="0 0 340 80" fill="none" aria-hidden="true">
+    <path class="edge" d="M8 52 79 72 331 32v7L79 79 8 59Z" />
+    <path class="top" d="M8 52 260 12 331 32 79 72Z" />
+    {#if index === 0}
+      <path
+        class="seam"
+        d="m43 52 222-35m-194 46 222-35m-174 31-54-16m116 6-54-16m115 6-54-16"
+      />
+    {:else if index === 1}
+      <path
+        class="seam"
+        d="m45 52 62-10 35 10-62 10Zm83-14 76-12 35 10-76 12Zm90-15 43-7 42 12-43 7Z"
+      />
+    {:else if index === 2}
+      <path
+        class="seam"
+        d="m54 51 71-11 32 9 100-16m-105 7 45-7 32 8 61-10M98 62l67-11"
+      />
+      <circle cx="54" cy="51" r="3" /><circle cx="257" cy="33" r="3" /><circle
+        cx="290"
+        cy="31"
+        r="3"
+      />
+    {:else}
+      <path class="seam" d="m44 52 217-34 41 12L85 64Zm192-25 13 4 22-8" />
+    {/if}
+  </svg>
 {/snippet}
 
-<div class="stage-index">
-  <ol class="stages" role="list" aria-label="Engineering stages">
+<div class="assembly" class:ready>
+  <div
+    class="stack"
+    role={ready ? "group" : undefined}
+    aria-label={ready ? "Work layers" : undefined}
+  >
     {#each stages as stage, index (stage.id)}
-      <li class:current={ready && active === index}>
-        <h3 id={`stage-${stage.id}`}>
-          <span class="static-title" hidden={ready}>
-            <span class="number" aria-hidden="true">
-              0{index + 1}
-            </span>{stage.title}
-          </span>
-          <button
-            type="button"
-            hidden={!ready}
-            aria-pressed={active === index}
-            aria-controls="approach-examples"
-            onclick={() => {
-              active = index;
-            }}
-          >
-            <span class="number" aria-hidden="true">0{index + 1}</span>
-            <span>{stage.title}</span>
-          </button>
-        </h3>
-        {#if !ready}
-          <div class="static-examples">{@render stageDetails(stage)}</div>
-        {/if}
-      </li>
+      {#if ready}
+        <button
+          class="layer"
+          type="button"
+          aria-pressed={active === index}
+          aria-controls="layer-detail"
+          onclick={(event) => select(index, event)}
+        >
+          {@render drawing(index)}
+          <span>{stage.title}</span>
+        </button>
+      {:else}
+        <div class="layer static" aria-hidden="true">
+          {@render drawing(index)}<span>{stage.title}</span>
+        </div>
+      {/if}
     {/each}
-  </ol>
+  </div>
   {#if ready}
-    <section
-      id="approach-examples"
-      aria-labelledby={`stage-${currentStage.id}`}
-      class="selection"
-    >
-      <p class="sr-only" aria-live="polite">
-        {currentStage.title}: {currentStage.description}
-      </p>
-      {@render stageDetails(currentStage)}
-    </section>
+    <div id="layer-detail" class="detail" aria-live="polite" aria-atomic="true">
+      <div bind:this={detail}>
+        <h4>{stages[active].title}</h4>
+        <p>{stages[active].description}</p>
+      </div>
+    </div>
+  {:else}
+    <dl class="detail">
+      {#each stages as stage (stage.id)}
+        <div>
+          <dt>{stage.title}</dt>
+          <dd>{stage.description}</dd>
+        </div>
+      {/each}
+    </dl>
   {/if}
 </div>
 
 <style>
-  .stage-index {
-    --track-offset: clamp(2.5rem, 5vw, 4rem);
+  .assembly {
+    display: grid;
+    gap: 1.45rem 2rem;
+    align-items: center;
+    min-inline-size: 0;
   }
-  .stages,
-  .examples {
-    list-style: none;
-  }
-  .stages {
-    border-block-end: 1px solid var(--color-line);
-  }
-  .stages > li {
-    border-block-start: 1px solid var(--color-line);
+  .stack {
     position: relative;
+    isolation: isolate;
+    padding-block: 0.4rem;
   }
-  .stages > li::before {
+  .stack::before {
     content: "";
     position: absolute;
-    inset: -1px auto auto 0;
-    width: calc(var(--track-offset) - 0.9rem);
-    height: 1px;
-    background: var(--color-accent);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform var(--motion-micro) var(--motion-ease);
+    inset: 8% 33% 8% 14%;
+    border-inline: 1px dashed var(--color-architectural);
+    z-index: -1;
   }
-  .stages > .current::before {
-    transform: scaleX(1);
-  }
-  .static-title,
-  button {
+  .layer {
     display: grid;
-    grid-template-columns: var(--track-offset) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(6rem, 24%);
     align-items: center;
+    gap: clamp(0.5rem, 2vw, 1.25rem);
     inline-size: 100%;
-    min-block-size: 3.4rem;
-    padding: 0.5rem 0.25rem 0.5rem 0;
+    min-block-size: 3rem;
+    color: var(--color-muted);
     text-align: start;
+    font: 550 clamp(0.94rem, 1.6vw, 1.2rem)/1.2 var(--font-display);
   }
-  button {
+  button.layer {
     cursor: pointer;
     touch-action: manipulation;
   }
-  button:hover,
-  button[aria-pressed="true"] {
-    color: var(--color-accent);
-  }
-  .number {
-    color: var(--color-muted);
-    font: 0.78rem/1 var(--font-detail);
-    font-variant-numeric: tabular-nums;
-  }
-  .selection {
-    border-inline-start: 2px solid var(--color-accent);
-    margin-block-start: 1rem;
-    padding: 0.15rem 0 0.1rem min(3.1rem, calc(var(--track-offset) - 0.5rem));
-  }
-  .static-examples {
-    padding: 0 0 1rem var(--track-offset);
-  }
-  .description {
-    max-inline-size: 60ch;
-  }
-  .examples {
-    margin-block-start: 0.45rem;
-  }
-  .examples li {
-    display: grid;
-    gap: 0 0.85rem;
-    align-items: baseline;
-    grid-template-columns: minmax(0, max-content) minmax(0, 1fr);
-  }
-  .examples a {
-    display: inline-flex;
+  .layer span {
+    display: flex;
+    gap: 0.5rem;
     align-items: center;
-    min-block-size: 2.75rem;
-    color: var(--color-accent);
-    font-weight: 650;
-    font-size: 0.89rem;
   }
-  .examples a:hover {
+  .layer span::before {
+    content: "";
+    inline-size: 0.55em;
+    border-block-start: 1px solid currentColor;
+  }
+  .layer:hover,
+  .layer[aria-pressed="true"] {
     color: var(--color-ink);
   }
-  .examples li span {
+  .plane {
+    display: block;
+    width: 100%;
+    overflow: visible;
+  }
+  .edge,
+  .top {
+    fill: var(--color-surface);
+    stroke: var(--color-architectural);
+  }
+  .edge {
+    fill: var(--color-canvas);
+  }
+  .seam {
+    stroke: var(--color-accent-strong);
+    opacity: 0.6;
+  }
+  circle {
+    fill: var(--color-accent-strong);
+  }
+  .layer[aria-pressed="true"] .plane {
+    translate: 0.4rem 0;
+  }
+  .layer[aria-pressed="true"] .top {
+    fill: color-mix(
+      in srgb,
+      var(--color-accent-strong) 35%,
+      var(--color-surface)
+    );
+    stroke: var(--color-accent);
+  }
+  .layer[aria-pressed="true"] .seam {
+    stroke: var(--color-ink);
+    opacity: 1;
+  }
+  .layer[aria-pressed="true"] span::before {
+    border-block-start-width: 3px;
+    color: var(--color-accent);
+  }
+  .detail {
+    border-inline-start: 2px solid var(--color-accent);
+    padding-inline-start: 1.1rem;
+  }
+  .ready .detail {
+    min-block-size: 8.4rem;
+  }
+  h4,
+  dt {
+    font: 550 clamp(1.45rem, 2.7vw, 2.15rem)/1.1 var(--font-display);
+    letter-spacing: -0.045em;
+  }
+  p,
+  dd {
     color: var(--color-muted);
-    font-size: 0.85rem;
-    line-height: 1.4;
+    max-inline-size: 32ch;
+    margin-block-start: 0.55rem;
   }
-  [hidden] {
-    display: none;
+  dl > div + div {
+    margin-block-start: 1rem;
   }
-  @media (max-width: 34rem) {
-    .static-title,
-    button {
-      min-block-size: 2.95rem;
-    }
-    .selection {
-      padding-inline-start: 0.85rem;
-    }
-    .static-examples {
-      padding-inline-start: 0;
-    }
-    .examples li {
-      display: block;
-    }
-    .examples li span {
-      display: block;
+  @media (min-width: 58rem) {
+    .assembly {
+      grid-template-columns: minmax(0, 2.2fr) minmax(12rem, 1fr);
     }
   }
 </style>

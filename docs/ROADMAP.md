@@ -1,6 +1,6 @@
 # Implementation Roadmap
 
-Version 0.2 · Through P4 implementation
+Version 0.3 · P5.1 implementation and review gate
 
 ## 1. Working method
 
@@ -14,9 +14,10 @@ Build in coherent, reviewable phases. The owner is final design/product authorit
 | P1 | Discovery, positioning, creative direction | Consolidated baseline |
 | P2 | Documentation and technical foundation | Implemented and approved |
 | P3 | Signature interactive prototype | Implemented and approved; baseline for P4 |
-| P4 | Complete core portfolio and all case studies | Implemented and verified; owner review pending |
-| P5 | Actual content/assets, responsive refinement, motion polish | Pending |
-| P6 | Release verification and deployment | Pending |
+| P4 | Core portfolio and all case studies | Implemented and approved as the functional baseline |
+| P5.1 | Design & Experience Refinement | Implemented and verified; owner visual review pending |
+| P5.2 | Content & Final Polish | Pending P5.1 visual review |
+| P6 | Release | Pending |
 
 P0 and P1 are not invitations to restart discovery. Reopen decisions only if new evidence materially changes them.
 
@@ -52,11 +53,9 @@ P4.1 and P4.2 are implemented: evidence-linked stages, experience register, GitH
 
 ## 6. P5 — Content and refinement
 
-**P5.1 Owner inputs**: confirm details listed in CONTENT, collect and sanitize real images, screenshots, evidence, contact, optional resume/photo. Remove all development placeholders from publishable pages. Confirm roles and status, not just feature lists.
+**P5.1 — Design & Experience Refinement:** adopt Architectural Blue without changing the hero geometry, formation, or fonts. Implement Built in Layers under How I Work, refine My Projects and its mobile index, add a date-scaled Experience track, and tighten public copy. Inspect desktop and mobile in a browser and stop for owner visual review.
 
-**P5.2 Visual refinement**: use real screenshots to refine compositions and accents; audit responsive typography and diagram readability. Consider IX-09 through IX-12 selectively when they solve a demonstrated issue. Optional IX-13–15 only with explicit approval; do not make them a release dependency. Check motion performance and disable Lenis if it reduces usability.
-
-**P5.3 Browser polish**: review full desktop and mobile journeys, keyboard/focus, reduced motion, actual transitions and media. Fix visual defects; report what is still missing. Owner approves publication copy and visuals.
+**P5.2 — Content & Final Polish:** resolve the [publication checklist](CONTENT.md#6-publication-checklist), sanitize and integrate approved media, verify links and statuses, and polish typography, diagram readability, and motion with real assets. Keep optional interactions deferred unless they solve a demonstrated problem. Obtain owner approval of publication copy and visuals.
 
 ## 7. P6 — Release
 
@@ -70,4 +69,4 @@ Use a concise report: scope completed; key files/decisions; screenshots or walkt
 
 ## 9. Current gate
 
-Review the complete P4 core content structure before authorizing P5 asset collection and polish. The P3 entrance and archive remain the approved signature experience.
+P4 is approved as the functional baseline. Stop after P5.1 for a visual review before collecting and integrating P5.2 assets.

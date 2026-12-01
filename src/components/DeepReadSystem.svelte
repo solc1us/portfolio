@@ -92,7 +92,7 @@
   .diagram {
     display: none;
     width: 100%;
-    background: #191e18;
+    background: var(--color-canvas);
   }
   .flow-title,
   .node-label,
@@ -113,12 +113,16 @@
     font-size: 12px;
   }
   .plate {
-    fill: #232922;
-    stroke: #6a725e;
+    fill: var(--color-surface);
+    stroke: var(--color-architectural);
   }
   .plate-edge {
-    fill: #343c30;
-    stroke: #6a725e;
+    fill: color-mix(
+      in srgb,
+      var(--color-accent-strong) 20%,
+      var(--color-surface)
+    );
+    stroke: var(--color-architectural);
   }
   .corner,
   .connector {
@@ -131,7 +135,7 @@
   .divider,
   .intake {
     fill: none;
-    stroke: #596353;
+    stroke: var(--color-architectural);
     stroke-dasharray: 3 4;
   }
   .stacked {

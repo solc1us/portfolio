@@ -1,20 +1,66 @@
 ---
 import { experience } from "../content/profile";
 import { projectPath } from "../content/projects";
+
+function monthIndex(date: string) {
+  const [year, month = 1] = date.split("-").map(Number);
+  return year * 12 + month - 1;
+}
+
+const firstYear = Math.floor(
+  Math.min(...experience.map(({ start }) => monthIndex(start))) / 12,
+);
+const endYear =
+  Math.floor(
+    Math.max(...experience.map(({ start, end }) => monthIndex(end ?? start))) /
+      12,
+  ) + 1;
+const scale = (month: number) =>
+  (100 * (month - firstYear * 12)) / ((endYear - firstYear) * 12);
+const ticks = Array.from(
+  { length: endYear - firstYear },
+  (_, index) => firstYear + index,
+).filter((_, index) => index % 2 === 0);
 ---
 
 <section id="experience" class="journey" aria-labelledby="experience-heading">
   <header class="journey-heading">
     <h2 id="experience-heading">Experience &amp; Education</h2>
-    <p>
-      My studies at Telkom University overlap with work in software delivery,
-      teaching, and team leadership.
-    </p>
+    <p>Select a timeline entry to read about the role.</p>
   </header>
-  <ul class="journey-list" role="list">
+  <div class="timeline">
+    <div class="years" aria-hidden="true">
+      {ticks.map((year) => (
+        <span style={`--at:${scale(year * 12)}%`}>{year}</span>
+      ))}
+      <span class="now">Now</span>
+    </div>
+    <ul class="track" role="list" aria-label="Experience timeline">
+      {experience.map(({ start, end, trackLabel, period, role }, index) => (
+        <li>
+          <a
+            href={`#experience-${index + 1}`}
+            aria-label={`${trackLabel}: ${role}, ${period}`}
+          >
+            <span>{trackLabel}</span>
+            <span class="rail" aria-hidden="true">
+              {ticks.map((year) => (
+                <i style={`--at:${scale(year * 12)}%`}></i>
+              ))}
+              <span
+                class:list={["duration", { ongoing: !end }]}
+                style={`--from:${scale(monthIndex(start))}%; --to:${end ? scale(monthIndex(end) + 1) : 100}%`}
+              ></span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <ol class="journey-list" role="list">
     {experience.map(
       ({ period, role, organization, summary, projectSlug }, index) => (
-        <li class:list={["journey-entry", { recent: index < 2 }]}>
+        <li id={`experience-${index + 1}`} tabindex="-1" class="journey-entry">
           <p class="period">{period}</p>
           <div>
             <h3>{role}</h3>
@@ -30,7 +76,7 @@ import { projectPath } from "../content/projects";
         </li>
       ),
     )}
-  </ul>
+  </ol>
 </section>
 
 <style>
@@ -56,21 +102,93 @@ import { projectPath } from "../content/projects";
     color: var(--color-muted);
     max-inline-size: 42ch;
   }
+  .timeline {
+    --track-label: clamp(5.35rem, 17vw, 9rem);
+    margin-block-end: clamp(1.8rem, 5vw, 4rem);
+    padding: 1.1rem clamp(0.8rem, 3vw, 2rem) 0.7rem;
+    background: var(--color-surface);
+    border-block-start: 1px solid var(--color-architectural);
+  }
+  .years {
+    position: relative;
+    margin-inline-start: var(--track-label);
+    block-size: 1.65rem;
+    color: var(--color-muted);
+    font: 0.72rem/1.2 var(--font-detail);
+  }
+  .years span {
+    position: absolute;
+    inset-inline-start: var(--at);
+  }
+  .years .now {
+    inset-inline: auto 0;
+    color: var(--color-accent);
+  }
+  .track,
   .journey-list {
     list-style: none;
+  }
+  .track a {
+    display: grid;
+    grid-template-columns: var(--track-label) minmax(0, 1fr);
+    align-items: center;
+    min-block-size: 2.75rem;
+    font-size: clamp(0.78rem, 1.4vw, 0.95rem);
+    text-decoration: none;
+  }
+  .track a:hover,
+  .track a:focus-visible {
+    color: var(--color-accent);
+    background: color-mix(
+      in srgb,
+      var(--color-accent) 7%,
+      var(--color-surface)
+    );
+  }
+  .rail {
+    position: relative;
+    align-self: stretch;
+  }
+  .rail i {
+    position: absolute;
+    inset: 0 auto 0 var(--at);
+    border-inline-start: 1px solid var(--color-line);
+  }
+  .duration {
+    position: absolute;
+    inset: calc(50% - 2px) calc(100% - var(--to)) auto var(--from);
+    block-size: 4px;
+    background: var(--color-accent-strong);
+  }
+  .ongoing {
+    background: var(--color-accent);
+  }
+  .ongoing::after {
+    content: "";
+    position: absolute;
+    inset: -3px 0 auto auto;
+    border-block: 5px solid transparent;
+    border-inline-start: 6px solid var(--color-accent);
+  }
+  .track a:hover .duration,
+  .track a:focus-visible .duration {
+    background: var(--color-ink);
+  }
+  .journey-list {
     border-block-end: 1px solid var(--color-line);
+  }
+  .journey-entry:target {
+    border-block-start-color: var(--color-accent);
   }
   .journey-entry {
     display: grid;
     gap: 0.4rem var(--grid-gap);
     align-items: baseline;
     padding-block: 1.1rem;
+    scroll-margin-block-start: 2rem;
     border-block-start: 1px solid var(--color-line);
   }
-  .recent {
-    padding-block: clamp(1.35rem, 3.1vw, 2.4rem);
-  }
-  .recent h3 {
+  .journey-entry h3 {
     font-size: clamp(1.35rem, 2.15vw, 2rem);
     font-weight: 600;
     letter-spacing: -0.032em;
@@ -80,7 +198,7 @@ import { projectPath } from "../content/projects";
     font: 0.9rem/1.35 var(--font-detail);
     font-variant-numeric: tabular-nums;
   }
-  .recent .period {
+  .journey-entry:target .period {
     color: var(--color-accent);
   }
   .organization {
@@ -102,9 +220,22 @@ import { projectPath } from "../content/projects";
     font-size: 0.94rem;
   }
   @media (min-width: 48rem) {
-    .journey-heading,
     .journey-entry {
       grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    }
+  }
+  @media (min-width: 60rem) {
+    .journey {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      column-gap: var(--grid-gap);
+      align-items: start;
+    }
+    .timeline {
+      --track-label: 7rem;
+    }
+    .journey-list {
+      grid-column: 1 / -1;
     }
   }
 </style>

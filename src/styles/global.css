@@ -19,12 +19,14 @@
 @layer base {
   :root {
     color-scheme: dark;
-    --color-canvas: #141714;
-    --color-surface: #242a24;
-    --color-ink: #e9eae2;
-    --color-muted: #a2aca0;
-    --color-accent: #b5caa9;
-    --color-line: #3c453b;
+    --color-canvas: #11151c;
+    --color-surface: #1d2632;
+    --color-ink: #ecedf0;
+    --color-muted: #a1adbd;
+    --color-accent: #91b6e5;
+    --color-accent-strong: #6695d0;
+    --color-line: #303d4d;
+    --color-architectural: #526e90;
     --font-body: Manrope, system-ui, sans-serif;
     --font-display: "Space Grotesk", system-ui, sans-serif;
     --font-detail: var(--font-display);

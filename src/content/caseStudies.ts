@@ -22,14 +22,14 @@ export const caseStudies: Record<ProjectSlug, CaseStudy> = {
         id: "requirements",
         heading: "From operations to requirements",
         paragraphs: [
-          "RESORA supports institutional dormitory operations. As project manager, I led the initial requirements definition and coordinated development across a 12-person team, including me. I continue to review implementations and help the team turn operational needs into software changes.",
+          "I led the initial requirements work and coordinated development across a 12-person team. I continue to review changes against the dormitory’s operating needs.",
         ],
       },
       {
         id: "attendance",
         heading: "Delivering QR attendance",
         paragraphs: [
-          "When a time-sensitive need arose, I implemented QR-based attendance myself. I delegated further implementation to the team and shifted to reviewing their work, rather than continuing to own every change.",
+          "When a time-sensitive need arose, I implemented QR-based attendance myself. I handed further implementation to the team and reviewed their changes.",
         ],
         points: [
           "Implement the initial workflow",
@@ -42,7 +42,6 @@ export const caseStudies: Record<ProjectSlug, CaseStudy> = {
         heading: "Improving a system in use",
         paragraphs: [
           "I set up infrastructure and took part in deployments. The project has development and production environments, and I coordinate ongoing changes while the platform supports operations.",
-          "The outcome I can report is an operational platform in active development. This account does not quantify adoption, efficiency gains, or reliability.",
         ],
       },
     ],
@@ -56,21 +55,20 @@ export const caseStudies: Record<ProjectSlug, CaseStudy> = {
         heading: "Checking in at alumni events",
         paragraphs: [
           "The platform supports event organizers who need to record attendance and maintain alumni information. Its event workflow generates QR codes and scans them with a camera; the system validates check-ins and prevents duplicate records.",
-          "The platform was used at real events. This describes use in practice, not measured adoption or a quantified effect on event operations.",
         ],
       },
       {
         id: "collaboration",
         heading: "Building as a team",
         paragraphs: [
-          "I contributed as a developer in a community-service collaboration with university lecturers. The development team divided the work by module across the frontend and backend. The QR workflow and management features describe the team’s product, not individual features I’m claiming to have built.",
+          "I worked with university lecturers on the community-service project. We divided development by module across the frontend and backend.",
         ],
       },
       {
         id: "system",
         heading: "How the application fits together",
         paragraphs: [
-          "The documented frontend uses Next.js and communicates with a Laravel REST API. The system supports mobile attendance through its progressive web app and also provides event management, alumni management, and account approval.",
+          "The Next.js frontend communicates with a Laravel REST API. The team built a progressive web app for mobile check-ins and added event management, alumni management, and account approval.",
         ],
       },
     ],
@@ -97,7 +95,7 @@ export const caseStudies: Record<ProjectSlug, CaseStudy> = {
         id: "overview",
         heading: "Finding a place to start",
         paragraphs: [
-          "I designed, built, and deployed the first release independently. The goal was to give beginners a way to choose what to read next, not to score how well they would understand it.",
+          "I designed, built, and deployed the first release independently.",
           "In V1, readers can search and filter papers, track reading progress, bookmark papers, and keep private notes.",
         ],
       },
@@ -113,8 +111,7 @@ export const caseStudies: Record<ProjectSlug, CaseStudy> = {
         id: "difficulty",
         heading: "What the estimate can tell you",
         paragraphs: [
-          "The V1 estimate uses deterministic rules and paper metadata, not a language model or full-text PDFs. The result is a starting point for choosing a paper, not a validated measure of how well someone will understand it.",
-          "The linked V1 acceptance record documents release checks at that point in time. It is not a current test run or evidence of user adoption.",
+          "V1 applies fixed rules to paper metadata to give readers a starting point for choosing a paper. The estimate describes the paper’s likely difficulty; it doesn’t measure a reader’s comprehension.",
         ],
       },
     ],
@@ -144,7 +141,7 @@ export const caseStudies: Record<ProjectSlug, CaseStudy> = {
         id: "direction",
         heading: "Narrowing the problem",
         paragraphs: [
-          "I’m focusing on one person’s workload, not a general-purpose assistant. The question is whether structured project context can help someone decide what needs attention next. Solyn is in development and has not been released.",
+          "I’m focusing on one person’s workload: can the context from their projects help them decide what needs attention next?",
         ],
       },
     ],
@@ -156,15 +153,14 @@ export const caseStudies: Record<ProjectSlug, CaseStudy> = {
         id: "framing",
         heading: "Framing the care problem",
         paragraphs: [
-          "The project asks how fall detection technology could support elderly care. My contribution begins with understanding stakeholder needs and testing the problem framing before settling on a technical solution.",
+          "The project asks how fall detection technology could support elderly care. I look at what stakeholders need before the team chooses a technical approach.",
         ],
       },
       {
         id: "contribution",
         heading: "From needs to a research direction",
         paragraphs: [
-          "My role combines business analysis with engineering exploration. I focus on translating research findings and user needs into requirements that can guide the team’s product direction.",
-          "The work is at the research stage. It does not establish detection accuracy, clinical efficacy, or field validation.",
+          "I translate research findings into requirements that guide what the team explores next.",
         ],
       },
     ],

@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Version | 0.2 |
-| Status | Requirements baseline; P3 signature design approved |
+| Status | P4 functional baseline approved; P5.1 visual review is a separate gate |
 | Owner | Jeremy Marcelino |
 | Product | Personal portfolio website |
 | Internal creative concept | Living Studio — Software as Architecture |
@@ -44,10 +44,10 @@ A visitor should be able to identify the owner, professional role, work, and con
 
 - English identity, introduction, and technical interests.
 - Custom editorial visual identity and architectural signature hero.
-- One Selected Work collection with five projects, without public flagship/featured/research tiers.
+- One My Projects collection with five projects, without public flagship/featured/research tiers.
 - Interactive work index and project-specific previews, with deeper technical/research evidence when useful.
 - Dedicated, shareable project detail pages.
-- Engineering approach (Understand → Design → Engineer → Deliver & Evolve) tied to real work.
+- How I Work: an interactive architectural illustration of Understand, Design, Engineer, and Deliver.
 - Education, relevant professional and leadership experience, contact, and verified external links.
 - Responsive layouts, accessibility, metadata, social previews, static build and deployment.
 
@@ -85,8 +85,8 @@ See `CONTENT.md` for copy, facts, evidence, and outstanding inputs. No unsupport
 | FR-04 | Present all five projects through a selectable work index. | Must | Each is reachable by keyboard, touch and pointer; correct preview, status, role, and case-study link. |
 | FR-05 | Offer relevant project-specific evidence views. | Must | Technical, workflow, or research views only where supported; no forced identical system diagrams. |
 | FR-06 | Provide independent case-study routes. | Must | Direct access and refresh work; readable overview, role, status, relevant evidence and limitations. |
-| FR-07 | Explain engineering approach using project evidence. | Must | Each stage links or refers to appropriate actual work; no arbitrary skill percentages. |
-| FR-08 | Present relevant education and experience. | Must | Dates and roles remain readable without interactive exploration. |
+| FR-07 | Explain general engineering practice with Built in Layers. | Must | Each layer is selectable and reveals practice copy; read all descriptions without JavaScript. |
+| FR-08 | Present relevant education and experience. | Must | The chronology shows overlap; dates, roles, and responsibilities remain readable without interaction. |
 | FR-09 | Provide professional contact and profile links. | Must | Only approved, valid destinations shown; no fake email, resume, or LinkedIn URL. |
 | FR-10 | Provide consistent state feedback and purposeful motion. | Must | Clear selection/focus; reduced motion does not remove content or functionality. |
 | FR-11 | Provide transitions between major views. | Should | No broken history, stale state, focus loss, or animation-dependent navigation. |
@@ -120,6 +120,6 @@ The initial release is acceptable when the professional identity and all five pr
 
 ## 9. Roadmap and decision ownership
 
-Use `ROADMAP.md` as the only detailed phase plan. The P3 signature experience is approved as the visual baseline for P4; the complete core content structure and publication each have separate owner review gates.
+Use `ROADMAP.md` as the only detailed phase plan. P4 is the approved functional baseline. P5.1 refines the visual direction while preserving the hero geometry, formation, and fonts; owner visual review gates P5.2. Final publication has a separate release gate.
 
 `DESIGN.md` defines visual direction; `INTERACTIONS.md` defines behavior; `CONTENT.md` owns factual content; `TECHNICAL.md` owns architecture; `AGENTS.md` governs agent work. Pending owner decisions include optional photo, contact/resume details, domain, assets, and individual contribution details noted in `CONTENT.md`. Do not infer these from prototype approval.

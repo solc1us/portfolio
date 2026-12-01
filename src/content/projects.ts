@@ -31,12 +31,12 @@ export const projects: readonly Project[] = [
   {
     slug: "resora",
     title: "RESORA",
-    accent: "#a9c1a3",
+    accent: "#91B6E5",
     subtitle: "Dormitory management platform",
     role: "Project Manager & Engineering Contributor",
     status: "Operational · Active development",
     summary:
-      "I lead the iterative development of a dormitory management platform while contributing to requirements, technical decisions, and delivery.",
+      "I lead the team building RESORA and help turn the dormitory’s day-to-day needs into software changes.",
     views: [
       {
         kind: "workflow",
@@ -51,12 +51,12 @@ export const projects: readonly Project[] = [
     slug: "alumni-attendance",
     title: "Alumni Event & Attendance System",
     shortTitle: "Alumni Attendance",
-    accent: "#a0b9ce",
+    accent: "#89CFC8",
     subtitle: "QR-based event attendance and alumni engagement",
     role: "Software Developer (collaborative project)",
-    status: "Used at real events (owner-reported)",
+    status: "Used at real-world events",
     summary:
-      "I contributed to a platform for alumni events, QR-based attendance, and engagement. Our team divided the work by module across the frontend and backend.",
+      "Our team built a platform for event organizers to check in attendees with QR codes and manage alumni records. I contributed as a developer.",
     views: [],
   },
   {
@@ -65,7 +65,7 @@ export const projects: readonly Project[] = [
     accent: "#d1ba95",
     subtitle: "Academic reading and paper discovery",
     role: "Independent Software Engineer",
-    status: "V1 deployed · Further development possible",
+    status: "V1 deployed",
     summary:
       "I built DeepRead to help beginners discover open-access papers based on estimated reading difficulty, so they can start with more approachable research.",
     views: [
@@ -74,7 +74,7 @@ export const projects: readonly Project[] = [
         label: "Product",
         state: "actual",
         description:
-          "In V1, readers can search and filter papers, track reading progress, bookmark papers, and keep private notes. Difficulty is an estimate based on paper metadata, not a validated measure of comprehension.",
+          "Readers can filter papers by estimated difficulty, bookmark them, track their reading, and keep private notes. The estimate uses paper metadata.",
       },
       {
         kind: "engineering",
@@ -91,12 +91,12 @@ export const projects: readonly Project[] = [
     accent: "#b6a9d4",
     subtitle: "AI-powered personal work management assistant",
     role: "Product Creator & Software Engineer",
-    status: "In development · Not released",
+    status: "In development",
     summary:
       "I’m exploring conversational assistance for people juggling scattered tasks, project context, and competing deadlines.",
     views: [],
     vision:
-      "The long-term goal is to help people organize their responsibilities through structured project context, conversational planning, and a clearer view of their workload across projects.",
+      "I want Solyn to bring tasks and project context into one place so people can plan through conversation and see what needs attention across projects.",
   },
   {
     slug: "fall-detection",
@@ -106,7 +106,7 @@ export const projects: readonly Project[] = [
     role: "Business Analyst & Engineering Contributor",
     status: "Research stage",
     summary:
-      "I focus on understanding user needs and validating the problem as our team explores how fall detection technology could support elderly care.",
+      "Our team is exploring how fall detection could support older adults. I study stakeholder needs and use them to define the requirements.",
     views: [],
   },
 ];

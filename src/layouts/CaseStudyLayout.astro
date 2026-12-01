@@ -22,7 +22,7 @@ const longTitle = project.title.length > 24;
   <article class="study" style={`--sheet-accent:${project.accent}`}>
     <header>
       <a class="return" href="/#work">
-        ← Selected Work
+        ← My Projects
       </a>
       <div class="study-title">
         <h1 class:list={{ "long-title": longTitle }}>
@@ -115,7 +115,7 @@ const longTitle = project.title.length > 24;
 
     <nav class="study-navigation" aria-label="Case studies">
       <a class="return" href="/#work">
-        Back to Selected Work
+        Back to My Projects
       </a>
       {next && (
         <a class="next" href={projectPath(next.slug)}>

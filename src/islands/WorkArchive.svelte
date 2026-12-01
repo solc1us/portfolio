@@ -90,17 +90,27 @@
 </script>
 
 <section id="work" aria-labelledby="work-heading" class:enhanced>
-  <div class="archive-header">
-    <h2 id="work-heading">Selected Work<span aria-hidden="true">.</span></h2>
-    <p>
-      Projects across product delivery, independent development, and research.
-    </p>
-  </div>
+  <h2 id="work-heading">My Projects</h2>
   <div class="archive-layout">
+    {#if enhanced}
+      <label class="mobile-picker">
+        <span class="sr-only">Choose a project</span>
+        <span class="picker-count" aria-hidden="true">
+          {folio(selected)} / {folio(projects.length - 1)}
+        </span>
+        <select
+          name="project"
+          value={selected}
+          aria-controls="archive-preview"
+          onchange={(event) => select(Number(event.currentTarget.value))}
+        >
+          {#each projects as item, i (item.slug)}
+            <option value={i}>{item.shortTitle ?? item.title}</option>
+          {/each}
+        </select>
+      </label>
+    {/if}
     <div class="index">
-      <p class="index-label" hidden={!enhanced}>
-        Project index<span>{projects.length} projects</span>
-      </p>
       <ol role="list">
         {#each projects as item, i (item.slug)}
           <li
@@ -155,11 +165,6 @@
             ? `. ${view.label} view.`
             : ""}
         </p>
-        <div class="sheet-header" aria-hidden="true">
-          <span>Project folio</span><span>
-            {folio(selected)} / {String(projects.length).padStart(2, "0")}
-          </span>
-        </div>
         <div class="sheet-heading" data-heading>
           <p class="status"><span aria-hidden="true"></span>{project.status}</p>
           <h3 id="archive-project-title">{project.title}</h3>
@@ -167,19 +172,7 @@
         </div>
         <div class="project-summary" data-heading>
           <div class="brief">
-            {#if project.slug === "fall-detection"}
-              <p class="research-question">
-                How could fall detection support elderly care?
-              </p>
-            {/if}
             <p>{project.summary}</p>
-            {#if project.slug === "alumni-attendance"}
-              <ul class="scope" role="list" aria-label="Platform scope">
-                <li>Events</li>
-                <li>QR attendance</li>
-                <li>Alumni engagement</li>
-              </ul>
-            {/if}
           </div>
           <dl>
             <div>
@@ -258,28 +251,12 @@
     border-block-start: 1px solid var(--color-line);
     padding-block: clamp(1.75rem, 4vw, 3.5rem) var(--section-space);
   }
-  .archive-header {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: end;
-    gap: 0.65rem 2rem;
-    margin-block-end: clamp(1.25rem, 4vw, 2.75rem);
-  }
-  .archive-header h2 {
+  h2 {
+    margin-block-end: clamp(1.25rem, 4vw, 3rem);
     font-size: clamp(2.55rem, 5.3vw, 5.1rem);
     font-weight: 550;
     letter-spacing: -0.075em;
     line-height: 0.95;
-  }
-  .archive-header h2 span {
-    color: var(--color-accent);
-  }
-  .archive-header p {
-    max-width: 35ch;
-    color: var(--color-muted);
-    font-size: 0.93rem;
-    line-height: 1.5;
   }
   .archive-layout {
     display: grid;
@@ -298,13 +275,28 @@
   .index li:last-child {
     border-block-end: 1px solid var(--color-line);
   }
-  .index-label {
-    display: flex;
-    justify-content: space-between;
-    gap: 1rem;
-    padding-block: 0.67rem;
+  .mobile-picker {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 0.65rem;
+    background: var(--color-surface);
+    padding-inline: 0.7rem;
+  }
+  .mobile-picker select {
+    min-inline-size: 0;
+    min-block-size: 2.75rem;
+    color: var(--color-ink);
+    background: var(--color-surface);
+    font-weight: 650;
+    cursor: pointer;
+  }
+  .picker-count {
     color: var(--color-muted);
-    font: 0.75rem/1.5 var(--font-detail);
+    font: 0.75rem/1 var(--font-detail);
+  }
+  .enhanced .index {
+    display: none;
   }
   .index-row {
     display: flex;
@@ -313,7 +305,11 @@
     position: relative;
   }
   .chosen .index-row {
-    background: #232b22;
+    background: color-mix(
+      in srgb,
+      var(--project-accent) 9%,
+      var(--color-canvas)
+    );
   }
   .chosen .index-row::before {
     content: "";
@@ -394,22 +390,15 @@
   }
   .preview {
     min-inline-size: 0;
-    padding: 0 clamp(1rem, 3vw, 2.4rem);
-    border: 1px solid
-      color-mix(in srgb, var(--sheet-accent), var(--color-line) 72%);
-    background: color-mix(in srgb, var(--sheet-accent) 5%, var(--color-canvas));
-  }
-  .sheet-header {
-    display: flex;
-    justify-content: space-between;
-    gap: 0.6rem;
-    padding-block: 0.65rem;
-    border-block-end: 1px solid var(--color-line);
-    color: var(--color-muted);
-    font: 0.75rem/1.4 var(--font-detail);
   }
   .sheet-heading {
-    padding-block-start: clamp(0.95rem, 2.6vw, 1.8rem);
+    padding: clamp(1rem, 3vw, 2.25rem);
+    background: color-mix(
+      in srgb,
+      var(--sheet-accent) 12%,
+      var(--color-canvas)
+    );
+    border-block-end: 2px solid var(--sheet-accent);
   }
   .sheet-heading h3 {
     margin-block: 0.4rem 0.25rem;
@@ -421,35 +410,19 @@
     text-wrap: balance;
   }
   .subtitle {
-    color: var(--color-muted);
+    color: var(--sheet-accent);
+    margin-block-start: 0.55rem;
     font-size: clamp(0.87rem, 1.5vw, 1.05rem);
   }
   .project-summary {
     display: grid;
     gap: 0.9rem 1.7rem;
     align-items: start;
-    margin-block: 1.1rem 1.35rem;
+    margin-block: clamp(1rem, 2.3vw, 1.65rem) 0.65rem;
   }
   .brief {
     max-inline-size: 51ch;
     line-height: 1.55;
-  }
-  .research-question {
-    border-inline-start: 2px solid var(--sheet-accent);
-    padding-inline-start: 0.75rem;
-    margin-block-end: 0.7rem;
-    font: 550 var(--type-lead)/1.35 var(--font-display);
-  }
-  .scope {
-    display: flex;
-    flex-wrap: wrap;
-    list-style: none;
-    gap: 0.3rem 1rem;
-    border-block-start: 1px solid var(--color-line);
-    padding-block-start: 0.55rem;
-    margin-block-start: 0.9rem;
-    color: var(--sheet-accent);
-    font: 0.82rem/1.4 var(--font-detail);
   }
   dt {
     font: 0.75rem/1.5 var(--font-detail);
@@ -464,7 +437,6 @@
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem 1.1rem;
-    border-block-start: 1px solid var(--color-line);
   }
   .view-switch button {
     min-block-size: 2.75rem;
@@ -486,10 +458,6 @@
   .treatment,
   .vision {
     padding-block: 1rem 1.15rem;
-  }
-  .treatment:not(.view-switch + .treatment),
-  .vision {
-    border-block-start: 1px solid var(--color-line);
   }
   h4 {
     color: var(--sheet-accent);
@@ -544,7 +512,7 @@
   }
   .workflow li span {
     display: block;
-    margin-block-end: 0.25rem;
+    margin-block-end: 0.35rem;
     color: var(--sheet-accent);
     font: 0.68rem/1.2 var(--font-detail);
   }
@@ -565,12 +533,17 @@
   .sheet-footer a:hover {
     color: var(--color-ink);
   }
-  .index-label[hidden],
   .index-row [hidden],
   .fallback[hidden] {
     display: none;
   }
   @media (min-width: 57rem) {
+    .mobile-picker {
+      display: none;
+    }
+    .enhanced .index {
+      display: block;
+    }
     .enhanced .archive-layout {
       grid-template-columns: minmax(0, 3.3fr) minmax(0, 8.7fr);
     }

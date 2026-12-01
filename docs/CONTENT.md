@@ -1,6 +1,6 @@
 # Portfolio Content Specification
 
-Version 0.2 · English public copy · Owner-supplied facts and repository documentation
+Version 0.3 · English public copy · Owner-supplied facts and repository documentation
 
 This file is the factual source of truth, not a page layout. Public copy is a draft that may be tightened without changing meaning. Do not publish internal TODOs, unsupported claims, or example imagery as real evidence. Status is as reported during discovery, not a live health check. Reconfirm before release.
 
@@ -27,7 +27,7 @@ This file is the factual source of truth, not a page layout. Public copy is a dr
 
 Tone: first person, concrete, confident but not inflated. Avoid repeated slogans, grandiose claims, irrelevant hobbies, or generic personality descriptions. Do not imply a completed degree or a full-time employment history.
 
-## 2. Selected Work
+## 2. My Projects
 
 Public order: RESORA → Alumni Event & Attendance System → DeepRead → Solyn → Fall Detection. No public tier labels. All get a summary and case-study route; evidence and length vary naturally. Each index item carries the name, short description, role, and status. Each detail page uses an appropriate subset of overview, problem, my role, approach, engineering decisions, evidence, status/outcome, and reflection. Never fill empty sections with invented prose.
 
@@ -61,7 +61,7 @@ Public order: RESORA → Alumni Event & Attendance System → DeepRead → Solyn
 - Subtitle: QR-based event attendance and alumni engagement
 - Role: Software Developer (collaborative project)
 - Context: university community-service collaboration with lecturers for Pondok Pesantren Al-Falah, Nagreg; formal program name and dates not yet confirmed.
-- Status: Used in real-world events (owner-reported)
+- Status: Used at real-world events (public label; use confirmed by owner)
 - Summary: Contributed to a full-stack platform supporting alumni events, QR-based attendance, and engagement.
 
 **Case-study introduction:** As part of a community-service initiative, I contributed to a web-based alumni event and attendance system. The development team divided work by module across frontend and backend, and the system has been used at real events.
@@ -84,7 +84,7 @@ Sources:
 - Subtitle: Academic reading and paper discovery
 - Role: Independent Software Engineer
 - Context: personal project, developed independently from initial concept to latest development release.
-- Status: V1 deployed · Further development possible
+- Status: V1 deployed
 - Documented V1 release: 24 July 2026
 - Summary: Helping beginners discover academic papers at an approachable estimated difficulty.
 
@@ -107,7 +107,7 @@ Sources:
 - Subtitle: AI-powered personal work management assistant
 - Role: Product Creator & Software Engineer
 - Context: independent personal product
-- Status: In development · Not released
+- Status: In development (not released)
 - Summary: Exploring conversational assistance for people managing competing responsibilities and multiple projects.
 
 **Case-study introduction:** Solyn started with the problem of feeling overwhelmed by scattered tasks, project context, and competing deadlines. The product explores a conversational interface that helps people organize their responsibilities and retrieve relevant context without navigating through multiple screens.
@@ -134,31 +134,31 @@ Sources:
 
 **Assets needed:** approved research material, anonymized evidence, study/competition name, confirmed scope and milestones, and any actual prototype evidence if later available. Final project name is pending; use Fall Detection as the working display name.
 
-## 3. Engineering approach
+## 3. How I Work — Built in Layers
 
-This is a narrative of working across the software lifecycle, not a formal methodology claimed to be used in every project.
+General practice copy only; project evidence remains in My Projects and the case studies.
 
-| Stage | Public copy | Evidence links |
-|---|---|---|
-| Understand | Clarify the problem, stakeholder needs, and requirements before choosing a solution. | RESORA, Fall Detection |
-| Design | Translate needs into product decisions and structured systems. | RESORA, DeepRead, Solyn |
-| Engineer | Connect interfaces, application logic, data, and integrations. | Alumni Attendance, DeepRead |
-| Deliver & Evolve | Review, deploy, and improve software through iteration. | RESORA, DeepRead |
+| Layer | Public copy |
+|---|---|
+| Understand | Find out who needs the software, what gets in their way, and what a useful outcome would look like. |
+| Design | Map the workflow, decide what belongs in the first release, and give the system room to change. |
+| Engineer | Connect the interface, application logic, and data so each part supports the way people use the product. |
+| Deliver | Review and deploy changes, then use what happens in practice to decide what to improve next. |
 
 Technology tags can supplement project pages, but no proficiency percentages, artificial years of experience or unverified certifications. Avoid a giant decorative logo wall.
 
 ## 4. Experience and education
 
-Present recent technical experience first. Education overlaps roles; don't imply these roles were sequential or full-time employment. RESORA appears in both Work and Experience with a link, not repeated long copy.
+Present recent technical experience first. Education overlaps roles; don't imply these roles were sequential or full-time employment. RESORA appears in both My Projects and Experience with a link, not repeated long copy.
 
 | Period | Role / organization | Draft summary |
 |---|---|---|
 | Sep 2026 – Present | Project Manager — RESORA | Lead a 12-member team, requirements engineering, technical review, and iterative delivery; contribute to engineering and infrastructure as needed. |
-| Feb – Jun 2026 | Practicum Assistant of OOP — Informatics Lab, Telkom University | Guided 30+ students during weekly programming laboratory sessions, helping them understand object-oriented concepts and resolve implementation problems. |
-| Sep 2025 – Jul 2026 | Lead of Media Division — Senior Residents 13 | Led a nine-member team managing social media and internal documentation; produced communication and visual content for 5+ major dormitory events, and supported resident coordination. |
+| Feb – Jun 2026 | Object-Oriented Programming Lab Assistant — Informatics Lab, Telkom University | Guided 30+ students during weekly programming laboratory sessions, helping them understand object-oriented concepts and resolve implementation problems. |
+| Sep 2025 – Jul 2026 | Media Division Lead — Senior Residents 13 | Led a nine-member team managing social media and internal documentation; produced communication and visual content for 5+ major dormitory events, and supported resident coordination. |
 | 2024 – Present | Bachelor's degree program in Software Engineering — Telkom University | 2024 cohort; focus on software engineering. No graduation date supplied. |
-| Jan 2023 – Aug 2024 | Lead of Music Division — Fire Community | Developed work programs and beginner training resources; collaborated across divisions on events attended by 100+ participants. |
-| Sep 2019 – Aug 2024 | Lead of Community Cell — Fire Community | Led regular activities for a seven-member group and facilitated group and individual mentoring. |
+| Jan 2023 – Aug 2024 | Music Division Lead — Fire Community | Developed work programs and beginner training resources; collaborated across divisions on events attended by 100+ participants. |
+| Sep 2019 – Aug 2024 | Community Cell Lead — Fire Community | Led regular activities for a seven-member group and facilitated group and individual mentoring. |
 
 The last two roles are relevant for leadership and mentoring; keep their presentation concise. Metrics in this table come from the owner-provided experience screenshot and conversation; they are not independently audited.
 
@@ -171,17 +171,18 @@ The last two roles are relevant for leadership and mentoring; keep their present
 - Professional portrait: optional; no photo approved. Do not invent or use a stock portrait as the owner.
 - Domain: pending.
 
-The P4 Contact section links to the confirmed GitHub profile only. Omit unsupplied links and imagery rather than showing placeholders. At least one approved, usable professional contact path is required before launch; confirm that path during publication review.
+The Contact section links to the confirmed GitHub profile only. Omit unsupplied links and imagery rather than showing placeholders. At least one approved, usable professional contact path is required before launch; confirm that path during publication review.
 
 ## 6. Publication checklist
 
-P4 case studies are text-first with a RESORA delivery sequence and the existing DeepRead system diagram. Alumni describes system capabilities as team work and does not assign unconfirmed modules. Solyn remains unreleased and describes product vision separately. Fall Detection presents research scope, not validation results. The unconfirmed inputs below are intentionally omitted from the rendered pages.
+P5.1 case studies remain text-first with a RESORA delivery sequence and the existing DeepRead system diagram. Alumni describes system capabilities as team work and does not assign unconfirmed modules. Solyn remains unreleased and describes product vision separately. Fall Detection presents research scope, not validation results. The unconfirmed inputs below are intentionally omitted from the rendered pages.
 
 - [ ] Confirm RESORA organization display name, stack, publishable screenshots and deployment description.
 - [ ] Confirm Alumni Attendance personal modules, dates, event context, and permission for screenshots/photos.
 - [ ] Capture actual DeepRead screenshots; verify public links and release status.
 - [ ] Audit actual Solyn implementation and distinguish it from roadmap; obtain approved evidence.
 - [ ] Confirm Fall Detection name, research scope and approved evidence.
-- [ ] Confirm professional contact, optional resume, and optional photo.
-- [ ] Redact all sensitive data before committing to public repo or deploying.
+- [ ] Confirm a usable professional contact path, optional LinkedIn, résumé, and portrait.
+- [ ] Confirm production domain and approved social preview image for release metadata.
+- [ ] Review usage permissions and redact credentials, identifiers and sensitive data before adding any assets.
 - [ ] Owner reviews final English copy and status labels.
