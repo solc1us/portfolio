@@ -1,6 +1,6 @@
 # Living Studio — Design Specification
 
-Version 0.1 · Consolidated direction / prototype-gated · 2026-12-01
+Version 0.2 · Approved P3 baseline and P4 core layouts
 
 ## 1. Creative direction
 
@@ -41,7 +41,7 @@ Additional implementation references: https://tympanus.net/codrops/, https://gsa
 
 ### Color and materials
 
-Architectural Studio is the base; Contemporary Editorial informs type and asymmetry; Digital Architecture informs motion depth. Dark-first palette (working baseline, refine in P3). Do not add a light-theme toggle for its own sake.
+Architectural Studio is the base; Contemporary Editorial informs type and asymmetry; Digital Architecture informs motion depth. Dark-first palette approved at the P3 review gate. Do not add a light-theme toggle for its own sake.
 
 | Token | Hex | Role |
 |---|---|---|
@@ -52,16 +52,16 @@ Architectural Studio is the base; Contemporary Editorial informs type and asymme
 | `--color-accent` | `#B5CAA9` | Interactive emphasis |
 | `--color-line` | `#3C453B` | Decorative separators / grid; not sole focus indicator |
 
-Proposed contextual work accents: RESORA `#A9C1A3`, Alumni `#A0B9CE`, DeepRead `#D1BA95`, Solyn `#B6A9D4`, Fall Detection `#CAA49B`. They may tint preview backgrounds, diagrams, and small labels; do not recolor the entire page or override readable foregrounds. Verify contrast in real combinations. Use linework and quiet grain/grid sparingly (not across all text); no glow or heavy gradient as a default. Project imagery can retain its own original colors.
+Contextual work accents: RESORA `#A9C1A3`, Alumni `#A0B9CE`, DeepRead `#D1BA95`, Solyn `#B6A9D4`, Fall Detection `#CAA49B`. They may tint preview backgrounds, diagrams, and small labels; do not recolor the entire page or override readable foregrounds. Verify contrast in real combinations. Use linework and quiet grain/grid sparingly (not across all text); no glow or heavy gradient as a default. Project imagery can retain its own original colors.
 
 ### Typography
 
-Candidate families: Space Grotesk (display), Manrope (body), IBM Plex Mono (metadata). P3 may use two families rather than three if the visual result is stronger; no font is mandatory until reviewed. Use licensed/self-hosted font assets or verified system fallbacks; load only useful weights. Do not fake a typeface in the final screenshot. Suggested baseline:
+The approved P3 pairing is Space Grotesk for display and detail labels, and Manrope for body text. Both are self-hosted and licensed. IBM Plex Mono was evaluated and is not shipped. Scale targets:
 
 - Display hero: `clamp(3rem, 8vw, 7.5rem)` adjusted to name length; avoid clipping and decorative all-caps for long prose.
 - Section display: `clamp(2rem, 4vw, 4rem)`; case-study title may use a distinct editorial scale.
 - Body: 16–18 px, 1.55–1.7 line-height; reading columns approximately 60–75 characters.
-- Metadata: 12–14 px, mono sparingly; important information must not become tiny uppercase labels.
+- Metadata: 12–14 px for short labels; use normal case and larger text for the values.
 - Large headings use intentional tracking and wrapping; no arbitrary oversized typography hiding meaning.
 
 ### Layout and components
@@ -86,11 +86,11 @@ Mobile: concise project list or compact index and selected preview with clear di
 
 ### 4.3 Engineering Practice
 
-Present Understand, Design, Engineer, Deliver & Evolve as a connected, evidence-linked model. A lightweight diagram can illustrate relationships/iteration; selecting stages reveals concise evidence and relevant project links. It is a personal approach, not a claim that every project follows this exact methodology. All stage descriptions remain accessible in static or reduced-motion mode. No skill-bar percentages, giant icon wall or faux system telemetry.
+Present Understand, Design, Engineer, Deliver & Evolve as a connected, evidence-linked model. A lightweight diagram can illustrate relationships/iteration; selecting stages reveals concise evidence and relevant project links. It is a personal approach, not a claim that every project follows this exact methodology. All stage descriptions remain accessible in static or reduced-motion mode. No skill-bar percentages, giant icon wall or faux system telemetry. P4 uses a numbered stage index beside the introduction on desktop; its stable selection panel sits below the controls so they do not shift on mobile.
 
 ### 4.4 Professional Journey
 
-Use an editorial chronological track or selectively expandable experience entries. Default emphasis on current RESORA role and technical mentoring, then education and relevant leadership. Roles overlap: show actual ranges, not a misleading linear sequence. Older roles may be more compact but readable without interaction. Mobile is a simple vertical structure. Timeline selection or line drawing is enhancement, not a prerequisite to reading dates.
+Use an editorial chronological track or selectively expandable experience entries. Default emphasis on current RESORA role and technical mentoring, then education and relevant leadership. Roles overlap: show actual ranges, not a misleading linear sequence. Older roles may be more compact but readable without interaction. Mobile is a simple vertical structure. P4 uses a static date-and-role register with larger titles for project leadership and technical mentoring. On mobile the dates stack above the entries; all summaries remain visible.
 
 ### 4.5 Connection
 
@@ -108,4 +108,4 @@ Four verbs: Construct (formation), Transform (state/layout change), Connect (rel
 
 P3 prototype is the first real visual decision gate. Provide desktop and mobile browser screenshots, a live walkthrough of the hero and work index, evidence-switch behavior, reduced-motion test, and at least one representative project layout direction. Evaluate type scale with real names/long project titles and real images where available. Owner must assess visual identity, readability, animation feel, and whether the inside/outside metaphor actually improves exploration. If the hero or archive feels like a generic template, iterate those before building remaining sections. Do not compensate by adding more effects.
 
-Working choices pending approval: exact geometry, font files/weights, final accent values, optional photo, and optional enhancements. Route and content decisions are documented in PRD/CONTENT. Never silently expand scope to implement every reference.
+The owner approved the P3 geometry, type pairing, palette, and archive as the P4 baseline. P4 extends that system with shared case-study metadata and project-specific narratives, not a fixed section template. Media, optional portrait, and any further visual changes remain subject to review.

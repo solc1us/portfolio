@@ -1,9 +1,28 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import StudioEntrance from "../components/StudioEntrance.astro";
+import ProfessionalJourney from "../components/ProfessionalJourney.astro";
+import EngineeringApproach from "../islands/EngineeringApproach.svelte";
 import WorkArchive from "../islands/WorkArchive.svelte";
-import { contactLinks, experience, profile } from "../content/profile";
+import { contactLinks, engineeringStages, profile } from "../content/profile";
 import { projectPath, projects } from "../content/projects";
+
+const stages = engineeringStages.map(
+  ({ id, title, description, projects: refs }) => ({
+    id,
+    title,
+    description,
+    links: refs.map(({ slug, context }) => {
+      const project = projects.find((item) => item.slug === slug);
+      if (!project) throw new Error(`Unknown approach project: ${slug}`);
+      return {
+        label: project.shortTitle ?? project.title,
+        href: projectPath(slug),
+        context,
+      };
+    }),
+  }),
+);
 ---
 
 <BaseLayout
@@ -18,94 +37,83 @@ import { projectPath, projects } from "../content/projects";
     class="editorial-grid editorial-section"
     aria-labelledby="practice-heading"
   >
-    <h2 id="practice-heading">Engineering Approach</h2>
-    <ol class="stage-list">
-      <li>Understand</li>
-      <li>Design</li>
-      <li>Engineer</li>
-      <li>Deliver &amp; Evolve</li>
-    </ol>
+    <header>
+      <h2 id="practice-heading">Engineering Approach</h2>
+      <p class="section-intro">{profile.introduction}</p>
+      <p class="section-intro">
+        These are recurring parts of my work, not a fixed sequence for every
+        project.
+      </p>
+    </header>
+    <EngineeringApproach {stages} client:load />
   </section>
 
-  <section
-    id="experience"
-    class="editorial-grid editorial-section"
-    aria-labelledby="experience-heading"
-  >
-    <h2 id="experience-heading">Experience &amp; Education</h2>
-    <ul class="index" role="list">
-      {experience.map(({ period, role, organization, projectSlug }) => (
-        <li class="entry">
-          <p class="entry-meta">{period}</p>
-          <h3>{role}</h3>
-          <p>
-            {projectSlug ? (
-              <a href={projectPath(projectSlug)}>{organization}</a>
-            ) : (
-              organization
-            )}
-          </p>
-        </li>
-      ))}
-    </ul>
-  </section>
+  <ProfessionalJourney />
 
   <section
     id="contact"
-    class="editorial-grid editorial-section"
+    class="editorial-grid editorial-section contact"
     aria-labelledby="contact-heading"
   >
     <h2 id="contact-heading">Contact</h2>
-    <ul class="index" role="list">
-      {contactLinks.map(({ href, label }) => (
+    <div>
+      <p class="contact-lead">Find my work and source code on GitHub.</p>
+      <ul class="contact-links" role="list">
+        {contactLinks.map(({ href, label }) => (
+          <li>
+            <a href={href}>{label}</a>
+          </li>
+        ))}
         <li>
-          <a class="inline-action" href={href}>
-            {label}
-          </a>
+          <a href="#work">Back to Selected Work</a>
         </li>
-      ))}
-    </ul>
+      </ul>
+    </div>
   </section>
 </BaseLayout>
 
 <style>
-  .inline-action {
+  .editorial-section {
+    align-items: start;
+    padding-block: clamp(1.75rem, 4vw, 3.5rem) var(--section-space);
+    border-block-start: 1px solid var(--color-line);
+  }
+  h2 {
+    max-inline-size: 12ch;
+    font-size: clamp(2.15rem, 4.5vw, 4.25rem);
+    font-weight: 550;
+    line-height: 1;
+    letter-spacing: -0.055em;
+  }
+  .section-intro {
+    max-inline-size: 38ch;
+    margin-block-start: 0.85rem;
+    color: var(--color-muted);
+    font-size: 0.94rem;
+  }
+  .contact {
+    padding-block-end: clamp(3rem, 10vw, 9rem);
+  }
+  .contact-lead {
+    font-size: var(--type-lead);
+  }
+  .contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.25rem;
+    margin-block-start: 0.6rem;
+    list-style: none;
+  }
+  .contact-links a {
     display: inline-flex;
     align-items: center;
     min-block-size: 2.75rem;
   }
-
-  .editorial-section {
-    padding-block: clamp(1.5rem, 4vw, 3rem) var(--section-space);
-    border-block-start: 1px solid var(--color-line);
+  .contact-links li:first-child a {
+    color: var(--color-accent);
+    font-weight: 650;
   }
-
-  .index,
-  .stage-list {
-    margin: 0;
-    padding: 0;
-  }
-
-  .index {
-    list-style: none;
-  }
-
-  .stage-list {
-    list-style: decimal inside;
-  }
-
-  .stage-list li + li {
-    margin-block-start: 0.5rem;
-  }
-
-  .entry + .entry {
-    border-block-start: 1px solid var(--color-line);
-    margin-block-start: 1.5rem;
-    padding-block-start: 1.5rem;
-  }
-
-  .entry-meta {
-    color: var(--color-muted);
-    font-size: var(--type-small);
+  .contact-links a:hover {
+    color: var(--color-ink);
   }
 </style>

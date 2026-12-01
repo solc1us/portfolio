@@ -1,6 +1,6 @@
 # Portfolio Content Specification
 
-Version 0.1 · English public copy · Owner-supplied facts and repository documentation · 2026-12-01
+Version 0.2 · English public copy · Owner-supplied facts and repository documentation
 
 This file is the factual source of truth, not a page layout. Public copy is a draft that may be tightened without changing meaning. Do not publish internal TODOs, unsupported claims, or example imagery as real evidence. Status is as reported during discovery, not a live health check. Reconfirm before release.
 
@@ -171,9 +171,11 @@ The last two roles are relevant for leadership and mentoring; keep their present
 - Professional portrait: optional; no photo approved. Do not invent or use a stock portrait as the owner.
 - Domain: pending.
 
-During prototype, clearly label missing assets as development placeholders. In production omit optional links/imagery not supplied, and require at least one approved usable professional contact path before launch.
+The P4 Contact section links to the confirmed GitHub profile only. Omit unsupplied links and imagery rather than showing placeholders. At least one approved, usable professional contact path is required before launch; confirm that path during publication review.
 
 ## 6. Publication checklist
+
+P4 case studies are text-first with a RESORA delivery sequence and the existing DeepRead system diagram. Alumni describes system capabilities as team work and does not assign unconfirmed modules. Solyn remains unreleased and describes product vision separately. Fall Detection presents research scope, not validation results. The unconfirmed inputs below are intentionally omitted from the rendered pages.
 
 - [ ] Confirm RESORA organization display name, stack, publishable screenshots and deployment description.
 - [ ] Confirm Alumni Attendance personal modules, dates, event context, and permission for screenshots/photos.

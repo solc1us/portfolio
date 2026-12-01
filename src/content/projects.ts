@@ -11,8 +11,11 @@ type EvidenceView = {
   description: string;
 };
 
+export type ProjectSlug =
+  "resora" | "alumni-attendance" | "deepread" | "solyn" | "fall-detection";
+
 export type Project = {
-  slug: string;
+  slug: ProjectSlug;
   title: string;
   shortTitle?: string;
   accent: string;

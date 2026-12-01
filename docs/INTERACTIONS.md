@@ -1,6 +1,6 @@
 # Interaction and Motion Specification
 
-Version 0.1 · Prototype baseline · 2026-12-01
+Version 0.2 · Core interactions through P4
 
 ## 1. Motion tokens and general rules
 
@@ -16,6 +16,8 @@ Version 0.1 · Prototype baseline · 2026-12-01
 Starting ease: CSS `cubic-bezier(.22,1,.36,1)` or GSAP `power3.out` for responsive entry; `power2.inOut` for controlled bidirectional transitions. They need not be numerically identical. Avoid bouncy easing unless specifically justified. Prefer transform and opacity; SVG drawing or other expensive properties only within bounded elements. Fast repeated inputs must interrupt or replace old timelines, not queue them. Never delay navigation or essential content solely for animation. Respect `prefers-reduced-motion` at initialization and if preference changes; keep interaction semantics and selection feedback. Auto-running nonessential motion lasting beyond five seconds needs a pause/stop mechanism or must stop automatically. Avoid flashing.
 
 ## 2. Core behavior contracts
+
+IX-01–06 are implemented in the approved P3 entrance and archive. Archive selection is explicit (no hover preview); the default is RESORA and DeepRead provides the two-view switch.
 
 ### IX-01 — Architectural hero formation (Core / P3)
 
@@ -45,11 +47,11 @@ For prototype use DeepRead as the first technical evidence example: browser → 
 
 ### IX-07 — Connected engineering process (Core / P4)
 
-Four stages from CONTENT, selected state defaults to Understand. Explicit buttons reveal short description and real project anchors; connections illustrate iteration, not a literal universal methodology. Native list with all descriptions when JS unavailable. Focus remains on activation control. Small line/indicator transitions; no continuous auto-cycling. Mobile vertical or wrapped accessible controls. Acceptance: all stages accessible, each evidence link correct, reduced motion equivalent.
+Implemented: four stages from CONTENT default to Understand. Native buttons update one evidence panel below the stable vertical index; focus remains on the activation control. The selected stage is indicated with `aria-pressed`, a highlight, and a short CSS rule transition. Without JS, all four descriptions and project links render inline. Reduced motion changes selection immediately. The stages describe recurring activities, not a universal sequence. Acceptance: all stages and project links work on desktop and mobile with equivalent reduced-motion content.
 
 ### IX-08 — Professional journey (Core / P4)
 
-Chronological ranges always visible; recent roles emphasized. Interactive track can select/expand details with buttons and `aria-expanded`, or use native disclosure. Don't imply non-overlap or hide experience in inaccessible panels. A line draw on entry/scroll is optional; no pinned lengthy scroll. Mobile uses vertical timeline/list. Acceptance: actual dates and summaries correct, keyboard/touch access, all content available without optional animation.
+Implemented: a static date-and-role register keeps all six ranges and summaries visible, including overlapping roles and education. The RESORA entry links to its case study. Mobile stacks each date above its role; there is no timeline animation or disclosure. Acceptance: actual dates and summaries are correct and accessible without JS.
 
 ## 3. Enhancements and experiments (not launch blockers)
 

@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Version | 0.2 |
-| Status | Consolidated baseline; visual execution subject to prototype review |
+| Status | Requirements baseline; P3 signature design approved |
 | Owner | Jeremy Marcelino |
 | Product | Personal portfolio website |
 | Internal creative concept | Living Studio — Software as Architecture |
@@ -120,6 +120,6 @@ The initial release is acceptable when the professional identity and all five pr
 
 ## 9. Roadmap and decision ownership
 
-Use `ROADMAP.md` as the only detailed phase plan. P0 scaffold exists in the repository; P1 discovery and creative direction are consolidated in this baseline; P2 prepares implementation; P3 validates the signature experience before broad build-out. Visual quality is gated by owner review, not merely a passing build.
+Use `ROADMAP.md` as the only detailed phase plan. The P3 signature experience is approved as the visual baseline for P4; the complete core content structure and publication each have separate owner review gates.
 
-`DESIGN.md` defines visual direction; `INTERACTIONS.md` defines behavior; `CONTENT.md` owns factual content; `TECHNICAL.md` owns architecture; `AGENTS.md` governs agent work. Remaining decisions include final typeface/palette execution, signature geometry, optional photo, contact/resume details, final domain, assets, and individual contribution details noted in `CONTENT.md`. Resolve via prototype or owner confirmation; do not silently invent them.
+`DESIGN.md` defines visual direction; `INTERACTIONS.md` defines behavior; `CONTENT.md` owns factual content; `TECHNICAL.md` owns architecture; `AGENTS.md` governs agent work. Pending owner decisions include optional photo, contact/resume details, domain, assets, and individual contribution details noted in `CONTENT.md`. Do not infer these from prototype approval.

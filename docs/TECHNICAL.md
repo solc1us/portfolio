@@ -4,11 +4,9 @@ Version 0.1 · Static Astro architecture · 2026-12-01
 
 ## 1. Repository baseline
 
-Repository: https://github.com/solc1us/portfolio (main). Scaffold was inspected during discovery, not executed. Reinspect current files before implementation; the lockfile and actual manifests take precedence over version examples in this document.
+Repository: https://github.com/solc1us/portfolio (`main`). Treat `package.json`, `package-lock.json`, and the active config as version and command sources. Use a compatible Node runtime and npm; setup is in `README.md`.
 
-Observed `package.json`: Astro `^7.4.13`, `@astrojs/svelte ^9.1.6`, Svelte `^5.59.2`, Tailwind `^4.3.5` with `@tailwindcss/vite`, GSAP `^3.15.1`, Lenis `^1.3.29`, `@astrojs/sitemap ^3.7.6`, strict Astro TypeScript config; Astro/Svelte checking and Prettier dependencies installed. Node engine `>=22.23.4` as observed; use a compatible installed runtime (Node 24 LTS proposed), do not downgrade/pin versions blindly. npm and committed `package-lock.json`. No new dependency is required for the planned prototype.
-
-`astro.config.mjs` integrates Svelte, sitemap, and Tailwind Vite plugin. No server adapter is required. `site` must be set when the production domain is confirmed. Existing scripts observed: `dev`, `build`, `preview`, `astro`. `check`, `format` and formatter config should be reconciled during P2 rather than assuming they already exist. Skills folder observed with frontend-design, seven GSAP skills, playwright-cli, and web-design-guidelines (nine entries in skills lock, plus local Playwright skill). Browser binary and local setup have not been verified.
+`astro.config.mjs` integrates Svelte, sitemap, and Tailwind. Output is static, with no server adapter. Set `site` once the production domain is confirmed.
 
 ## 2. Architecture and boundaries
 
@@ -61,41 +59,11 @@ portfolio/
   package-lock.json
 ```
 
-Do not create a parallel content CMS, giant universal component abstraction, or runtime route registry. Prefer plain typed modules for five projects; Astro content collections are optional if narrative content benefits from Markdown/MDX. Do not add MDX unless necessary. Keep project data reusable between archive and detail pages, with presentation kept separate. Use `getStaticPaths()` for dynamic static routes; derive links from stable slugs.
+Do not create a parallel content CMS, giant universal component abstraction, or runtime route registry. Prefer plain typed modules for five projects; Astro content collections are optional if narrative content benefits from Markdown/MDX. Do not add MDX unless necessary. Use `getStaticPaths()` for static case-study routes and derive links from stable slugs. `src/content/projects.ts` holds shared project identity, archive evidence, and vision; `src/content/caseStudies.ts` holds route-only narrative and links, keyed by project slug and not sent to the archive island. `CaseStudyLayout.astro` renders shared metadata and varied sections; DeepRead reuses the archive’s system diagram without hydration. `EngineeringApproach.svelte` owns stage selection; the experience register is static Astro.
 
 ## 4. Content model
 
-A simple TypeScript model should encode allowed project statuses and evidence types, with no fake defaults. Example contract (illustrative, adapt naming to actual code):
-
-```ts
-type EvidenceKind = 'product' | 'workflow' | 'engineering' | 'development' | 'research' | 'approach';
-type EvidenceState = 'actual' | 'simplified';
-interface EvidenceView {
-  kind: EvidenceKind;
-  label: string;
-  state: EvidenceState;
-  description: string;
-  assetKey?: string; // approved local asset registry key, not a fabricated URL
-  diagramKey?: string;
-}
-interface Project {
-  slug: string;
-  title: string;
-  shortTitle?: string;
-  subtitle: string;
-  role: string;
-  status: string;
-  period?: string;
-  context?: string;
-  summary: string;
-  accent: string;
-  views: EvidenceView[]; // ordered; may be empty
-  vision?: string; // explicitly labeled product vision, never evidence
-  sections: { id: string; heading: string; paragraphs: string[] }[];
-  stack?: string[];
-  links?: { label: string; href: string }[];
-}
-```
+The record shapes are defined in `src/content/projects.ts`, `src/content/caseStudies.ts`, and `src/content/profile.ts`. Keep archive evidence, editorial narrative, and planned product vision distinct. Use approved local assets if added later; do not create placeholder asset URLs or empty schema fields.
 
 Treat absent fields as absent; optional links omitted, not `#` placeholders. Require unique slugs/section IDs and correct route links. Zero evidence views render the complete project summary only (plus separately labeled vision when available); one renders inline without a switch; two or more support a P3 switch that defaults to the first view. Never render an empty evidence panel, disabled switch or fabricated media. Text-first evidence and factually supported simplified diagrams are valid; product vision is not evidence of implementation. Project order is explicit; no public priority enum or tier label needed. Evidence descriptions must be renderable as text without visual-only interaction. Asset registry can use Astro image imports and serializable optimized URLs for islands. Avoid passing component instances, functions, or nonserializable values as hydration props. Public content is derived from `CONTENT.md`; internal TODOs remain out of rendered copy. Experience entries should support overlapping date ranges; preserve actual display date strings. Store contact links separately.
 
@@ -111,19 +79,7 @@ Use Svelte state for selection and supported view; scope animation to DOM compon
 
 ## 7. Build, scripts and tools
 
-Reinspect manifest and use existing commands. If missing, add useful local scripts in P2 after verifying compatibility:
-
-```bash
-npm ci
-npm pkg set 'scripts.check=astro check && svelte-check'
-npm pkg set 'scripts.format=prettier --write src'
-npm pkg set 'scripts.format:check=prettier --check src'
-npm run check
-npm run build
-npm run dev
-```
-
-Configure Prettier Astro/Svelte plugins and overrides as needed; avoid reformatting vendored `.agents` skills or lockfiles unintentionally. If a script fails due to version/tooling, diagnose and report before changing dependencies. Do not treat a command proposal as tested. Use repo's documented Astro background commands only after confirming installed CLI support; normal dev script is fallback. Use Playwright CLI skill and available Chromium for interactive checks/screenshots. No need for a separate comprehensive automated test framework unless repeated state defects warrant it.
+Run the existing check (Astro and Svelte), format check, and build scripts listed in `README.md`. Use the installed Astro CLI's supported dev/preview options and Playwright for targeted browser review. Diagnose tooling failures before changing dependencies; do not add a test framework for checks the existing tools cover.
 
 Skills: read applicable local `.agents/skills/*/SKILL.md` and framework docs for the current task. frontend-design for composition; relevant gsap-* for motion; playwright-cli for browser feedback; web-design-guidelines for final usability. Skills are supplementary, not authority to override portfolio decisions or execute unrelated actions. Do not install new skills/packages without a concrete need and owner approval.
 

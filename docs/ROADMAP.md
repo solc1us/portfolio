@@ -1,6 +1,6 @@
 # Implementation Roadmap
 
-Version 0.1 · 2026-12-01
+Version 0.2 · Through P4 implementation
 
 ## 1. Working method
 
@@ -8,13 +8,13 @@ Build in coherent, reviewable phases. The owner is final design/product authorit
 
 ## 2. Phase overview
 
-| Phase | Goal | Status at consolidation |
+| Phase | Goal | Status |
 |---|---|---|
-| P0 | Scaffold Astro/Svelte and dependencies/skills | Scaffold exists; local checks not independently verified |
-| P1 | Discovery, positioning, creative direction | Consolidated baseline; detailed visual execution pending P3 |
-| P2 | Documentation and technical foundation | Ready to start once owner installs docs |
-| P3 | Signature interactive prototype | Pending; main design review gate |
-| P4 | Complete core portfolio and all case studies | Pending |
+| P0 | Scaffold Astro/Svelte and dependencies/skills | Implemented |
+| P1 | Discovery, positioning, creative direction | Consolidated baseline |
+| P2 | Documentation and technical foundation | Implemented and approved |
+| P3 | Signature interactive prototype | Implemented and approved; baseline for P4 |
+| P4 | Complete core portfolio and all case studies | Implemented and verified; owner review pending |
 | P5 | Actual content/assets, responsive refinement, motion polish | Pending |
 | P6 | Release verification and deployment | Pending |
 
@@ -48,6 +48,8 @@ Exit/stop: owner reviews the actual experience, not just code. Required: strong 
 
 **P4.3 Integration**: connect homepage, case-study navigation, responsive layouts, keyboard and static fallback. Check direct refresh/back, representative project selection, build/type check. Stop for owner review of full content structure; unresolved assets recorded rather than invented.
 
+P4.1 and P4.2 are implemented: evidence-linked stages, experience register, GitHub contact, and five text-first narratives. P4.3 passed type, format, build, and representative Chromium checks, including keyboard, touch, no-JS fallback, and direct case-study navigation. Publication inputs remain in [CONTENT.md](CONTENT.md#6-publication-checklist).
+
 ## 6. P5 — Content and refinement
 
 **P5.1 Owner inputs**: confirm details listed in CONTENT, collect and sanitize real images, screenshots, evidence, contact, optional resume/photo. Remove all development placeholders from publishable pages. Confirm roles and status, not just feature lists.
@@ -66,6 +68,6 @@ Exit/stop: owner reviews the actual experience, not just code. Required: strong 
 
 Use a concise report: scope completed; key files/decisions; screenshots or walkthrough when visual; checks and outcomes; blockers or owner inputs; proposed next phase and stop point. Include commit message suggestion if requested, but do not commit automatically. Prefer one review per phase except P3 visual iteration when necessary. No manufactured test counts or requirement traceability spreadsheets.
 
-## 9. Immediate handoff
+## 9. Current gate
 
-After docs are added: Codex starts P2.1–P2.3, then stops for foundation review. P3 can be explicitly authorized together with P2 if owner wants a combined prototype pass, but P3 review remains required before P4. Do not treat implementation of all 15 interaction candidates as the scope of P2 or P3.
+Review the complete P4 core content structure before authorizing P5 asset collection and polish. The P3 entrance and archive remain the approved signature experience.

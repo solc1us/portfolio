@@ -1,0 +1,110 @@
+---
+import { experience } from "../content/profile";
+import { projectPath } from "../content/projects";
+---
+
+<section id="experience" class="journey" aria-labelledby="experience-heading">
+  <header class="journey-heading">
+    <h2 id="experience-heading">Experience &amp; Education</h2>
+    <p>
+      My studies at Telkom University overlap with work in software delivery,
+      teaching, and team leadership.
+    </p>
+  </header>
+  <ul class="journey-list" role="list">
+    {experience.map(
+      ({ period, role, organization, summary, projectSlug }, index) => (
+        <li class:list={["journey-entry", { recent: index < 2 }]}>
+          <p class="period">{period}</p>
+          <div>
+            <h3>{role}</h3>
+            <p class="organization">
+              {projectSlug ? (
+                <a href={projectPath(projectSlug)}>{organization}</a>
+              ) : (
+                organization
+              )}
+            </p>
+            <p class="summary measure">{summary}</p>
+          </div>
+        </li>
+      ),
+    )}
+  </ul>
+</section>
+
+<style>
+  .journey {
+    border-block-start: 1px solid var(--color-line);
+    padding-block: clamp(1.75rem, 4vw, 3.5rem) var(--section-space);
+  }
+  .journey-heading {
+    display: grid;
+    gap: 0.7rem var(--grid-gap);
+    align-items: end;
+    margin-block-end: clamp(1.25rem, 4vw, 2.75rem);
+  }
+  h2 {
+    max-inline-size: 17ch;
+    font-size: clamp(2.15rem, 4.5vw, 4.25rem);
+    font-weight: 550;
+    line-height: 1;
+    letter-spacing: -0.055em;
+  }
+  .journey-heading p {
+    font-size: 0.93rem;
+    color: var(--color-muted);
+    max-inline-size: 42ch;
+  }
+  .journey-list {
+    list-style: none;
+    border-block-end: 1px solid var(--color-line);
+  }
+  .journey-entry {
+    display: grid;
+    gap: 0.4rem var(--grid-gap);
+    align-items: baseline;
+    padding-block: 1.1rem;
+    border-block-start: 1px solid var(--color-line);
+  }
+  .recent {
+    padding-block: clamp(1.35rem, 3.1vw, 2.4rem);
+  }
+  .recent h3 {
+    font-size: clamp(1.35rem, 2.15vw, 2rem);
+    font-weight: 600;
+    letter-spacing: -0.032em;
+  }
+  .period {
+    color: var(--color-muted);
+    font: 0.9rem/1.35 var(--font-detail);
+    font-variant-numeric: tabular-nums;
+  }
+  .recent .period {
+    color: var(--color-accent);
+  }
+  .organization {
+    margin-block-start: 0.33rem;
+    font-size: 0.93rem;
+  }
+  .organization a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+    color: var(--color-accent);
+  }
+  .organization a:hover {
+    color: var(--color-ink);
+  }
+  .summary {
+    margin-block-start: 0.65rem;
+    color: var(--color-muted);
+    font-size: 0.94rem;
+  }
+  @media (min-width: 48rem) {
+    .journey-heading,
+    .journey-entry {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    }
+  }
+</style>
