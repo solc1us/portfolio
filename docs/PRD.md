@@ -1,402 +1,125 @@
-# PERSONAL PORTFOLIO WEBSITE
+# Personal Portfolio — Product Requirements Document
 
-## Product Requirements Document
+| Field | Value |
+|---|---|
+| Version | 0.2 |
+| Status | Consolidated baseline; visual execution subject to prototype review |
+| Owner | Jeremy Marcelino |
+| Product | Personal portfolio website |
+| Internal creative concept | Living Studio — Software as Architecture |
+| Language | English |
+| Architecture | Static, frontend-only |
+| Date | 2026-12-01 |
 
-| Document Information | Details                      |
-| -------------------- | ---------------------------- |
-| Version              | v0.1                         |
-| Status               | Draft — Pending Approval     |
-| Product              | Personal Portfolio Website   |
-| Product Type         | Interactive Personal Website |
-| Platform             | Web                          |
-| Architecture         | Frontend-only                |
-| Document Language    | English                      |
+## 1. Product overview
 
-# 1. Product Overview
+A professional, interactive portfolio for Jeremy Marcelino, a Software Engineering student at Telkom University (2024 cohort) whose work spans full-stack development, requirements engineering, product delivery, and technical leadership. The public professional title is **Software Engineer**; a product-minded approach is the positioning, not a separate job title.
 
-The Personal Portfolio Website is an interactive digital experience designed to communicate the owner's professional identity, capabilities, experiences, achievements, and selected projects.
+The website is intended to replace the need to send a portfolio PDF. It should be memorable enough to encourage exploration while remaining useful to a visitor who wants to evaluate experience, individual contributions, engineering decisions, and evidence quickly. A downloadable resume is a separate, optional asset.
 
-Unlike conventional portfolio websites that primarily present information through static, sequential sections, this website aims to create a distinctive and memorable experience through intentional visual design, interactive storytelling, and purposeful motion.
+### Objectives
 
-The website must balance creative expression with professional credibility. Visual presentation and animation should enhance the communication of information rather than distract visitors from it.
+- Support career opportunities, personal branding, and sharing selected projects through direct URLs.
+- Communicate the owner's ability to understand problems, design systems, implement software, and participate in delivery and iteration.
+- Show actual product and engineering work, including collaborative and independent projects, rather than relying on generic claims or skill ratings.
+- Demonstrate frontend craftsmanship through a coherent interactive experience, not unrelated animations.
 
-## 1.1 Product Vision
+### Audience and success
 
-Create a memorable, carefully crafted portfolio experience that demonstrates professional capabilities through both its content and the quality of the website itself.
+Primary: recruiters, hiring managers, engineering teams, and potential collaborators. Secondary: academic and professional contacts and other developers.
 
-## 1.2 Product Direction
+A visitor should be able to identify the owner, professional role, work, and contact paths without waiting for animations or navigating through a mandatory experience. A deeper visitor should be able to explore project evidence and understand the owner's role, context, decisions, status, and limitations. Each published case study must be directly shareable. No numerical conversion or traffic target is assumed; feedback from representative visitors and owner review is sufficient for the initial release.
 
-**Interactive, expressive, and professionally grounded.**
+## 2. Product principles
 
-The website should be inspired by high-quality creative developer portfolios while remaining accessible, intuitive, and suitable for professional evaluation.
+1. Content first, experience enhanced: animation reinforces hierarchy, relationships, exploration, or feedback.
+2. Distinctive but usable: a coherent visual metaphor with familiar public navigation; no mandatory puzzles, loaders, drag gestures, or scroll sequences.
+3. Evidence before claims: distinguish personal contribution from team capabilities, deployment from adoption, and roadmap from implemented functionality.
+4. Progressive enhancement: readable static content, native navigation, keyboard access, and reduced-motion alternatives.
+5. Purposeful scope: no backend, unnecessary dependencies, or elaborate QA infrastructure for its own sake.
 
-# 2. Product Objectives
+## 3. Scope and information architecture
 
-- Establish a distinctive personal and professional identity.
-- Communicate technical capabilities and professional experience clearly.
-- Showcase selected projects through meaningful presentations and case studies.
-- Encourage visitors to actively explore the website.
-- Demonstrate attention to frontend engineering, interaction design, and product quality.
-- Provide convenient access to professional contact information and external profiles.
-- Avoid generic templates and visually interchangeable portfolio designs.
+### In scope
 
-# 3. Target Audience
+- English identity, introduction, and technical interests.
+- Custom editorial visual identity and architectural signature hero.
+- One Selected Work collection with five projects, without public flagship/featured/research tiers.
+- Interactive work index and project-specific previews, with deeper technical/research evidence when useful.
+- Dedicated, shareable project detail pages.
+- Engineering approach (Understand → Design → Engineer → Deliver & Evolve) tied to real work.
+- Education, relevant professional and leadership experience, contact, and verified external links.
+- Responsive layouts, accessibility, metadata, social previews, static build and deployment.
 
-## 3.1 Primary Audience
+### Out of scope
 
-- Recruiters and hiring managers.
-- Engineering and product professionals.
-- Potential collaborators.
-- Professional and academic connections.
+Authentication, database, CMS, server-side contact processing, blog, multilingual UI, analytics/tracking by default, gamification, simulated desktop OS, and any implementation of the portfolio's showcased products themselves. A project archive route, WebGL, command palette, and elaborate media interactions are optional only after core experience review.
 
-## 3.2 Secondary Audience
+### Proposed routes (baseline)
 
-- Developers and designers seeking inspiration.
-- Visitors interested in the owner's projects and professional journey.
+| Route | Purpose |
+|---|---|
+| `/` | Main portfolio experience; direct section links `#work`, `#practice`, `#experience`, `#contact` |
+| `/work/resora/` | RESORA case study |
+| `/work/alumni-attendance/` | Alumni Event & Attendance System case study |
+| `/work/deepread/` | DeepRead case study |
+| `/work/solyn/` | Solyn development and product vision |
+| `/work/fall-detection/` | Research / competition case study |
+| `/resume.pdf` | Optional, only once an approved PDF is supplied |
 
-## 3.3 Audience Expectations
+Navigation is hybrid: continuous main experience plus independent project pages. This is the working design decision, not a requirement for a separate mode or duplicate website. No `/work/` archive is required at launch. The public navigation uses clear labels rather than internal concept names.
 
-Visitors should be able to understand the owner's identity, professional positioning, relevant experience, and capabilities without requiring extensive exploration.
+## 4. Content inventory and priority
 
-Visitors who choose to explore further should discover additional information through engaging interactions and detailed project presentations.
+Default order: RESORA, Alumni Attendance, DeepRead, Solyn, Fall Detection. All appear within the same work collection. RESORA leads by default because it demonstrates live product delivery and leadership; Alumni Attendance demonstrates software used at real events; DeepRead demonstrates independent end-to-end development. Solyn and Fall Detection show ongoing exploration and research. Ordering and editorial depth convey importance, not badges or arbitrary size differences.
 
-# 4. Product Principles
+See `CONTENT.md` for copy, facts, evidence, and outstanding inputs. No unsupported metrics, invented screenshots, or misleading claims. Project status must be visible near each project summary. Any planned capability must be labeled accordingly.
 
-## 4.1 Content First, Experience Enhanced
+## 5. Functional requirements
 
-Content remains the primary purpose of the website. Visual design and interaction must support its communication.
+| ID | Requirement | Priority | Acceptance |
+|---|---|---|---|
+| FR-01 | Present name, Software Engineer title, and product-minded positioning. | Must | Visible on initial render, including with motion disabled. |
+| FR-02 | Provide direct navigation to work, experience, and contact. | Must | Native links, usable keyboard focus, back/forward behavior, no animation gate. |
+| FR-03 | Provide a coherent interactive hero. | Must | Approved visual forms/responds without covering content; static mobile/reduced-motion fallback. |
+| FR-04 | Present all five projects through a selectable work index. | Must | Each is reachable by keyboard, touch and pointer; correct preview, status, role, and case-study link. |
+| FR-05 | Offer relevant project-specific evidence views. | Must | Technical, workflow, or research views only where supported; no forced identical system diagrams. |
+| FR-06 | Provide independent case-study routes. | Must | Direct access and refresh work; readable overview, role, status, relevant evidence and limitations. |
+| FR-07 | Explain engineering approach using project evidence. | Must | Each stage links or refers to appropriate actual work; no arbitrary skill percentages. |
+| FR-08 | Present relevant education and experience. | Must | Dates and roles remain readable without interactive exploration. |
+| FR-09 | Provide professional contact and profile links. | Must | Only approved, valid destinations shown; no fake email, resume, or LinkedIn URL. |
+| FR-10 | Provide consistent state feedback and purposeful motion. | Must | Clear selection/focus; reduced motion does not remove content or functionality. |
+| FR-11 | Provide transitions between major views. | Should | No broken history, stale state, focus loss, or animation-dependent navigation. |
+| FR-12 | Provide resume access if available. | Should | Actual approved PDF/link opens; omit if missing. |
+| FR-13 | Provide rich media/diagram enhancements when justified. | Could | Evidence accurate and accessible; standard alternative available. |
+| FR-14 | Offer extra archive or experimental navigation. | Could | Only after approval and a demonstrated need. |
 
-## 4.2 Distinctive, Not Generic
+## 6. Non-functional requirements
 
-The website must establish its own visual identity and interaction concept rather than reproduce common portfolio templates.
+| ID | Requirement |
+|---|---|
+| NFR-01 | Mobile-first adaptation from approximately 360 px, with no unintended horizontal overflow; tablet and desktop layouts remain coherent. |
+| NFR-02 | Aim for WCAG 2.2 AA fundamentals: semantic HTML, contrast, keyboard access, visible focus, meaningful names and alt text. No compliance claim without audit. |
+| NFR-03 | Respect `prefers-reduced-motion`; motion never gates content. Avoid uncontrolled persistent motion. |
+| NFR-04 | Optimize imagery, fonts, hydration and animation; no heavy effect without a measured reason. |
+| NFR-05 | Essential content and navigation remain usable if optional scripts/animation fail. |
+| NFR-06 | Use predictable routes, meaningful titles, metadata, and a sitemap once domain is configured. |
+| NFR-07 | Centralize typed content and design/motion tokens; avoid framework duplication. |
+| NFR-08 | No confidential organizational data, credentials, personal user information, or unapproved assets in public output or repo. |
+| NFR-09 | Validate on representative Chromium desktop/mobile viewports; check other available browsers where practical. |
 
-References should inform design decisions without becoming direct visual copies.
+Performance goals (not claims): LCP ≤ 2.5 s, CLS ≤ 0.1, INP ≤ 200 ms at the 75th percentile where field data becomes available. During development use lab LCP/CLS and interaction responsiveness as proxies; do not describe lab results as measured field INP.
 
-## 4.3 Exploration Without Friction
+## 7. Technical direction
 
-Visitors may discover information through interactive experiences, but essential information must remain directly accessible.
+Astro static output, TypeScript strict, Svelte 5 islands where state is necessary, Tailwind CSS 4 plus custom CSS, GSAP and its bundled plugins where useful, optional Lenis already installed, local content, Git/GitHub, proposed Vercel static hosting. No React integration or WebGL dependency by default. See `TECHNICAL.md` for implementation decisions and repository reconciliation.
 
-Navigation must not require visitors to complete animations, solve puzzles, or follow a mandatory sequence.
+## 8. Release acceptance
 
-## 4.4 Purposeful Motion
+The initial release is acceptable when the professional identity and all five project narratives are accurate; the approved hero/work archive are distinctive and functional; essential information can be reached directly; case studies work by URL; actual assets are approved; keyboard, mobile, and reduced-motion behavior work; no broken links or runtime errors are observed in representative flows; static build succeeds; and the owner approves visual quality and publication. Missing optional links or images may be omitted, but missing material claims or confidential assets cannot be published as placeholders.
 
-Animation should provide at least one meaningful benefit:
+## 9. Roadmap and decision ownership
 
-- Guide attention.
-- Communicate hierarchy.
-- Explain transitions.
-- Provide interaction feedback.
-- Establish atmosphere.
-- Support storytelling.
+Use `ROADMAP.md` as the only detailed phase plan. P0 scaffold exists in the repository; P1 discovery and creative direction are consolidated in this baseline; P2 prepares implementation; P3 validates the signature experience before broad build-out. Visual quality is gated by owner review, not merely a passing build.
 
-## 4.5 Professional Credibility
-
-Project descriptions, achievements, responsibilities, and outcomes must reflect actual contributions and verifiable information.
-
-Unverified metrics and fabricated professional claims are prohibited.
-
-## 4.6 Performance and Accessibility
-
-Creative presentation must not significantly compromise usability, responsiveness, accessibility, or loading performance.
-
-# 5. Product Scope
-
-## 5.1 In Scope
-
-- Personal introduction and professional positioning.
-- Custom visual identity.
-- Interactive hero experience.
-- Professional and academic journey.
-- Selected project showcase.
-- Dedicated project detail pages.
-- Skills and expertise presentation.
-- About section.
-- Professional contact information.
-- Resume access.
-- External professional profile links.
-- Responsive layouts.
-- Purposeful animation and interaction.
-- Search engine metadata and social sharing previews.
-- Static website deployment.
-
-## 5.2 Out of Scope
-
-- User authentication.
-- Database integration.
-- Backend services.
-- Administrative dashboard.
-- Content management system.
-- Real-time chat.
-- Server-side contact form processing.
-- E-commerce functionality.
-- Blog or article publishing system.
-- Multiple language support unless explicitly approved.
-
-# 6. Information Architecture
-
-The proposed structure consists of a primary portfolio experience supported by dedicated project pages.
-
-| Route        | Purpose                               |
-| ------------ | ------------------------------------- |
-| /            | Main interactive portfolio experience |
-| /work        | Optional dedicated project archive    |
-| /work/[slug] | Individual project case study         |
-| /resume.pdf  | Downloadable resume, if available     |
-
-The main experience should contain the following information domains:
-
-- Introduction
-- Professional journey
-- Selected work
-- Expertise
-- Personal background
-- Contact
-
-These domains define required content, not a mandatory visual sequence. The final arrangement and navigation model will be determined during creative concept development.
-
-# 7. Functional Requirements
-
-| ID    | Requirement                                                                                                                          | Priority    |
-| ----- | ------------------------------------------------------------------------------------------------------------------------------------ | ----------- |
-| FR-01 | The website shall present the owner's identity and professional positioning.                                                         | Must Have   |
-| FR-02 | The website shall provide an interactive hero experience.                                                                            | Must Have   |
-| FR-03 | The website shall present relevant professional and academic experiences.                                                            | Must Have   |
-| FR-04 | The website shall provide an interactive selected-work showcase.                                                                     | Must Have   |
-| FR-05 | Visitors shall be able to access individual project details.                                                                         | Must Have   |
-| FR-06 | Project details shall describe context, responsibilities, implementation, and outcomes where available.                              | Must Have   |
-| FR-07 | The website shall communicate relevant skills and areas of expertise.                                                                | Must Have   |
-| FR-08 | Visitors shall be able to access contact information and professional profiles.                                                      | Must Have   |
-| FR-09 | The website shall provide access to a resume when one is supplied.                                                                   | Should Have |
-| FR-10 | Visitors shall be able to navigate directly to essential information without completing an interactive sequence.                     | Must Have   |
-| FR-11 | The website shall provide visual feedback for interactive elements.                                                                  | Must Have   |
-| FR-12 | The website shall provide appropriate transitions between major views.                                                               | Should Have |
-| FR-13 | The website may provide a dedicated archive for additional projects.                                                                 | Could Have  |
-| FR-14 | The website may include a distinctive interactive visual or experimental experience when supported by the approved creative concept. | Could Have  |
-
-# 8. Content Requirements
-
-## 8.1 Personal Identity
-
-- Full name.
-- Professional title.
-- Professional positioning statement.
-- Short introduction.
-- Optional personal photograph.
-
-## 8.2 Professional Journey
-
-Each relevant experience should include:
-
-- Organization or institution.
-- Role or achievement.
-- Time period.
-- Responsibilities or context.
-- Relevant contributions.
-- Supporting media, if available.
-
-## 8.3 Projects
-
-Each featured project should contain:
-
-- Project name.
-- Short description.
-- Project category.
-- Project status.
-- Individual role and responsibilities.
-- Problem or opportunity.
-- Approach and implementation.
-- Relevant technical or product decisions.
-- Technologies used.
-- Screenshots or supporting media.
-- Outcomes, when verifiable.
-- Repository or live demonstration links, where publicly available.
-
-The website must distinguish individual contributions from team achievements.
-
-## 8.4 Expertise
-
-Expertise should be communicated through meaningful categories and supported by relevant experience.
-
-Arbitrary skill percentages and unsupported proficiency ratings should not be used.
-
-## 8.5 Contact
-
-- Email address.
-- LinkedIn profile.
-- GitHub profile.
-- Resume.
-- Other relevant professional platforms.
-
-# 9. Experience and Design Requirements
-
-## 9.1 Creative Concept
-
-The website must establish a coherent creative concept that connects its visual language, information architecture, and interactions.
-
-It should not be limited to conventional sections decorated with unrelated entrance animations.
-
-The selected concept should provide:
-
-- A distinctive first impression.
-- A consistent visual metaphor or design language.
-- A meaningful exploration mechanism.
-- Clear information hierarchy.
-- A recognizable interaction style.
-
-The final creative concept requires approval before implementation.
-
-## 9.2 Hero Experience
-
-The hero should establish identity and atmosphere immediately.
-
-It should include a distinctive visual or interaction element while maintaining readable professional information and clear navigation.
-
-## 9.3 Journey Experience
-
-Professional and academic experiences should be presented through a narrative-oriented interaction instead of relying exclusively on conventional experience cards.
-
-The experience should remain readable and navigable on mobile devices.
-
-## 9.4 Project Showcase
-
-Projects should be presented as individual experiences with recognizable identities.
-
-The showcase should encourage exploration while maintaining clear project titles, categories, and access to detailed information.
-
-Generic grids of identical cards should not be the default solution.
-
-## 9.5 Project Case Studies
-
-Project detail pages should prioritize clarity, evidence, professional context, and supporting visuals.
-
-The layout may be more restrained than the primary portfolio experience.
-
-## 9.6 Motion Design
-
-Proposed motion techniques include:
-
-- Animated typography.
-- Scroll-linked storytelling.
-- Interactive project previews.
-- Contextual hover effects.
-- Animated layout transitions.
-- Section-specific motion.
-- Subtle depth and parallax.
-- A signature interactive element.
-
-The final animation set must follow the approved creative concept.
-
-Animations should not be added solely to increase visual complexity.
-
-# 10. Design References
-
-| Reference          | URL                            | Primary Influence                                 |
-| ------------------ | ------------------------------ | ------------------------------------------------- |
-| Resanso            | https://www.resanso.dev/       | Interactive storytelling and project exploration  |
-| Brittany Chiang    | https://brittanychiang.com/    | Information architecture and professional clarity |
-| Dennis Snellenberg | https://dennissnellenberg.com/ | Motion design and visual polish                   |
-| Tamal Sen          | https://tamalsen.dev/          | Technical identity and visual direction           |
-| Piers Olenski      | https://piersolenski.com/      | Professional project presentation                 |
-| Giats              | https://giats.com/             | Experimental interaction and creative frontend    |
-
-The references serve as inspiration. Their layouts, branding, assets, and distinctive creative concepts must not be reproduced directly.
-
-# 11. Non-Functional Requirements
-
-| ID     | Category             | Requirement                                                                                     |
-| ------ | -------------------- | ----------------------------------------------------------------------------------------------- |
-| NFR-01 | Responsiveness       | Support desktop, tablet, and mobile layouts.                                                    |
-| NFR-02 | Accessibility        | Support keyboard navigation, visible focus indicators, semantic HTML, and appropriate contrast. |
-| NFR-03 | Motion Accessibility | Respect prefers-reduced-motion and provide equivalent access to content.                        |
-| NFR-04 | Performance          | Optimize assets, animation workloads, and JavaScript delivery.                                  |
-| NFR-05 | Reliability          | Essential content must remain available when optional animation or visual effects fail.         |
-| NFR-06 | Navigation           | Support predictable links, direct URLs, browser navigation, and meaningful page titles.         |
-| NFR-07 | Maintainability      | Allow content updates without unnecessary changes to presentation logic.                        |
-| NFR-08 | SEO                  | Provide descriptive metadata, canonical URLs, sitemap, and social sharing previews.             |
-| NFR-09 | Privacy              | Do not expose confidential project information or unnecessary personal data.                    |
-| NFR-10 | Compatibility        | Support modern desktop and mobile browsers.                                                     |
-
-## 11.1 Proposed Performance Targets
-
-- Largest Contentful Paint: 2.5 seconds or less.
-- Cumulative Layout Shift: 0.1 or less.
-- Interaction to Next Paint: 200 milliseconds or less.
-- No unnecessary animation blocking initial content access.
-- Responsive interaction on representative mobile devices.
-
-Core Web Vitals should be assessed using field data when available. Laboratory measurements may serve as preliminary development indicators.
-
-# 12. Proposed Technical Direction
-
-| Layer              | Technology                          |
-| ------------------ | ----------------------------------- |
-| Framework          | Next.js App Router                  |
-| Language           | TypeScript                          |
-| Styling            | Tailwind CSS and custom CSS         |
-| Animation          | GSAP and ScrollTrigger              |
-| Micro-interactions | CSS                                 |
-| Content Source     | Local typed content files           |
-| Rendering          | Static generation and export        |
-| Version Control    | Git and GitHub                      |
-| Hosting            | Vercel or equivalent static hosting |
-
-Additional dependencies, including Motion, Lenis, Three.js, or React Three Fiber, should only be introduced when justified by approved interaction requirements.
-
-No backend, authentication, database, or external content service is required for the initial release.
-
-# 13. Product Acceptance Criteria
-
-The initial release is considered acceptable when:
-
-- The website communicates a clear professional identity.
-- The visual experience has a coherent and distinctive creative concept.
-- The approved signature interactions are implemented.
-- Essential information can be accessed directly.
-- Selected projects contain accurate and meaningful descriptions.
-- Project detail pages support direct navigation.
-- Desktop and mobile experiences remain usable.
-- Animations support reduced-motion preferences.
-- No broken navigation or unresolved runtime errors exist.
-- The static production build succeeds.
-- The website does not expose confidential information.
-- The owner approves the final visual presentation.
-
-# 14. Implementation Overview
-
-| Phase | Name                   | Expected Outcome                                                         |
-| ----- | ---------------------- | ------------------------------------------------------------------------ |
-| P0    | Discovery and Content  | Approved positioning, content inventory, and project scope               |
-| P1    | Creative Direction     | Approved visual concept and interaction model                            |
-| P2    | Foundation             | Project setup, design tokens, typography, routing, and content structure |
-| P3    | Core Experience        | Functional portfolio sections and project detail pages                   |
-| P4    | Interactive Experience | Signature interactions, motion design, and transitions                   |
-| P5    | Content and Refinement | Real content, project assets, responsive refinement, and visual polish   |
-| P6    | Release                | Verification, production build, metadata, and deployment                 |
-
-Detailed implementation tasks will be defined in ROADMAP.md after the creative direction is approved.
-
-# 15. Open Decisions
-
-The following decisions remain pending:
-
-- Professional positioning and personal branding.
-- Primary website language.
-- Final creative concept and visual metaphor.
-- Color palette and typography.
-- Light theme, dark theme, or contextual themes.
-- Signature hero interaction.
-- Professional journey presentation.
-- Project exploration mechanism.
-- Featured projects and supporting assets.
-- Whether a dedicated project archive is necessary.
-- Whether 3D or WebGL is required.
-- Final domain and hosting provider.
-
-# 16. Supporting Documents
-
-- DESIGN.md — Creative direction, visual system, layouts, and motion specifications.
-- TECHNICAL.md — Architecture, implementation constraints, and engineering decisions.
-- ROADMAP.md — Development phases and acceptance criteria.
-- AGENTS.md — Implementation instructions and constraints for coding agents.
-
-All proposed decisions remain subject to owner approval before being treated as finalized requirements.
+`DESIGN.md` defines visual direction; `INTERACTIONS.md` defines behavior; `CONTENT.md` owns factual content; `TECHNICAL.md` owns architecture; `AGENTS.md` governs agent work. Remaining decisions include final typeface/palette execution, signature geometry, optional photo, contact/resume details, final domain, assets, and individual contribution details noted in `CONTENT.md`. Resolve via prototype or owner confirmation; do not silently invent them.
