@@ -1,0 +1,83 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+import { profile } from "../content/profile";
+
+interface Props {
+  title: string;
+  subtitle: string;
+  summary: string;
+  role: string;
+  status: string;
+}
+
+const { title, subtitle, summary, role, status } = Astro.props;
+---
+
+<BaseLayout title={`${title} | ${profile.name}`} description={summary}>
+  <article class="case-study">
+    <header>
+      <a class="back" href="/#work">
+        Back to Selected Work
+      </a>
+      <h1 class="display">{title}</h1>
+      <p class="subtitle">{subtitle}</p>
+    </header>
+    <div class="editorial-grid case-body">
+      <dl class="case-meta">
+        <div>
+          <dt>Role</dt>
+          <dd>{role}</dd>
+        </div>
+        <div>
+          <dt>Status</dt>
+          <dd>{status}</dd>
+        </div>
+      </dl>
+      <div class="measure case-copy">
+        <p class="lead">{summary}</p>
+        <slot />
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .case-study {
+    padding-block: clamp(2rem, 6vw, 6rem) var(--section-space);
+  }
+
+  .back {
+    display: inline-block;
+    padding-block: 0.625rem;
+    margin-block-end: clamp(1rem, 3vw, 2rem);
+  }
+
+  .subtitle {
+    color: var(--color-muted);
+    font-size: var(--type-lead);
+    margin-block-start: 1rem;
+  }
+
+  .case-body {
+    margin-block-start: var(--section-space);
+    padding-block-start: clamp(1.25rem, 4vw, 3rem);
+    border-block-start: 1px solid var(--color-line);
+  }
+
+  .case-meta > div + div {
+    margin-block-start: 1rem;
+  }
+
+  dt {
+    color: var(--color-muted);
+    font-size: var(--type-small);
+  }
+
+  .lead {
+    font-size: var(--type-lead);
+  }
+
+  .case-copy :global(section) {
+    margin-block-start: clamp(2rem, 4vw, 3.5rem);
+  }
+</style>

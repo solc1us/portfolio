@@ -1,1 +1,124 @@
 @import "tailwindcss";
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --color-canvas: #141714;
+    --color-surface: #242a24;
+    --color-ink: #e9eae2;
+    --color-muted: #a2aca0;
+    --color-accent: #b5caa9;
+    --color-line: #3c453b;
+    --font-body: system-ui, sans-serif;
+    --font-display: var(--font-body);
+    --type-small: 0.875rem;
+    --type-lead: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
+    --gutter: clamp(1.25rem, 5vw, 4.5rem);
+    --grid-gap: clamp(1.25rem, 3vw, 3rem);
+    --section-space: clamp(3rem, 8vw, 7rem);
+    --motion-micro: 160ms;
+    --motion-standard: 350ms;
+    --motion-layout: 500ms;
+    --motion-cinematic: 800ms;
+    --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    line-height: 1.6;
+  }
+
+  body {
+    font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 650;
+    line-height: 1.12;
+  }
+
+  h2 {
+    font-size: clamp(1.625rem, 1.35rem + 1.15vw, 2.5rem);
+    letter-spacing: -0.035em;
+  }
+
+  h3 {
+    font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  }
+
+  a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent);
+    text-underline-offset: 0.2em;
+  }
+
+  a:hover {
+    color: var(--color-accent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+  }
+
+  [id] {
+    scroll-margin-block-start: 1.25rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --motion-micro: 0ms;
+      --motion-standard: 0ms;
+      --motion-layout: 0ms;
+      --motion-cinematic: 0ms;
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  .frame {
+    width: min(100% - var(--gutter) * 2, 80rem);
+    margin-inline: auto;
+  }
+
+  .editorial-grid {
+    display: grid;
+    gap: var(--grid-gap);
+  }
+
+  @media (min-width: 48rem) {
+    .editorial-grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    }
+  }
+
+  .display {
+    font-size: clamp(2.75rem, 1.5rem + 6.4vw, 7.5rem);
+    letter-spacing: -0.065em;
+    max-inline-size: 18ch;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+
+  .measure {
+    max-inline-size: 65ch;
+  }
+
+  .skip-link {
+    position: fixed;
+    z-index: 2;
+    inset: 1rem auto auto var(--gutter);
+    padding: 0.625rem 1rem;
+    color: var(--color-ink);
+    background: var(--color-surface);
+  }
+
+  .skip-link:not(:focus) {
+    clip-path: inset(50%);
+  }
+}

@@ -4,6 +4,10 @@ dist/
 # generated types
 .astro/
 
+# local browser review artifacts
+.playwright/
+.playwright-cli/
+
 # dependencies
 node_modules/
 

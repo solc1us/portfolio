@@ -68,8 +68,8 @@ Do not create a parallel content CMS, giant universal component abstraction, or 
 A simple TypeScript model should encode allowed project statuses and evidence types, with no fake defaults. Example contract (illustrative, adapt naming to actual code):
 
 ```ts
-type EvidenceKind = 'product' | 'workflow' | 'engineering' | 'development' | 'vision' | 'research' | 'approach';
-type EvidenceState = 'actual' | 'simplified' | 'planned';
+type EvidenceKind = 'product' | 'workflow' | 'engineering' | 'development' | 'research' | 'approach';
+type EvidenceState = 'actual' | 'simplified';
 interface EvidenceView {
   kind: EvidenceKind;
   label: string;
@@ -89,14 +89,15 @@ interface Project {
   context?: string;
   summary: string;
   accent: string;
-  views: EvidenceView[];
+  views: EvidenceView[]; // ordered; may be empty
+  vision?: string; // explicitly labeled product vision, never evidence
   sections: { id: string; heading: string; paragraphs: string[] }[];
   stack?: string[];
   links?: { label: string; href: string }[];
 }
 ```
 
-Treat absent fields as absent; optional links omitted, not `#` placeholders. Require unique slugs/section IDs, a nonempty supported evidence/default view and correct route links. Project order is explicit; no public priority enum or tier label needed. Evidence descriptions must be renderable as text without visual-only interaction. Asset registry can use Astro image imports and serializable optimized URLs for islands. Avoid passing component instances, functions, or nonserializable values as hydration props. Public content is derived from `CONTENT.md`; internal TODOs remain out of rendered copy. Experience entries should support overlapping date ranges; preserve actual display date strings. Store contact links separately.
+Treat absent fields as absent; optional links omitted, not `#` placeholders. Require unique slugs/section IDs and correct route links. Zero evidence views render the complete project summary only (plus separately labeled vision when available); one renders inline without a switch; two or more support a P3 switch that defaults to the first view. Never render an empty evidence panel, disabled switch or fabricated media. Text-first evidence and factually supported simplified diagrams are valid; product vision is not evidence of implementation. Project order is explicit; no public priority enum or tier label needed. Evidence descriptions must be renderable as text without visual-only interaction. Asset registry can use Astro image imports and serializable optimized URLs for islands. Avoid passing component instances, functions, or nonserializable values as hydration props. Public content is derived from `CONTENT.md`; internal TODOs remain out of rendered copy. Experience entries should support overlapping date ranges; preserve actual display date strings. Store contact links separately.
 
 ## 5. Styles, assets and rendering
 
@@ -114,15 +115,15 @@ Reinspect manifest and use existing commands. If missing, add useful local scrip
 
 ```bash
 npm ci
-npm pkg set 'scripts.check=astro check && svelte-check'
-npm pkg set 'scripts.format=prettier --write src docs AGENTS.md'
-npm pkg set 'scripts.format:check=prettier --check src docs AGENTS.md'
+npm pkg set 'scripts.check=astro check'
+npm pkg set 'scripts.format=prettier --write src'
+npm pkg set 'scripts.format:check=prettier --check src'
 npm run check
 npm run build
 npm run dev
 ```
 
-Configure Prettier Astro/Svelte plugins and overrides as needed; avoid reformatting vendored `.agents` skills or lockfiles unintentionally. If a script fails due to version/tooling, diagnose and report before changing dependencies. Do not treat a command proposal as tested. Use repo's documented Astro background commands only after confirming installed CLI support; normal dev script is fallback. Use Playwright CLI skill and available Chromium for interactive checks/screenshots. No need for a separate comprehensive automated test framework unless repeated state defects warrant it.
+Add `svelte-check` once Svelte islands exist. Configure Prettier Astro/Svelte plugins and overrides as needed; avoid reformatting vendored `.agents` skills or lockfiles unintentionally. If a script fails due to version/tooling, diagnose and report before changing dependencies. Do not treat a command proposal as tested. Use repo's documented Astro background commands only after confirming installed CLI support; normal dev script is fallback. Use Playwright CLI skill and available Chromium for interactive checks/screenshots. No need for a separate comprehensive automated test framework unless repeated state defects warrant it.
 
 Skills: read applicable local `.agents/skills/*/SKILL.md` and framework docs for the current task. frontend-design for composition; relevant gsap-* for motion; playwright-cli for browser feedback; web-design-guidelines for final usability. Skills are supplementary, not authority to override portfolio decisions or execute unrelated actions. Do not install new skills/packages without a concrete need and owner approval.
 

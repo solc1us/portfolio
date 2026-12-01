@@ -9,6 +9,9 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "check": "astro check",
+    "format": "prettier --write src",
+    "format:check": "prettier --check src",
     "astro": "astro"
   },
   "dependencies": {

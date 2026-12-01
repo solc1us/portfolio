@@ -1,11 +1,184 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { contactLinks, experience, profile } from "../content/profile";
+import { projectPath, projects } from "../content/projects";
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<BaseLayout
+  title={`${profile.name} | ${profile.title}`}
+  description={profile.tagline}
+>
+  <section class="entrance" aria-labelledby="name">
+    <h1 id="name" class="display">
+      {profile.name}
+    </h1>
+    <div class="editorial-grid identity">
+      <p class="role">{profile.title}</p>
+      <div class="measure">
+        <p class="tagline">{profile.tagline}</p>
+        <p class="introduction">{profile.introduction}</p>
+        <a class="inline-action" href="#work">
+          View selected work
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section
+    id="work"
+    class="editorial-grid editorial-section"
+    aria-labelledby="work-heading"
+  >
+    <h2 id="work-heading">Selected Work</h2>
+    <ol class="index" role="list">
+      {projects.map((project) => (
+        <li class="entry">
+          <h3>
+            <a href={projectPath(project.slug)}>{project.title}</a>
+          </h3>
+          <p class="status">{project.status}</p>
+          <p class="measure summary">{project.summary}</p>
+          <p class="entry-meta">{project.role}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section
+    id="practice"
+    class="editorial-grid editorial-section"
+    aria-labelledby="practice-heading"
+  >
+    <h2 id="practice-heading">Engineering Approach</h2>
+    <ol class="stage-list">
+      <li>Understand</li>
+      <li>Design</li>
+      <li>Engineer</li>
+      <li>Deliver &amp; Evolve</li>
+    </ol>
+  </section>
+
+  <section
+    id="experience"
+    class="editorial-grid editorial-section"
+    aria-labelledby="experience-heading"
+  >
+    <h2 id="experience-heading">Experience &amp; Education</h2>
+    <ul class="index" role="list">
+      {experience.map(({ period, role, organization, projectSlug }) => (
+        <li class="entry">
+          <p class="entry-meta">{period}</p>
+          <h3>{role}</h3>
+          <p>
+            {projectSlug ? (
+              <a href={projectPath(projectSlug)}>{organization}</a>
+            ) : (
+              organization
+            )}
+          </p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section
+    id="contact"
+    class="editorial-grid editorial-section"
+    aria-labelledby="contact-heading"
+  >
+    <h2 id="contact-heading">Contact</h2>
+    <ul class="index" role="list">
+      {contactLinks.map(({ href, label }) => (
+        <li>
+          <a class="inline-action" href={href}>
+            {label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</BaseLayout>
+
+<style>
+  .entrance {
+    padding-block: var(--section-space);
+  }
+
+  .identity {
+    margin-block-start: clamp(1.25rem, 3vw, 2.5rem);
+  }
+
+  .role,
+  .tagline {
+    font-size: var(--type-lead);
+    font-weight: 600;
+  }
+
+  .role {
+    color: var(--color-accent);
+  }
+
+  .introduction {
+    margin-block-start: 0.75rem;
+    color: var(--color-muted);
+  }
+
+  .inline-action {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+  }
+
+  .identity .inline-action {
+    margin-block-start: 0.75rem;
+  }
+
+  .editorial-section {
+    padding-block: clamp(1.5rem, 4vw, 3rem) var(--section-space);
+    border-block-start: 1px solid var(--color-line);
+  }
+
+  .index,
+  .stage-list {
+    margin: 0;
+    padding: 0;
+  }
+
+  .index {
+    list-style: none;
+  }
+
+  .stage-list {
+    list-style: decimal inside;
+  }
+
+  .stage-list li + li {
+    margin-block-start: 0.5rem;
+  }
+
+  .entry + .entry {
+    border-block-start: 1px solid var(--color-line);
+    margin-block-start: 1.5rem;
+    padding-block-start: 1.5rem;
+  }
+
+  .entry h3 a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+  }
+
+  .status {
+    color: var(--color-accent);
+    font-size: var(--type-small);
+  }
+
+  .entry-meta {
+    color: var(--color-muted);
+    font-size: var(--type-small);
+  }
+
+  .summary {
+    margin-block: 0.75rem 0.5rem;
+  }
+</style>
