@@ -1,138 +1,99 @@
 # Portfolio Content Specification
 
-Version 0.3 · English public copy · Owner-supplied facts and repository documentation
+Version 0.4 · P5.2 · English public copy, owner-confirmed facts, and repository evidence
 
-This file is the factual source of truth, not a page layout. Public copy is a draft that may be tightened without changing meaning. Do not publish internal TODOs, unsupported claims, or example imagery as real evidence. Status is as reported during discovery, not a live health check. Reconfirm before release.
+Use this as the factual source of truth. Keep team capabilities separate from individual contributions, distinguish source inspection from live validation, and label research concepts and product vision. Do not publish internal TODOs, unapproved assets, or inaccessible links.
 
-## 1. Identity
+## 1. Identity and About Me
 
-| Field | Value |
-|---|---|
-| Name | Jeremy Marcelino |
-| Public title | Software Engineer |
-| Positioning | Product-minded software engineering |
-| Education | Bachelor's degree program in Software Engineering, Telkom University |
-| Cohort | 2024 |
-| Technical interest | Software engineering, full-stack systems, and product development |
-| Website language | English |
-| GitHub | https://github.com/solc1us |
+- Name: Jeremy Marcelino
+- Public title: Software Engineer
+- Education: S1 Rekayasa Perangkat Lunak, Telkom University (public English description: bachelor’s degree program in Software Engineering)
+- Cohort: 2024; no graduation date supplied
+- Positioning: product-minded software engineer with full-stack development and product engineering experience
+- Hero supporting line: Building software with a product mindset.
 
-**Hero:** Jeremy Marcelino. / Software Engineer.
+**Approved About Me copy:**
 
-**Supporting line:** Building software with a product mindset.
+> I'm a Software Engineering student at Telkom University with a focus on full-stack development and product engineering.
+>
+> My experience spans independent products, collaborative software development, and technical project management. I'm particularly interested in turning real-world problems into well-designed, maintainable software.
 
-**Introduction:** I approach software engineering as more than implementation. I enjoy understanding the problem, designing the system, and turning ideas into useful products — from interfaces and application logic to deployment and iteration.
-
-**About / extended copy:** I'm a Software Engineering student at Telkom University with experience in independent full-stack development, collaborative software projects, and technical project management. I'm interested in how requirements, architecture, and engineering decisions come together to shape a product that works for real people.
-
-Tone: first person, concrete, confident but not inflated. Avoid repeated slogans, grandiose claims, irrelevant hobbies, or generic personality descriptions. Do not imply a completed degree or a full-time employment history.
+Place the approved copy after the hero and before My Projects, without a visible section title. Keep About Me as a semantic heading. Use the 3:4 portrait slot at `src/assets/portrait/jeremy-marcelino.jpg`. Until supplied, use an abstract, non-photographic placeholder. Preserve the actual portrait’s white background initially.
 
 ## 2. My Projects
 
-Public order: RESORA → Alumni Event & Attendance System → DeepRead → Solyn → Fall Detection. No public tier labels. All get a summary and case-study route; evidence and length vary naturally. Each index item carries the name, short description, role, and status. Each detail page uses an appropriate subset of overview, problem, my role, approach, engineering decisions, evidence, status/outcome, and reflection. Never fill empty sections with invented prose.
+Order: RESORA → Alumni Event & Attendance System → DeepRead → Solyn → JULPA. Each has its own case study. Use project-specific narratives, not a fixed set of headings or fabricated media. Do not add decorative trailing periods to names.
 
 ### 01 — RESORA (`resora`)
 
-- Display title: RESORA
-- Subtitle: Dormitory management platform
 - Role: Project Manager & Engineering Contributor
+- Status: Operational · Active Development
 - Period: September 2026 – Present
-- Context: institutional dormitory operations; 12-person team including the owner.
-- Status: Operational · Active development
-- Summary: Leading the iterative development of a dormitory management platform while contributing to requirements, technical decisions, and delivery.
+- Context: dormitory operations; 12-person development team including Jeremy
+- Public source: https://github.com/Tel-U-Dormitory/resora
 
-**Case-study introduction:** RESORA is a dormitory management platform developed to support institutional operations. As Project Manager of a 12-member team, I lead requirements engineering, coordinate development, review implementations, and contribute directly to engineering and infrastructure when needed.
+RESORA supports dormitory operations, event coordination, attendance, and internal communication. Jeremy leads requirements engineering and initial definition, reviews team deliverables and implementations, coordinates iterative delivery using Agile practices, and guides technical decisions and team engineering practices. He contributes to engineering when needed, implemented the initial QR attendance workflow before handing ongoing development to the team, and established and maintained infrastructure across a VPS and Vercel with separate development and production environments. This describes his delivery responsibilities, not a claim of sole authoring or a current deployment topology.
 
-**My contribution:**
-- Led initial requirements engineering and requirement definition; review team implementation and guide development.
-- Implemented QR-based attendance personally when a time-sensitive need arose; subsequently delegated further implementation and shifted to review.
-- Participated in engineering alongside project management while supporting a developing team.
-- Set up infrastructure and participated in server/Vercel deployments; development and production environments exist.
-- Coordinate ongoing development using an iterative/agile approach while the product is in use.
+The public repository’s [README](https://github.com/Tel-U-Dormitory/resora/blob/main/README.md), [architecture](https://github.com/Tel-U-Dormitory/resora/blob/main/docs/architecture.md), app manifests, and API tree corroborate Next.js, TypeScript, Express, tRPC, Drizzle, PostgreSQL, Better Auth, and the identity, events, committee, attendance, and broadcast modules. Do not infer adoption, uptime, or a delivery framework beyond Agile practices.
 
-**Narrative focus:** requirements to implementation, balancing delivery urgency with delegation, and maintaining development alongside an operational system. Do not infer Scrum ceremonies, CI/CD, deployment topology, number of users, uptime, efficiency gains, or team-wide work as personal authorship.
+Shared diagram: Map → Plan → Delegate → Monitor → Review → Iterate → Map. The circular arrangement makes the return to mapping explicit. Label it as Jeremy’s simplified delivery approach, not the platform’s software topology or a mandated team process.
 
-**Evidence to collect:** approved screenshots of key workflows, redacted requirements examples, QR attendance flow, development/production delivery diagram after validation, and optionally a sanitized team/process artifact. Exact tech stack, organization display name, links and permission for public assets: owner confirmation required. A workflow/delivery view is more appropriate than a fabricated system stack diagram.
+Media pending: approved dormitory workflow and QR attendance captures; redact resident information, credentials, and QR tokens.
 
 ### 02 — Alumni Event & Attendance System (`alumni-attendance`)
 
-- Display title: Alumni Event & Attendance System
 - Short index label: Alumni Attendance
-- Subtitle: QR-based event attendance and alumni engagement
-- Role: Software Developer (collaborative project)
-- Context: university community-service collaboration with lecturers for Pondok Pesantren Al-Falah, Nagreg; formal program name and dates not yet confirmed.
-- Status: Used at real-world events (public label; use confirmed by owner)
-- Summary: Contributed to a full-stack platform supporting alumni events, QR-based attendance, and engagement.
+- Role: Full-Stack Developer, on a collaborative team
+- Status: Used at real-world events
+- Context: university community-service collaboration for Pondok Pesantren Al-Falah, Nagreg
 
-**Case-study introduction:** As part of a community-service initiative, I contributed to a web-based alumni event and attendance system. The development team divided work by module across frontend and backend, and the system has been used at real events.
+Jeremy designed REST APIs and relational models for alumni, events, QR credentials, attendance, and reports. He built QR generation and scanning with active-period, expiration, event, and duplicate-attendance checks; secured administrator and alumni workflows with Laravel Sanctum and role-based authorization; and automated attendance recaps and report filters so administrators could access records without reconciling them by hand. These are owner-confirmed CV contributions; the larger platform was built collaboratively. Do not attach an invented number to the reporting improvement.
 
-**Product capabilities, not personal claims:** QR generation and camera scanning, attendance validation and duplicate prevention, event and alumni management, account approval, engagement mapping, authentication and PWA support. Repository documentation also describes notification/broadcast capabilities.
+Shared diagram: generate the event QR → scan on mobile → validate the credential and event → check active period and expiration → check for duplicate attendance → record or reject. This is a simplified account based on owner-confirmed contributions and prior documentation, not a current repository audit.
 
-**Engineering context:** Next.js, React, TypeScript, Tailwind, TanStack Query, Laravel REST API, Sanctum, MySQL/MariaDB as documented production database, PWA, PHPUnit and Playwright tooling. Backend README says Laravel 11 but `composer.json` specifies `^12.0`; use Laravel 12 only if version is shown, or simply Laravel. Tooling presence is not proof of passing tests.
+Next.js, Laravel, Laravel Sanctum, and relational modeling are supported by the owner’s CV and prior repository documentation. Both supplied repositories returned 404 to unauthenticated requests in P5.2. Keep the links out of the portfolio until accessible URLs are confirmed; do not infer framework versions or current dependencies from the old documentation.
 
-**Narrative focus:** collaborative full-stack delivery for an external community, mobile event workflow, and translating operational requirements into software. The owner contributed as part of a developer team; exact modules, decisions, dates and release responsibilities must be confirmed before claiming them. No invented attendance numbers or impact metrics.
-
-**Evidence to collect:** redacted mobile scanner/admin screenshots, approved event documentation, verified contribution list and sanitized flow diagram. Do not expose alumni names, account information, QR tokens, attendance records, or photos without permission.
-
-Sources:
-- https://github.com/ppalfalah/fe-presensi-event-alumni
-- https://github.com/ppalfalah/presensi-event-backend
-- https://github.com/ppalfalah/presensi-event-backend/blob/main/composer.json
+- Frontend reference: https://github.com/ppalafalah/fe-presensi-event-alumni
+- Backend reference: https://github.com/ppalafalah/presensi-event-backend
+- HKI registration: owner-confirmed; certificate or verified Google Drive link pending. Do not render a certificate action yet.
+- Media pending: approved scanner and admin reporting captures. Redact names, records, account details, and QR tokens; obtain permission for photographs.
 
 ### 03 — DeepRead (`deepread`)
 
-- Subtitle: Academic reading and paper discovery
 - Role: Independent Software Engineer
-- Context: personal project, developed independently from initial concept to latest development release.
 - Status: V1 deployed
 - Documented V1 release: 24 July 2026
-- Summary: Helping beginners discover academic papers at an approachable estimated difficulty.
+- Public sources: [live application](https://deepread-academic.vercel.app/), [repository](https://github.com/solc1us/deepread), [release record](https://github.com/solc1us/deepread/blob/main/docs/release.md), [V1 acceptance](https://github.com/solc1us/deepread/blob/main/docs/final-acceptance.md)
 
-**Case-study introduction:** Getting into academic reading can be difficult when beginners don't know where to start. I built DeepRead to help readers discover open-access papers based on their estimated difficulty, so they can begin with approachable research rather than being discouraged by material that is too advanced.
+Jeremy independently designed, built, and deployed DeepRead to help students discover approachable open-access papers and track their reading. V1 supports discovery and filtering, reading progress, bookmarks, and private notes. Its OpenAlex pipeline validates metadata and open-access information, handles duplicates, persists papers and logs ingestion. A rule-based difficulty estimate and admin review route incomplete or low-confidence records for review. The estimate uses metadata rather than full-text analysis or an LLM; it does not measure comprehension.
 
-**My contribution:** independent product design and end-to-end development, including discovery, implementation and deployment. The public V1 documents describe paper search/filtering, reading progress, bookmarks and private notes, OpenAlex metadata ingestion, a deterministic rule-based difficulty classifier, quality review, deduplication and admin workflows.
+**Engineering result: 68% less ingestion time** in the owner-confirmed benchmark. The owner has an existing benchmark log. The public [ingestion service](https://github.com/solc1us/deepread/blob/main/packages/api/src/services/openalex-ingestion.ts) and limits source independently verify that the write stage processes up to eight independent paper saves concurrently. The bound keeps the workload controlled; do not imply that every pipeline stage runs concurrently. Do not invent hardware, dataset size, baseline methodology, or present this as a rerun or a guarantee.
 
-**Engineering narrative:** explain the metadata-only classification and its limitations; how low-quality or ambiguous data is routed for review; how frontend, API, authentication, and database responsibilities are separated. Difficulty is an estimate, not a validated measure of comprehension. The classifier is not an LLM. Do not claim full-text PDF ingestion, validated learning outcomes, or user adoption.
+Repository docs verify TypeScript, Next.js, Express/tRPC, Better Auth, Prisma, PostgreSQL, and OpenAlex. Browser requests go through a same-origin Next.js proxy to the Express/tRPC API and through Prisma to PostgreSQL. The shared diagram focuses on ingestion and classification rather than browser topology: OpenAlex → validation → deduplication → saves marked pending, then a separate admin-triggered rule-based classification step with published, needs-review, or rejected outcomes. The V1 acceptance record is historical release evidence, not current tests or adoption. The live URL returned HTTP 200 during P5.2, not a functional availability audit.
 
-**Stack:** Next.js, Express, tRPC, Better Auth, Prisma, PostgreSQL/Supabase, OpenAlex, TypeScript, Bun, Turborepo; separate web and API deployments on Vercel. Architecture: browser → Next.js same-origin proxy → Express/tRPC → Prisma → PostgreSQL; admin-triggered OpenAlex ingestion feeds metadata processing.
-
-**Documented release evidence:** 59 unit/component tests, 39 integration tests, 8 Playwright E2E tests, and passing production builds, as recorded in V1 acceptance. Results predate final login/registration visual refinement. Do not add the overlapping 25 web component tests to the 59 or represent these as current rerun results. No active-user count supplied.
-
-**Public links:** [Live website](https://deepread-academic.vercel.app/), [Source](https://github.com/solc1us/deepread), [Release record](https://github.com/solc1us/deepread/blob/main/docs/release.md), [Final acceptance](https://github.com/solc1us/deepread/blob/main/docs/final-acceptance.md). Recheck links before release. Current uptime not independently confirmed.
-
-**Assets:** actual library, difficulty filters, reading view, and admin pipeline screenshots; simplified architecture/data-flow diagram. Sanitize records and credentials. No fake classifier scores or accuracy metrics.
+Media pending: library, reading view, and sanitized admin ingestion capture. Do not show private reading notes or credentials.
 
 ### 04 — Solyn (`solyn`)
 
-- Subtitle: AI-powered personal work management assistant
 - Role: Product Creator & Software Engineer
-- Context: independent personal product
-- Status: In development (not released)
-- Summary: Exploring conversational assistance for people managing competing responsibilities and multiple projects.
+- Status: In development · Not released
+- Public source: https://github.com/solc1us/solyn
 
-**Case-study introduction:** Solyn started with the problem of feeling overwhelmed by scattered tasks, project context, and competing deadlines. The product explores a conversational interface that helps people organize their responsibilities and retrieve relevant context without navigating through multiple screens.
+Solyn is a personal AI workspace for people juggling projects and responsibilities. Its conversational interface sits alongside structured project notes so users can work with their project knowledge without navigating several screens. Main-branch workspace routes, [chat documentation and source](https://github.com/solc1us/solyn/tree/main/apps/web/src/features/chat) corroborate project and note management, persistent conversations, contextual note retrieval, project-scoped assistance, editable note drafts, explicit save confirmation, and chat history management (rename/delete for Main Chat). This is implementation evidence, not a production readiness or live-service claim.
 
-**Product direction:** a focused assistant for managing the user's own workload, not a claim to be a more capable general-purpose agent than Hermes or other assistants. The design opportunity is structured personal work context, continuity, and deliberate prioritization. Chat is an interaction mechanism, not a differentiator by itself.
+Lead with user control: Solyn prepares an editable note draft; the user reviews and confirms it before it becomes a saved note. Keep daily briefings, reminders, and automated prioritization explicitly under product vision. Show approved development captures only, separately from plans.
 
-**Planned capabilities (label explicitly as vision/roadmap):** conversational capture, context-aware assistance, cross-project awareness, contextual planning, daily briefings, suggested prioritization, context recovery, workload awareness and reminders. Prioritize validated workflow needs over feature breadth. Never present these as completed features without implementation evidence. Confirmation of actual working flows, stack, repo and demos remains pending; no release, usage, or outcome claim.
+### 05 — JULPA (`julpa`)
 
-**Public vision copy:** The long-term goal is to help users regain clarity through structured project context, conversational planning, workload awareness, and continuity across multiple responsibilities.
-
-**Assets:** approved development screenshots or recordings with caption “Development preview”; conceptual flow diagrams labeled “Planned workflow” where appropriate. Show actual implemented work separately from product vision. No fabricated chat results as real product evidence.
-
-### 05 — Fall Detection (`fall-detection`)
-
-- Subtitle: Assistive technology research for elderly care
+- Full name: Jaga Usia Lanjut melalui Pemantauan dan Asistensi
 - Role: Business Analyst & Engineering Contributor
-- Context: competition and personal applied-research interest; collaborative engineering.
-- Status: Research stage
-- Summary: Exploring fall detection through problem discovery, user needs and product validation.
+- Status: Research & Design · In Development
+- Context: collaborative applied AI research
 
-**Case-study introduction:** This research project explores how fall detection technology could support elderly care. My role focuses on understanding user needs, validating the problem, and translating research findings into a product direction, while participating in engineering exploration with the team.
+JULPA is a proposed AI-assisted monitoring solution for older adults, focused on fall detection and incident management. Jeremy contributes business analysis, user-needs research, problem validation, requirements definition, product and system design, and engineering exploration. Do not imply clinical efficacy, measured detection accuracy, field validation, or an implemented prototype.
 
-**Evidence focus:** research findings, problem framing, stakeholder needs, requirements and the rationale for an appropriate product direction. Do not claim clinical efficacy, detection accuracy, a working prototype, completed field validation, or a technology selection until verified. Use a research view instead of a fabricated product screenshot or live monitoring interface.
-
-**Assets needed:** approved research material, anonymized evidence, study/competition name, confirmed scope and milestones, and any actual prototype evidence if later available. Final project name is pending; use Fall Detection as the working display name.
+The owner-supplied concept describes a software-centered design. **Initial proposal:** webcam input → JULPA Core (AI & incident management) → web alert. **Planned integrations:** CCTV and IP cameras as additional inputs; WhatsApp Call as a communication channel. Draw an original concept diagram from these supplied relationships, with solid links for the initial proposal and dashed links for planned integrations, identified by a text legend. No component is shown as operational. Approved research and design media are pending.
 
 ## 3. How I Work — Built in Layers
 
@@ -145,44 +106,31 @@ General practice copy only; project evidence remains in My Projects and the case
 | Engineer | Connect the interface, application logic, and data so each part supports the way people use the product. |
 | Deliver | Review and deploy changes, then use what happens in practice to decide what to improve next. |
 
-Technology tags can supplement project pages, but no proficiency percentages, artificial years of experience or unverified certifications. Avoid a giant decorative logo wall.
-
 ## 4. Experience and education
 
-Present recent technical experience first. Education overlaps roles; don't imply these roles were sequential or full-time employment. RESORA appears in both My Projects and Experience with a link, not repeated long copy.
+Keep the overlapping ranges and six roles. Do not imply completed education or full-time employment. RESORA links to its case study.
 
-| Period | Role / organization | Draft summary |
+| Period | Role / organization | Scope |
 |---|---|---|
-| Sep 2026 – Present | Project Manager — RESORA | Lead a 12-member team, requirements engineering, technical review, and iterative delivery; contribute to engineering and infrastructure as needed. |
-| Feb – Jun 2026 | Object-Oriented Programming Lab Assistant — Informatics Lab, Telkom University | Guided 30+ students during weekly programming laboratory sessions, helping them understand object-oriented concepts and resolve implementation problems. |
-| Sep 2025 – Jul 2026 | Media Division Lead — Senior Residents 13 | Led a nine-member team managing social media and internal documentation; produced communication and visual content for 5+ major dormitory events, and supported resident coordination. |
-| 2024 – Present | Bachelor's degree program in Software Engineering — Telkom University | 2024 cohort; focus on software engineering. No graduation date supplied. |
-| Jan 2023 – Aug 2024 | Music Division Lead — Fire Community | Developed work programs and beginner training resources; collaborated across divisions on events attended by 100+ participants. |
-| Sep 2019 – Aug 2024 | Community Cell Lead — Fire Community | Led regular activities for a seven-member group and facilitated group and individual mentoring. |
+| Sep 2026 – Present | Project Manager — RESORA | Requirements, technical review, software delivery and infrastructure alongside a 12-member team. |
+| Feb – Jun 2026 | Object-Oriented Programming Lab Assistant — Informatics Lab, Telkom University | Guided 30+ students in weekly programming labs. |
+| Sep 2025 – Jul 2026 | Media Division Lead — Senior Residents 13 | Led a nine-member team managing media and documentation and supporting major dormitory events. |
+| 2024 – Present | Bachelor’s degree program in Software Engineering — Telkom University | 2024 cohort. |
+| Jan 2023 – Aug 2024 | Music Division Lead — Fire Community | Developed programs and beginner training resources; helped deliver events across divisions. |
+| Sep 2019 – Aug 2024 | Community Cell Lead — Fire Community | Led regular activities and facilitated group and individual mentoring for seven members. |
 
-The last two roles are relevant for leadership and mentoring; keep their presentation concise. Metrics in this table come from the owner-provided experience screenshot and conversation; they are not independently audited.
+## 5. Contact
 
-## 5. Contact and personal imagery
-
-- GitHub: https://github.com/solc1us (confirmed handle from project references).
-- Professional email: pending owner input.
-- LinkedIn: pending owner input.
-- Resume PDF: optional, pending approved file.
-- Professional portrait: optional; no photo approved. Do not invent or use a stock portrait as the owner.
-- Domain: pending.
-
-The Contact section links to the confirmed GitHub profile only. Omit unsupplied links and imagery rather than showing placeholders. At least one approved, usable professional contact path is required before launch; confirm that path during publication review.
+- Primary email: `jeremimarcelino.jm@gmail.com` (native `mailto:`)
+- GitHub: https://github.com/solc1us
+- Discord username: `solc1us` (display and copy; no profile URL)
+- LinkedIn and résumé: optional; no approved destination or file supplied
 
 ## 6. Publication checklist
 
-P5.1 case studies remain text-first with a RESORA delivery sequence and the existing DeepRead system diagram. Alumni describes system capabilities as team work and does not assign unconfirmed modules. Solyn remains unreleased and describes product vision separately. Fall Detection presents research scope, not validation results. The unconfirmed inputs below are intentionally omitted from the rendered pages.
-
-- [ ] Confirm RESORA organization display name, stack, publishable screenshots and deployment description.
-- [ ] Confirm Alumni Attendance personal modules, dates, event context, and permission for screenshots/photos.
-- [ ] Capture actual DeepRead screenshots; verify public links and release status.
-- [ ] Audit actual Solyn implementation and distinguish it from roadmap; obtain approved evidence.
-- [ ] Confirm Fall Detection name, research scope and approved evidence.
-- [ ] Confirm a usable professional contact path, optional LinkedIn, résumé, and portrait.
-- [ ] Confirm production domain and approved social preview image for release metadata.
-- [ ] Review usage permissions and redact credentials, identifiers and sensitive data before adding any assets.
-- [ ] Owner reviews final English copy and status labels.
+- [ ] Supply the approved white-background portrait and project media using the paths in [README](../README.md#asset-handoff).
+- [ ] Supply the verified Alumni HKI certificate or Drive link, plus publicly accessible source URLs if available.
+- [ ] Review screenshot permissions and redact sensitive data before adding files. Confirm descriptive alt text against the supplied captures.
+- [ ] Confirm publication domain, hosting, and social preview image. Recheck external links and public statuses before release.
+- [x] Owner approves the P5.2 copy and rendered experience.
+- [ ] Separately authorize the media-free soft launch; pending portrait, screenshots, HKI, and final metadata are not blockers. Do not enable `PORTFOLIO_APPROVED_MEDIA` or stage pending media before approval.

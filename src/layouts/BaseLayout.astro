@@ -45,10 +45,75 @@ const { title, description } = Astro.props;
     <main id="main" tabindex="-1" class="frame">
       <slot />
     </main>
+    <button
+      class="ambient-toggle"
+      type="button"
+      aria-label="Pause ambient motion"
+      aria-pressed="false"
+      data-ambient-control
+      hidden
+    >
+      <svg
+        viewBox="0 0 16 16"
+        width="16"
+        height="16"
+        fill="currentColor"
+        aria-hidden="true"
+      >
+        <path class="pause-icon" d="M4 3h2.5v10H4zM9.5 3H12v10H9.5z" />
+        <path class="resume-icon" d="m5 2 8 6-8 6z" />
+      </svg>
+      Motion
+    </button>
   </body>
 </html>
 
+<script>
+  import "lenis/dist/lenis.css";
+  import { bindAmbientControl } from "../scripts/ambientMotion";
+  import { smoothWheel } from "../scripts/smoothWheel";
+
+  const button = document.querySelector<HTMLButtonElement>(
+    "[data-ambient-control]",
+  );
+  const removeControl = button && bindAmbientControl(button);
+  const stopWheel = smoothWheel();
+  window.addEventListener("pagehide", (event) => {
+    if (event.persisted) return;
+    removeControl?.();
+    stopWheel();
+  });
+</script>
+
 <style>
+  .ambient-toggle {
+    position: fixed;
+    z-index: 3;
+    inset: auto max(0.75rem, env(safe-area-inset-right))
+      max(0.75rem, env(safe-area-inset-bottom)) auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-block-size: 2.75rem;
+    padding-inline: 0.75rem;
+    border: 1px solid var(--color-architectural);
+    background: var(--color-canvas);
+    color: var(--color-accent);
+    font: 550 0.8rem/1 var(--font-detail);
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .ambient-toggle:hover {
+    color: var(--color-ink);
+  }
+  .ambient-toggle[hidden],
+  .ambient-toggle[aria-pressed="false"] .resume-icon,
+  .ambient-toggle[aria-pressed="true"] .pause-icon {
+    display: none;
+  }
+  .ambient-toggle[aria-disabled="true"] {
+    cursor: default;
+  }
   .site-header {
     display: flex;
     flex-wrap: wrap;

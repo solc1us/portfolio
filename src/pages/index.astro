@@ -1,10 +1,12 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import StudioEntrance from "../components/StudioEntrance.astro";
+import AboutMe from "../components/AboutMe.astro";
+import Contact from "../components/Contact.astro";
 import ProfessionalJourney from "../components/ProfessionalJourney.astro";
 import EngineeringApproach from "../islands/EngineeringApproach.svelte";
 import WorkArchive from "../islands/WorkArchive.svelte";
-import { contactLinks, engineeringStages, profile } from "../content/profile";
+import { engineeringStages, profile } from "../content/profile";
 import { projects } from "../content/projects";
 ---
 
@@ -13,6 +15,7 @@ import { projects } from "../content/projects";
   description={profile.tagline}
 >
   <StudioEntrance />
+  <AboutMe />
   <WorkArchive {projects} client:load />
 
   <section
@@ -32,30 +35,25 @@ import { projects } from "../content/projects";
 
   <ProfessionalJourney />
 
-  <section
-    id="contact"
-    class="editorial-grid editorial-section contact"
-    aria-labelledby="contact-heading"
-  >
-    <h2 id="contact-heading">Contact</h2>
-    <div>
-      <p class="contact-lead">Find my work and source code on GitHub.</p>
-      <ul class="contact-links" role="list">
-        {contactLinks.map(({ href, label }) => (
-          <li>
-            <a href={href}>{label}</a>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
+  <Contact />
 </BaseLayout>
+
+<script>
+  import { choreographHome } from "../scripts/homeChoreography";
+
+  const main = document.querySelector<HTMLElement>("main");
+  if (main) {
+    const stop = choreographHome(main);
+    window.addEventListener("pagehide", (event) => {
+      if (!event.persisted) stop();
+    });
+  }
+</script>
 
 <style>
   .editorial-section {
     align-items: start;
-    padding-block: clamp(1.75rem, 4vw, 3.5rem) var(--section-space);
-    border-block-start: 1px solid var(--color-line);
+    padding-block: clamp(2.7rem, 6vw, 6rem) clamp(3.25rem, 8vw, 7rem);
   }
   h2 {
     max-inline-size: 12ch;
@@ -79,30 +77,5 @@ import { projects } from "../content/projects";
     margin-block-start: 0.85rem;
     color: var(--color-muted);
     font-size: 0.94rem;
-  }
-  .contact {
-    padding-block-end: clamp(3rem, 10vw, 9rem);
-  }
-  .contact-lead {
-    font-size: var(--type-lead);
-  }
-  .contact-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 1.25rem;
-    margin-block-start: 0.6rem;
-    list-style: none;
-  }
-  .contact-links a {
-    display: inline-flex;
-    align-items: center;
-    min-block-size: 2.75rem;
-  }
-  .contact-links li:first-child a {
-    color: var(--color-accent);
-    font-weight: 650;
-  }
-  .contact-links a:hover {
-    color: var(--color-ink);
   }
 </style>

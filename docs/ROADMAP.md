@@ -1,6 +1,6 @@
 # Implementation Roadmap
 
-Version 0.3 · P5.1 implementation and review gate
+Version 0.5 · Initial soft launch and final publication gates
 
 ## 1. Working method
 
@@ -15,9 +15,10 @@ Build in coherent, reviewable phases. The owner is final design/product authorit
 | P2 | Documentation and technical foundation | Implemented and approved |
 | P3 | Signature interactive prototype | Implemented and approved; baseline for P4 |
 | P4 | Core portfolio and all case studies | Implemented and approved as the functional baseline |
-| P5.1 | Design & Experience Refinement | Implemented and verified; owner visual review pending |
-| P5.2 | Content & Final Polish | Pending P5.1 visual review |
-| P6 | Release | Pending |
+| P5.1 | Design & Experience Refinement | Implemented, verified, and owner-approved |
+| P5.2 | Content & Final Polish | Implemented, verified, and owner-approved |
+| P6.1 | Initial Vercel soft launch | Preparation and local verification complete; deployment not authorized |
+| P6.2 | Final publication | Pending approved media, domain, and final metadata |
 
 P0 and P1 are not invitations to restart discovery. Reopen decisions only if new evidence materially changes them.
 
@@ -55,13 +56,13 @@ P4.1 and P4.2 are implemented: evidence-linked stages, experience register, GitH
 
 **P5.1 — Design & Experience Refinement:** adopt Architectural Blue without changing the hero geometry, formation, or fonts. Implement Built in Layers under How I Work, refine My Projects and its mobile index, add a date-scaled Experience track, and tighten public copy. Inspect desktop and mobile in a browser and stop for owner visual review.
 
-**P5.2 — Content & Final Polish:** resolve the [publication checklist](CONTENT.md#6-publication-checklist), sanitize and integrate approved media, verify links and statuses, and polish typography, diagram readability, and motion with real assets. Keep optional interactions deferred unless they solve a demonstrated problem. Obtain owner approval of publication copy and visuals.
+**P5.2 — Content & Final Polish:** add About Me and primary email, enrich five case studies using owner and repository evidence, rename the research project to JULPA, and prepare optional asset slots. The owner-requested refinement is implemented: headingless introduction, five shared dimensional workflows, bottom-up work plates with original scale figures, linked Experience highlights, and section-specific scroll choreography. Keep portrait, project screenshots and Alumni HKI integration pending until approved material is supplied. Publication inputs are tracked in the [content checklist](CONTENT.md#6-publication-checklist).
 
 ## 7. P6 — Release
 
-- Confirm domain/hosting, approved contact path, metadata and social previews, sitemap and favicon; remove dev-only content.
-- Run static build and type checks, representative browser navigation, links, asset/privacy review, lightweight performance assessment. Fix blocking issues; document remaining nonblocking limitations.
-- Produce release summary with exact checks, routes, unresolved decisions, and proposed commit/deploy actions. Commit/push/deploy only under explicit owner instruction. Verify deployed URL after authorized deployment; do not claim success before checking.
+**P6.1 — Initial soft launch:** complete the scoped worker motion, RESORA loop, and desktop wheel refinements. Build and verify the static portfolio, routes, links, and public assets locally; document the [Vercel settings](../README.md#vercel-soft-launch). Leave pending media disabled. The Vercel-assigned URL is sufficient for a separately authorized soft launch. Verify it only after that deployment. This is not final publication approval.
+
+**P6.2 — Final publication:** confirm production domain and final metadata/social preview, set `site` for sitemap generation, and integrate approved portrait and redacted project media plus verified HKI evidence when available. Review the asset-present rendering, permissions, description text, links, and metadata before asking for final authorization. Commit, push, and deploy only under explicit owner instruction.
 
 ## 8. Review report format (all phases)
 
@@ -69,4 +70,6 @@ Use a concise report: scope completed; key files/decisions; screenshots or walkt
 
 ## 9. Current gate
 
-P4 is approved as the functional baseline. Stop after P5.1 for a visual review before collecting and integrating P5.2 assets.
+The refined P5.2 build passed type, format, and diff checks and local production Chromium verification at 1440/768/390/360 px. Browser checks covered all five workflows, all four layers, motion independent of selection, live reduced motion, no JavaScript, timeline anchors, contact copy, and case-study navigation. Local review captures and recording are in `.playwright/p5.2-final/` (ignored by Git).
+
+Stop at the P6.1 pre-deployment gate. The motion and route checks and Vercel preparation are local only. Evidence is in `.playwright/soft-launch/` (ignored by Git). No commit, push, or deployment is authorized. Approved media, public Alumni source links if available, HKI evidence, and final release metadata remain pending; they do not block an authorized media-free soft launch.

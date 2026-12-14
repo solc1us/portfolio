@@ -1,6 +1,6 @@
 # Interaction and Motion Specification
 
-Version 0.3 · Core interactions through P5.1
+Version 0.4 · Core interactions through P5.2
 
 ## 1. Motion tokens and general rules
 
@@ -35,23 +35,37 @@ No JS: server-rendered project names, summaries and direct case-study anchors. O
 
 ### IX-04 — Project preview transformation (Core / P3)
 
-On committed selection, update project information atomically. Use short outgoing/entering clip/opacity/transform or GSAP Flip where genuinely helpful, with no long blank state. Cancel or reconcile any active timeline before new selection. P5.1 has no image placeholders. When approved media is added, preserve its aspect ratio to avoid layout shift. Accent transition applies only to preview scope. Reduced motion: instant update. Acceptance: rapid sequence A → B → C always ends on C, correct metadata and link, no stale image/overlay, no focus stealing.
+On committed selection, update project information atomically. Use short outgoing/entering clip/opacity/transform or GSAP Flip where genuinely helpful, with no long blank state. Cancel or reconcile any active timeline before new selection. P5.2 shortens preview movement and keeps text visible during transitions. Project media render only on case-study pages and only when a matching approved file exists. Accent transition applies only to preview scope. Reduced motion: instant update. Acceptance: rapid sequence A → B → C always ends on C, correct metadata and link, no stale image/overlay, no focus stealing.
 
 ### IX-05 — Contextual evidence switch (Core / P3)
 
-Labels and availability are data-driven. Proposed: RESORA Product / Workflow; Alumni and DeepRead Product / Engineering; Fall Detection Research / Approach. With zero evidence views, render the complete summary; with one, render evidence inline; only provide a switch with two or more supported views. Keep product vision separate and explicitly labeled, including for Solyn. Changing project resets to its first valid view or to no view; never carry an unsupported view across projects. Controls are labeled, keyboard-operable, and have visible selected state. Keep status and contribution clear across views; future features always explicitly labeled. Transition standard/layout timing; reduced motion instant. Acceptance: correct content on every valid state; no empty, invented, or misleading view; accessible reading equivalent.
+Labels and availability are data-driven. DeepRead switches between Engineering and Product, starting with Engineering. RESORA, Alumni, Solyn, and JULPA each show one inline treatment; JULPA’s treatment is explicitly a proposal. With zero evidence views, render the complete summary; with one, render evidence inline; only provide a switch with two or more supported views. Keep product vision separate and explicitly labeled, including for Solyn. Changing project resets to its first valid view or to no view; never carry an unsupported view across projects. Controls are labeled, keyboard-operable, and have visible selected state. Keep status and contribution clear across views; future features always explicitly labeled. Transition standard/layout timing; reduced motion instant. Acceptance: correct content on every valid state; no empty, invented, or misleading view; accessible reading equivalent.
 
-### IX-06 — Inside view / system visualization (Core candidate / P3)
+### IX-06 — Dimensional workflows (P5.2)
 
-For prototype use DeepRead as the first technical evidence example: browser → Next.js proxy → Express/tRPC → Prisma → PostgreSQL; OpenAlex admin ingestion and classifier are separate contextual flow. Represent relationships accurately in simplified 2D SVG; layered/exploded visual is an editorial metaphor and must not imply an incorrect network topology. Provide visible labels and text alternative. RESORA use delivery/requirements workflow if verified; Alumni use validated portal/API flow; Solyn mark planned architecture as vision; Fall Detection research flow only. When view changes, use a constructive layer transition; no endlessly moving lines, fake metrics or unreadable nodes. If prototype is visually noisy, use simpler diagram and keep the meaningful switch. Acceptance: reader can explain the relationship; text equivalent matches; mobile diagram is readable or falls back to stacked descriptions. Reference: affectUI Agent Graph, Bencho Spec Inspector, Arc UI layout morphing.
+The archive and corresponding case studies share a dimensional-block renderer with ordered HTML steps and decorative SVG wires. Content and evidence rules are in `CONTENT.md`. RESORA runs clockwise from Map through Iterate and back to Map, with a dashed return and a sequential connector highlight. Keep node positions and text fixed. On narrow screens, retain the circle with a separate step key where legible or fall back to an ordered list with an explicit return. Alumni ends in record or reject; DeepRead separates admin classification from ingestion; Solyn requires confirmation; JULPA uses solid initial connections and dashed planned links. Nodes settle first, then the visible SVG wires draw once; choosing another engineering view can replay the diagram locally. Static and reduced-motion views expose the same steps, handoffs, and legends.
 
 ### IX-07 — Built in Layers (Core / P5.1)
 
-The four architectural plates are native buttons with visible labels and `aria-pressed`. Default to Understand; activation retains focus and updates a polite live region with the selected description. A short GSAP motion slides the selected plate and settles the copy. New input interrupts the transition; reduced motion updates instantly. Without JS, the drawing and all four descriptions are visible. No evidence links or sequence caveats.
+The four architectural plates are native buttons with visible labels and `aria-pressed`. Default to Understand; activation retains focus and updates a polite live region with the selected description. CSS keeps the selected plate extended left and the copy visible. Four phase-offset GSAP loops animate joint pivots and props: survey (4.8 s), blueprint and model (5.8 s), workstation and connector (3.8 s), and assembly and inspection (5.85 s). The selected plate’s cycle plays 8% faster without restarting or changing the others. Scroll-driven assembly uses separate wrappers and never changes selection. Without JS, the drawing and all four descriptions are visible. No evidence links or sequence caveats.
 
 ### IX-08 — Experience chronology (Core / P5.1)
 
-The duration bars share a date axis; overlap is visible and ongoing entries end in an arrow. Each track row is a native anchor to its focusable full entry, which receives a target highlight. All roles, dates, and summaries are readable before interaction, and the RESORA case-study link remains available. The timeline requires no JS or animation.
+The duration bars share a date axis; overlap is visible and ongoing entries end in an arrow. Each track row is a native anchor to its focusable full entry, which receives a target highlight. All roles, dates, and summaries are readable before interaction, and the RESORA case-study link remains available. Hover and keyboard focus can highlight both a track row and its matching entry; the hash remains the native navigation state. Without JS, anchors and the target highlight still work.
+
+### Contact — Copy Discord username (P5.2)
+
+Email and GitHub remain native links. The Discord handle stays visible and selectable. Show Copy only when the Clipboard API is available; on activation announce success or manual-copy guidance in a polite status region without moving focus. No Discord link, modal, or custom clipboard fallback.
+
+### Homepage scroll choreography (P5.2)
+
+ScrollTrigger shifts only the hero’s outer SVG on exit, geometrically reveals the portrait, constructs archive evidence once, assembles and reveals the work scenes bottom up, draws the track’s duration bands, and reveals the Contact closing rule and secondary channels. Keep headings, links and descriptions readable; do not pin, snap, or couple scroll progress to selection. Reduced-motion changes revert active transforms. Static HTML provides complete content without these effects.
+
+### Soft-launch motion controls and scrolling
+
+When a continuous scene is visible, one Motion button pauses or resumes both the worker loops and the RESORA connector sequence. Pausing keeps the current phase and persists across selections and same-tab navigation. Scenes pause offscreen and while the document is hidden; reduced motion restores neutral artwork. No toggle is needed for the static or reduced-motion state.
+
+Lenis 1.3.29 smooths mouse-wheel input on fine-pointer devices, with `lerp: 0.12`. Use the GSAP ticker as its only frame driver and forward scroll updates to ScrollTrigger. Touch, keyboard, nested scrolling, hash links, focus and browser history retain native behavior. Native scroll/navigation input cancels any remaining wheel inertia. Reduced motion disables the Lenis instance.
 
 ## 3. Enhancements and experiments (not launch blockers)
 
@@ -67,7 +81,7 @@ The duration bars share a date axis; overlap is visible and ongoing entries end 
 
 ## 4. Implementation guardrails
 
-Astro for markup/routes, Svelte for reactive state, CSS for basic feedback, GSAP for orchestrated animation. Use `gsap.context()`/revert or equivalent component-scoped cleanup; remove listeners, RAF loops, observers, and ScrollTriggers on unmount/navigation. Register only needed plugins and avoid duplicate initialization. If Lenis is enabled, integrate a single scroll/animation ticker, respect anchors, native input and reduced motion, clean up on navigation; otherwise leave it unused. No React, Motion, paid component imports or WebGL by default.
+Astro for markup/routes, Svelte for reactive state, CSS for basic feedback, GSAP for orchestrated animation. Use `gsap.context()`/revert or equivalent component-scoped cleanup; remove listeners, RAF loops, observers, and ScrollTriggers on unmount/navigation. Register only needed plugins and avoid duplicate initialization. Keep one Lenis instance on eligible pages and clean up its wheel listeners and ticker on navigation or reduced-motion changes. No React, Motion, paid component imports or WebGL by default.
 
 ## 5. Lean verification matrix
 

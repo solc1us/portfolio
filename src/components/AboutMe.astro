@@ -1,0 +1,120 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import { about, profile } from "../content/profile";
+
+const portraits = import.meta.glob<ImageMetadata>("../assets/portrait/*.jpg", {
+  import: "default",
+});
+const portrait =
+  import.meta.env.PORTFOLIO_APPROVED_MEDIA === "true"
+    ? await portraits["../assets/portrait/jeremy-marcelino.jpg"]?.()
+    : undefined;
+---
+
+<section class="about" id="about" aria-labelledby="about-heading">
+  <h2 class="sr-only" id="about-heading">
+    About Me
+  </h2>
+  <div class="portrait" data-portrait-reveal>
+    {portrait ? (
+      <Image
+        src={portrait}
+        alt={`Portrait of ${profile.name}`}
+        widths={[240, 420, 640]}
+        sizes="(min-width: 60rem) 236px, (min-width: 34rem) 176px, 124px"
+        loading="lazy"
+      />
+    ) : (
+      <div class="portrait-study" aria-hidden="true">
+        <svg viewBox="0 0 180 240" fill="none" preserveAspectRatio="none">
+          <path
+            class="guides"
+            d="M22 210V32h136v178ZM22 122h136M90 32v178M12 32h156M12 210h156"
+          />
+          <path
+            class="crop"
+            d="M22 50V32h18m100 0h18v18m0 142v18h-18m-100 0H22v-18M85 122h10m-5-5v10"
+          />
+        </svg>
+        <span>JM</span>
+      </div>
+    )}
+  </div>
+  <div class="copy">
+    {about.map((paragraph) => (
+      <p>{paragraph}</p>
+    ))}
+  </div>
+</section>
+
+<style>
+  .about {
+    display: grid;
+    align-items: center;
+    gap: clamp(1.4rem, 5vw, 5rem);
+    max-inline-size: 63rem;
+    margin-inline: auto;
+    padding-block: clamp(2.3rem, 7vw, 7.5rem) clamp(3.6rem, 9vw, 8.5rem);
+  }
+  .copy {
+    max-inline-size: 52ch;
+  }
+  .copy p:first-child {
+    font-size: var(--type-lead);
+    line-height: 1.45;
+  }
+  .copy p + p {
+    color: var(--color-muted);
+    margin-block-start: 0.9rem;
+  }
+  .portrait {
+    position: relative;
+    inline-size: clamp(7rem, 33vw, 8rem);
+    aspect-ratio: 3 / 4;
+    background: var(--color-surface);
+  }
+  img,
+  .portrait-study {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+  img {
+    object-fit: cover;
+    object-position: center 35%;
+  }
+  .portrait-study {
+    display: grid;
+    place-items: center;
+  }
+  .portrait-study svg {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+  .guides {
+    stroke: var(--color-architectural);
+    stroke-dasharray: 2 4;
+  }
+  .crop {
+    stroke: var(--color-accent);
+  }
+  .portrait-study span {
+    position: relative;
+    padding-inline: 0.1em 0.2em;
+    background: var(--color-surface);
+    color: var(--color-accent);
+    font: 500 clamp(2.8rem, 5.4vw, 4.85rem)/1 var(--font-display);
+    letter-spacing: -0.11em;
+  }
+  @media (min-width: 34rem) {
+    .about {
+      grid-template-columns: auto minmax(0, 1fr);
+      justify-content: center;
+    }
+    .portrait {
+      inline-size: clamp(9.25rem, 18vw, 14.75rem);
+    }
+  }
+</style>

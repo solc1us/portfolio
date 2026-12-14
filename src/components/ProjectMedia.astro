@@ -1,0 +1,102 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import type { ProjectSlug } from "../content/projects";
+
+interface Props {
+  slug: ProjectSlug;
+}
+
+const { slug } = Astro.props;
+const files = import.meta.glob<ImageMetadata>("../assets/projects/*/*.webp", {
+  import: "default",
+});
+const media: Record<
+  ProjectSlug,
+  readonly [filename: string, description: string][]
+> = {
+  resora: [
+    ["event-management.webp", "RESORA event management"],
+    ["qr-attendance.webp", "RESORA QR attendance"],
+  ],
+  "alumni-attendance": [
+    ["qr-check-in.webp", "Alumni event QR check-in"],
+    ["attendance-report.webp", "Alumni attendance report"],
+  ],
+  deepread: [
+    ["paper-library.webp", "DeepRead paper library"],
+    ["reading-view.webp", "DeepRead reading view"],
+    ["ingestion-review.webp", "DeepRead ingestion and review"],
+  ],
+  solyn: [
+    ["project-workspace.webp", "Solyn project workspace (development preview)"],
+    ["note-draft-review.webp", "Solyn note draft review (development preview)"],
+  ],
+  julpa: [
+    ["research-summary.webp", "JULPA research summary"],
+    ["design-concept.webp", "JULPA design concept (proposed)"],
+  ],
+};
+const available =
+  import.meta.env.PORTFOLIO_APPROVED_MEDIA === "true"
+    ? (
+        await Promise.all(
+          media[slug].map(async ([filename, description]) => {
+            const image =
+              await files[`../assets/projects/${slug}/${filename}`]?.();
+            return image ? { image, description } : undefined;
+          }),
+        )
+      ).filter((item) => item !== undefined)
+    : [];
+---
+
+{available.length > 0 && (
+  <section aria-labelledby="project-media-heading">
+    <h2 id="project-media-heading">Project media</h2>
+    <div class="media">
+      {available.map(({ image, description }) => (
+        <figure>
+          <Image
+            src={image}
+            alt={description}
+            widths={[480, 800, 1200]}
+            sizes="(min-width: 70rem) 760px, (min-width: 44rem) 65vw, 90vw"
+            loading="lazy"
+          />
+          <figcaption>{description}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+)}
+
+<style>
+  section {
+    display: grid;
+    align-items: start;
+    gap: 1rem var(--grid-gap);
+    padding-block: clamp(1.75rem, 4vw, 3.8rem);
+    border-block-end: 1px solid var(--color-line);
+  }
+  .media {
+    display: grid;
+    gap: 1.35rem;
+    min-inline-size: 0;
+  }
+  img {
+    display: block;
+    max-inline-size: 100%;
+    block-size: auto;
+  }
+  figcaption {
+    color: var(--color-muted);
+    margin-block-start: 0.55rem;
+    font-size: 0.875rem;
+  }
+  @media (min-width: 44rem) {
+    section {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2.5fr);
+    }
+  }
+</style>

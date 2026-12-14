@@ -2,7 +2,10 @@
   import { onMount, tick } from "svelte";
   import { gsap } from "gsap";
   import { projectPath, type Project } from "../content/projects";
-  import DeepReadSystem from "../components/DeepReadSystem.svelte";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+  import WorkflowDiagram from "../components/WorkflowDiagram.svelte";
+  import { drawWorkflow } from "../scripts/workflowMotion";
+  import ProjectResult from "../components/ProjectResult.svelte";
 
   let { projects }: { projects: readonly Project[] } = $props();
   let enhanced = $state(false);
@@ -10,6 +13,8 @@
   let activeView = $state(0);
   let preview = $state<HTMLElement>();
   let timeline: gsap.core.Timeline | undefined;
+  let reveal: ScrollTrigger | undefined;
+  let revealed = false;
   let preference: MediaQueryList;
   let revision = 0;
   let project = $derived(projects[selected]);
@@ -22,11 +27,29 @@
   }
 
   onMount(() => {
+    gsap.registerPlugin(ScrollTrigger);
+    let mounted = true;
     preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     preference.addEventListener("change", interrupt);
     enhanced = true;
+    void tick().then(() => {
+      if (!mounted || !preview || revealed) return;
+      reveal = ScrollTrigger.create({
+        trigger: preview,
+        start: "top 86%",
+        once: true,
+        onEnter: () => {
+          if (revealed || preference.matches || !preview) return;
+          revealed = true;
+          const figure = preview.querySelector("[data-workflow]");
+          if (figure) drawWorkflow((timeline = gsap.timeline()), figure);
+        },
+      });
+    });
     return () => {
+      mounted = false;
       revision++;
+      reveal?.kill();
       interrupt();
       preference.removeEventListener("change", interrupt);
     };
@@ -34,43 +57,29 @@
 
   async function transform(mode: "project" | "view", direction: number) {
     const change = ++revision;
+    revealed = true;
+    reveal?.kill();
     interrupt();
     await tick();
     if (change !== revision || preference.matches || !preview) return;
     const heading = preview.querySelectorAll("[data-heading]");
     const treatment = preview.querySelector("[data-treatment]");
-    const pieces = preview.querySelectorAll("[data-piece]");
-    const connectors = preview.querySelectorAll("[data-connect]");
+    const figure = preview.querySelector("[data-workflow]");
     timeline = gsap.timeline({ defaults: { ease: "power3.out" } });
     if (mode === "project") {
       timeline.from(
         heading,
-        { y: 13 * direction, opacity: 0.55, duration: 0.36, stagger: 0.045 },
+        { y: 9 * direction, opacity: 0.72, duration: 0.3, stagger: 0.035 },
         0,
       );
     }
     if (treatment)
       timeline.from(
         treatment,
-        { y: 9 * direction, opacity: 0.48, duration: 0.37 },
+        { y: 6 * direction, opacity: 0.7, duration: 0.31 },
         0.035,
       );
-    if (pieces.length)
-      timeline.from(
-        pieces,
-        { y: 6, opacity: 0.45, duration: 0.28, stagger: { amount: 0.12 } },
-        0.075,
-      );
-    if (connectors.length) {
-      timeline
-        .set(connectors, { strokeDasharray: "1 1" }, 0)
-        .fromTo(
-          connectors,
-          { strokeDashoffset: 1 },
-          { strokeDashoffset: 0, duration: 0.28, stagger: { amount: 0.12 } },
-          0.1,
-        );
-    }
+    if (figure) drawWorkflow(timeline, figure, 0.09);
   }
 
   function select(index: number) {
@@ -161,7 +170,7 @@
         style:--sheet-accent={project.accent}
       >
         <p class="sr-only" aria-live="polite" aria-atomic="true">
-          {project.title}. {project.status}{project.views.length > 1 && view
+          {project.title} — {project.status}{project.views.length > 1 && view
             ? `. ${view.label} view.`
             : ""}
         </p>
@@ -181,6 +190,11 @@
             </div>
           </dl>
         </div>
+        {#if project.result}
+          <div class="preview-result" data-heading>
+            <ProjectResult result={project.result} />
+          </div>
+        {/if}
         {#if project.views.length > 1}
           <div
             class="view-switch"
@@ -201,37 +215,14 @@
         {/if}
         {#if view}
           <div id="archive-view" class="treatment" data-treatment>
-            {#if project.slug === "deepread" && view.kind === "engineering"}
-              <DeepReadSystem />
-              <p class="note diagram-note">{view.description}</p>
-            {:else if project.slug === "resora" && view.kind === "workflow"}
-              <h4>{view.label}</h4>
-              <ol
-                class="workflow"
-                role="list"
-                aria-label="QR attendance delivery sequence"
-              >
-                {#each ["Implement", "Delegate", "Review"] as stage, i}
-                  <li data-piece>
-                    <span aria-hidden="true">{folio(i)}</span>{stage}
-                  </li>
-                {/each}
-              </ol>
+            {#if view.kind === "product"}
+              <h4>Reading in V1</h4>
               <p class="note">{view.description}</p>
             {:else}
-              <h4>{view.kind === "product" ? "Reading in V1" : view.label}</h4>
-              <p class="note">{view.description}</p>
+              {#key project.slug}<WorkflowDiagram slug={project.slug} />{/key}
+              <p class="note diagram-note">{view.description}</p>
             {/if}
           </div>
-        {:else if project.vision}
-          <aside
-            class="vision"
-            data-treatment
-            aria-labelledby="archive-vision-heading"
-          >
-            <h4 id="archive-vision-heading">Product vision</h4>
-            <p>{project.vision}</p>
-          </aside>
         {/if}
         <div class="sheet-footer">
           <a
@@ -392,13 +383,8 @@
     min-inline-size: 0;
   }
   .sheet-heading {
-    padding: clamp(1rem, 3vw, 2.25rem);
-    background: color-mix(
-      in srgb,
-      var(--sheet-accent) 12%,
-      var(--color-canvas)
-    );
-    border-block-end: 2px solid var(--sheet-accent);
+    padding-block: 0.15rem clamp(0.6rem, 1.5vw, 1.1rem);
+    border-block-end: 1px solid var(--color-line);
   }
   .sheet-heading h3 {
     margin-block: 0.4rem 0.25rem;
@@ -455,8 +441,10 @@
   .view-switch button[aria-pressed="true"] {
     border-block-end-color: var(--sheet-accent);
   }
-  .treatment,
-  .vision {
+  .preview-result {
+    margin-block: 1.1rem 0.6rem;
+  }
+  .treatment {
     padding-block: 1rem 1.15rem;
   }
   h4 {
@@ -464,12 +452,6 @@
     font: 600 0.9rem/1.35 var(--font-display);
     margin-block-end: 0.48rem;
   }
-  .vision {
-    border-inline-start: 2px solid var(--sheet-accent);
-    padding-inline-start: 1rem;
-    margin-block: 0.35rem 0.9rem;
-  }
-  .vision p,
   .note {
     color: var(--color-muted);
     max-inline-size: 65ch;
@@ -479,47 +461,8 @@
   .diagram-note {
     margin-block-start: 0.65rem;
   }
-  .workflow {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    list-style: none;
-    gap: 0.52rem;
-    margin-block: 0.45rem 0.65rem;
-  }
-  .workflow li {
-    min-width: 0;
-    padding-block: 0.5rem;
-    border-block-start: 1px solid var(--color-line);
-    color: var(--color-ink);
-    font: 550 clamp(0.8rem, 1.9vw, 1.12rem)/1.15 var(--font-display);
-  }
-  .workflow li:not(:last-child)::after {
-    content: "";
-    float: inline-end;
-    width: 0.8rem;
-    height: 0.5rem;
-    margin: 0.3rem 0.35rem 0 0;
-    background: var(--sheet-accent);
-    clip-path: polygon(
-      0 38%,
-      65% 38%,
-      65% 0,
-      100% 50%,
-      65% 100%,
-      65% 62%,
-      0 62%
-    );
-  }
-  .workflow li span {
-    display: block;
-    margin-block-end: 0.35rem;
-    color: var(--sheet-accent);
-    font: 0.68rem/1.2 var(--font-detail);
-  }
   .sheet-footer {
-    margin-block-start: 0.1rem;
     padding-block: 0.25rem;
-    border-block-start: 1px solid var(--color-line);
   }
   .sheet-footer a {
     display: inline-flex;

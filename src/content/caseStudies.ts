@@ -2,120 +2,144 @@ import type { ProjectSlug } from "./projects";
 
 export type CaseStudy = {
   context: string;
+  introduction: string;
   milestone?: { label: string; value: string; date?: string };
+  stack?: readonly string[];
   sections: readonly {
     id: string;
     heading: string;
     paragraphs: readonly string[];
-    diagram?: "deepread-system";
-    points?: readonly string[];
+    workflow?: true;
+    showResult?: true;
   }[];
   links?: readonly { label: string; href: string }[];
 };
 
 export const caseStudies: Record<ProjectSlug, CaseStudy> = {
   resora: {
-    context: "Institutional dormitory operations · 12-person team",
+    context: "Institutional dormitory operations · 12-member team",
+    introduction:
+      "RESORA helps a dormitory coordinate events, record attendance, and share internal announcements. I lead development and connect the dormitory’s operating needs to the work we ship.",
     milestone: { label: "Period", value: "September 2026 – Present" },
+    stack: [
+      "Next.js",
+      "TypeScript",
+      "Express",
+      "tRPC",
+      "Drizzle",
+      "PostgreSQL",
+      "Better Auth",
+    ],
     sections: [
       {
         id: "requirements",
-        heading: "From operations to requirements",
+        heading: "Turning operating needs into requirements",
+        workflow: true,
         paragraphs: [
-          "I led the initial requirements work and coordinated development across a 12-person team. I continue to review changes against the dormitory’s operating needs.",
+          "I led initial requirement definition and continue to turn staff needs into work the team can deliver in small iterations. Using Agile practices, I coordinate technical decisions, review implementations, and contribute code when delivery calls for it.",
         ],
       },
       {
         id: "attendance",
-        heading: "Delivering QR attendance",
+        heading: "Delivery and handoff for QR attendance",
         paragraphs: [
-          "When a time-sensitive need arose, I implemented QR-based attendance myself. I handed further implementation to the team and reviewed their changes.",
-        ],
-        points: [
-          "Implement the initial workflow",
-          "Delegate further implementation",
-          "Review the team’s changes",
+          "I built the initial QR attendance workflow to meet a time-sensitive need. Once it was in place, I delegated ongoing development and reviewed the team’s changes.",
         ],
       },
       {
-        id: "delivery",
-        heading: "Improving a system in use",
+        id: "system",
+        heading: "Clear boundaries for a growing system",
         paragraphs: [
-          "I set up infrastructure and took part in deployments. The project has development and production environments, and I coordinate ongoing changes while the platform supports operations.",
+          "The backend separates identity, events, committee, attendance, and broadcast into modules. Next.js handles the web experience, while the Express/tRPC backend handles application operations; Drizzle connects the backend to PostgreSQL.",
+          "I provisioned VPS infrastructure, worked on Vercel deployments, and maintained separate development and production environments so the team could continue improving an operational product.",
         ],
+      },
+    ],
+    links: [
+      {
+        label: "Source code",
+        href: "https://github.com/Tel-U-Dormitory/resora",
+      },
+      {
+        label: "Architecture notes",
+        href: "https://github.com/Tel-U-Dormitory/resora/blob/main/docs/architecture.md",
       },
     ],
   },
   "alumni-attendance": {
     context:
       "University community-service collaboration for Pondok Pesantren Al-Falah, Nagreg",
+    introduction:
+      "Our team built a platform for organizers to manage alumni events and record attendance at the door. I contributed to the Next.js frontend and Laravel backend, with work spanning QR check-in, data modeling, access, and reporting.",
+    stack: ["Next.js", "Laravel", "Laravel Sanctum"],
     sections: [
       {
         id: "events",
-        heading: "Checking in at alumni events",
+        heading: "A dependable check-in at the door",
+        workflow: true,
         paragraphs: [
-          "The platform supports event organizers who need to record attendance and maintain alumni information. Its event workflow generates QR codes and scans them with a camera; the system validates check-ins and prevents duplicate records.",
+          "I built QR generation and scanning so organizers could record attendance during an event. The workflow checks the credential’s active period and expiration, verifies it belongs to the event, and prevents duplicate attendance.",
         ],
       },
       {
-        id: "collaboration",
-        heading: "Building as a team",
+        id: "records",
+        heading: "From scan to usable records",
         paragraphs: [
-          "I worked with university lecturers on the community-service project. We divided development by module across the frontend and backend.",
+          "I designed REST APIs and relational models for alumni, events, QR credentials, attendance, and reporting. I used Laravel Sanctum for authentication and role-based authorization to distinguish what administrators and alumni could do.",
+          "I automated attendance recaps and report filters so administrators could find records immediately instead of reconciling them by hand.",
         ],
-      },
-      {
-        id: "system",
-        heading: "How the application fits together",
-        paragraphs: [
-          "The Next.js frontend communicates with a Laravel REST API. The team built a progressive web app for mobile check-ins and added event management, alumni management, and account approval.",
-        ],
-      },
-    ],
-    links: [
-      {
-        label: "Frontend repository",
-        href: "https://github.com/ppalfalah/fe-presensi-event-alumni",
-      },
-      {
-        label: "Backend repository",
-        href: "https://github.com/ppalfalah/presensi-event-backend",
       },
     ],
   },
   deepread: {
     context: "Independent product design, engineering, and deployment",
+    introduction:
+      "I designed, built, and deployed DeepRead so students could find approachable open-access research and keep track of what they read. V1 supports paper search and filters, reading progress, bookmarks, and private notes.",
     milestone: {
       label: "V1 release",
       value: "24 July 2026",
       date: "2026-07-24",
     },
+    stack: [
+      "Next.js",
+      "Express",
+      "tRPC",
+      "Better Auth",
+      "PostgreSQL",
+      "Prisma",
+      "OpenAlex API",
+      "TypeScript",
+    ],
     sections: [
       {
-        id: "overview",
-        heading: "Finding a place to start",
+        id: "ingestion-performance",
+        heading: "Taking the wait out of ingestion",
+        showResult: true,
+        workflow: true,
         paragraphs: [
-          "I designed, built, and deployed the first release independently.",
-          "In V1, readers can search and filter papers, track reading progress, bookmark papers, and keep private notes.",
+          "Instead of writing one paper at a time, the pipeline saves up to eight independent papers concurrently. The cap controls the write workload; validation and classification are separate steps.",
         ],
       },
       {
         id: "system",
-        heading: "Behind the system",
-        diagram: "deepread-system",
+        heading: "Two paths through the system",
         paragraphs: [
-          "The browser uses a same-origin Next.js proxy to reach the Express/tRPC API, which accesses PostgreSQL through Prisma. Separately, admins trigger OpenAlex metadata ingestion. Incoming records are deduplicated, and low-quality or ambiguous records can be routed for review.",
+          "Reader requests reach the Express/tRPC API through the Next.js proxy and access PostgreSQL through Prisma. Separately, administrators trigger ingestion from OpenAlex. The pipeline validates metadata and open-access information, handles duplicates, saves papers, and logs the results.",
         ],
       },
       {
         id: "difficulty",
-        heading: "What the estimate can tell you",
+        heading: "An estimate readers can use",
         paragraphs: [
-          "V1 applies fixed rules to paper metadata to give readers a starting point for choosing a paper. The estimate describes the paper’s likely difficulty; it doesn’t measure a reader’s comprehension.",
+          "Fixed rules estimate difficulty from paper metadata. Incomplete or low-confidence records can be held for review before publication. The estimate helps readers choose a paper; it doesn’t measure their comprehension.",
         ],
       },
     ],
     links: [
+      {
+        label: "Live application",
+        href: "https://deepread-academic.vercel.app/",
+      },
       { label: "Source code", href: "https://github.com/solc1us/deepread" },
       {
         label: "V1 release record",
@@ -128,39 +152,46 @@ export const caseStudies: Record<ProjectSlug, CaseStudy> = {
     ],
   },
   solyn: {
-    context: "Independent product exploration",
+    context: "Independent product in development",
+    introduction:
+      "I’m building Solyn for people whose work is spread across several projects. It brings structured project notes and an AI conversation together so users can ask about their own work without repeatedly switching screens.",
     sections: [
       {
-        id: "problem",
-        heading: "When work loses its context",
+        id: "context",
+        heading: "Keep the conversation close to the work",
         paragraphs: [
-          "Solyn started with a familiar problem: tasks, project context, and deadlines can be scattered across places. I’m exploring whether a conversational interface can make it easier to organize responsibilities and recover relevant context without moving between several screens.",
+          "Users can organize project workspaces, keep structured notes, and return to saved conversations. The assistant can retrieve relevant notes, and a project-scoped conversation keeps that retrieval within the active project. Main Chat also lets users rename and delete past conversations.",
         ],
       },
       {
-        id: "direction",
-        heading: "Narrowing the problem",
+        id: "review",
+        heading: "A draft isn’t a saved note",
         paragraphs: [
-          "I’m focusing on one person’s workload: can the context from their projects help them decide what needs attention next?",
+          "I designed the workflow so the assistant proposes changes without writing to project notes on its own. A user can edit a draft, review where it belongs, and explicitly confirm before saving it.",
         ],
+        workflow: true,
       },
     ],
+    links: [{ label: "Source code", href: "https://github.com/solc1us/solyn" }],
   },
-  "fall-detection": {
-    context: "Collaborative research for a competition",
+  julpa: {
+    context: "Collaborative applied AI research",
+    introduction:
+      "JULPA is a proposed AI-assisted monitoring system for older adults, focused on fall detection and incident management.",
     sections: [
       {
-        id: "framing",
-        heading: "Framing the care problem",
+        id: "needs",
+        heading: "Start with the care workflow",
         paragraphs: [
-          "The project asks how fall detection technology could support elderly care. I look at what stakeholders need before the team chooses a technical approach.",
+          "My contribution begins with user-needs research and checking that the team is solving the right problem. I translate that work into requirements, help shape the product and system design, and contribute to engineering exploration and problem validation.",
         ],
       },
       {
-        id: "contribution",
-        heading: "From needs to a research direction",
+        id: "concept",
+        heading: "A core independent of its integrations",
+        workflow: true,
         paragraphs: [
-          "I translate research findings into requirements that guide what the team explores next.",
+          "The design keeps AI and incident management separate from the devices supplying video and the channels sending alerts. That lets us start with a webcam and web alerts without tying the software to one hardware vendor.",
         ],
       },
     ],

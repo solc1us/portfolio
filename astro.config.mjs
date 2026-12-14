@@ -10,6 +10,9 @@ import sitemap from '@astrojs/sitemap';
 // https://astro.build/config
 export default defineConfig({
   integrations: [svelte(), sitemap()],
+  redirects: {
+    '/work/fall-detection/': '/work/julpa/'
+  },
 
   vite: {
     plugins: [tailwindcss()]

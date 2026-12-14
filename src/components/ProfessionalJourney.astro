@@ -40,6 +40,7 @@ const ticks = Array.from(
         <li>
           <a
             href={`#experience-${index + 1}`}
+            data-journey-key={`experience-${index + 1}`}
             aria-label={`${trackLabel}: ${role}, ${period}`}
           >
             <span>{trackLabel}</span>
@@ -49,6 +50,7 @@ const ticks = Array.from(
               ))}
               <span
                 class:list={["duration", { ongoing: !end }]}
+                data-track-stroke
                 style={`--from:${scale(monthIndex(start))}%; --to:${end ? scale(monthIndex(end) + 1) : 100}%`}
               ></span>
             </span>
@@ -60,7 +62,12 @@ const ticks = Array.from(
   <ol class="journey-list" role="list">
     {experience.map(
       ({ period, role, organization, summary, projectSlug }, index) => (
-        <li id={`experience-${index + 1}`} tabindex="-1" class="journey-entry">
+        <li
+          id={`experience-${index + 1}`}
+          data-journey-key={`experience-${index + 1}`}
+          tabindex="-1"
+          class="journey-entry"
+        >
           <p class="period">{period}</p>
           <div>
             <h3>{role}</h3>
@@ -79,10 +86,50 @@ const ticks = Array.from(
   </ol>
 </section>
 
+<script>
+  const journey = document.querySelector<HTMLElement>("#experience");
+  if (journey) {
+    const linked = Array.from(
+      journey.querySelectorAll<HTMLElement>("[data-journey-key]"),
+    );
+    const update = () => {
+      const target = location.hash.slice(1);
+      const key =
+        (
+          journey.querySelector<HTMLElement>("[data-journey-key]:hover") ??
+          journey.querySelector<HTMLElement>("[data-journey-key]:focus-within")
+        )?.dataset.journeyKey ?? target;
+      for (const item of linked) {
+        item.classList.toggle("related", item.dataset.journeyKey === key);
+        if (item instanceof HTMLAnchorElement) {
+          if (target === item.dataset.journeyKey)
+            item.setAttribute("aria-current", "location");
+          else item.removeAttribute("aria-current");
+        }
+      }
+    };
+    const controller = new AbortController();
+    const options = { signal: controller.signal };
+    for (const event of ["pointerover", "pointerout", "focusin", "focusout"]) {
+      journey.addEventListener(event, () => queueMicrotask(update), options);
+    }
+    window.addEventListener("hashchange", update, options);
+    window.addEventListener("pageshow", update, options);
+    window.addEventListener(
+      "pagehide",
+      (event) => {
+        if (!event.persisted) controller.abort();
+      },
+      options,
+    );
+    update();
+  }
+</script>
+
 <style>
   .journey {
     border-block-start: 1px solid var(--color-line);
-    padding-block: clamp(1.75rem, 4vw, 3.5rem) var(--section-space);
+    padding-block: clamp(2rem, 4vw, 4rem) clamp(2.2rem, 5vw, 4.75rem);
   }
   .journey-heading {
     display: grid;
@@ -137,7 +184,9 @@ const ticks = Array.from(
     text-decoration: none;
   }
   .track a:hover,
-  .track a:focus-visible {
+  .track a:focus-visible,
+  .track a.related,
+  .track a[aria-current] {
     color: var(--color-accent);
     background: color-mix(
       in srgb,
@@ -171,14 +220,21 @@ const ticks = Array.from(
     border-inline-start: 6px solid var(--color-accent);
   }
   .track a:hover .duration,
-  .track a:focus-visible .duration {
+  .track a:focus-visible .duration,
+  .track a.related .duration {
     background: var(--color-ink);
   }
   .journey-list {
     border-block-end: 1px solid var(--color-line);
   }
-  .journey-entry:target {
+  .journey-entry:target,
+  .journey-entry.related {
     border-block-start-color: var(--color-accent);
+    background: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--color-accent) 8%, var(--color-canvas)),
+      transparent 80%
+    );
   }
   .journey-entry {
     display: grid;

@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Version | 0.2 |
-| Status | P4 functional baseline approved; P5.1 visual review is a separate gate |
+| Status | P5.1 approved; P5.2 owner review gates release |
 | Owner | Jeremy Marcelino |
 | Product | Personal portfolio website |
 | Internal creative concept | Living Studio — Software as Architecture |
@@ -42,7 +42,7 @@ A visitor should be able to identify the owner, professional role, work, and con
 
 ### In scope
 
-- English identity, introduction, and technical interests.
+- English identity, About Me, and technical interests.
 - Custom editorial visual identity and architectural signature hero.
 - One My Projects collection with five projects, without public flagship/featured/research tiers.
 - Interactive work index and project-specific previews, with deeper technical/research evidence when useful.
@@ -59,19 +59,19 @@ Authentication, database, CMS, server-side contact processing, blog, multilingua
 
 | Route | Purpose |
 |---|---|
-| `/` | Main portfolio experience; direct section links `#work`, `#practice`, `#experience`, `#contact` |
+| `/` | Main portfolio experience; direct section links `#about`, `#work`, `#practice`, `#experience`, `#contact` |
 | `/work/resora/` | RESORA case study |
 | `/work/alumni-attendance/` | Alumni Event & Attendance System case study |
 | `/work/deepread/` | DeepRead case study |
 | `/work/solyn/` | Solyn development and product vision |
-| `/work/fall-detection/` | Research / competition case study |
+| `/work/julpa/` | JULPA research and design case study; legacy `/work/fall-detection/` redirects here |
 | `/resume.pdf` | Optional, only once an approved PDF is supplied |
 
 Navigation is hybrid: continuous main experience plus independent project pages. This is the working design decision, not a requirement for a separate mode or duplicate website. No `/work/` archive is required at launch. The public navigation uses clear labels rather than internal concept names.
 
 ## 4. Content inventory and priority
 
-Default order: RESORA, Alumni Attendance, DeepRead, Solyn, Fall Detection. All appear within the same work collection. RESORA leads by default because it demonstrates live product delivery and leadership; Alumni Attendance demonstrates software used at real events; DeepRead demonstrates independent end-to-end development. Solyn and Fall Detection show ongoing exploration and research. Ordering and editorial depth convey importance, not badges or arbitrary size differences.
+Default order: RESORA, Alumni Attendance, DeepRead, Solyn, JULPA. All appear within the same work collection. RESORA leads by default because it demonstrates live product delivery and leadership; Alumni Attendance demonstrates software used at real events; DeepRead demonstrates independent end-to-end development. Solyn highlights unreleased development; JULPA shows ongoing research and design. Ordering and editorial depth convey importance, not badges or arbitrary size differences.
 
 See `CONTENT.md` for copy, facts, evidence, and outstanding inputs. No unsupported metrics, invented screenshots, or misleading claims. Project status must be visible near each project summary. Any planned capability must be labeled accordingly.
 
@@ -120,6 +120,6 @@ The initial release is acceptable when the professional identity and all five pr
 
 ## 9. Roadmap and decision ownership
 
-Use `ROADMAP.md` as the only detailed phase plan. P4 is the approved functional baseline. P5.1 refines the visual direction while preserving the hero geometry, formation, and fonts; owner visual review gates P5.2. Final publication has a separate release gate.
+Use `ROADMAP.md` as the only detailed phase plan. P5.1 is approved. P5.2 uses that visual baseline to refine content and prepare for approved media; owner review gates P6. Final publication requires separate authorization.
 
-`DESIGN.md` defines visual direction; `INTERACTIONS.md` defines behavior; `CONTENT.md` owns factual content; `TECHNICAL.md` owns architecture; `AGENTS.md` governs agent work. Pending owner decisions include optional photo, contact/resume details, domain, assets, and individual contribution details noted in `CONTENT.md`. Do not infer these from prototype approval.
+`DESIGN.md` defines visual direction; `INTERACTIONS.md` defines behavior; `CONTENT.md` owns factual content; `TECHNICAL.md` owns architecture; `AGENTS.md` governs agent work. Pending owner inputs include approved media, the Alumni HKI evidence and accessible source links, domain, and optional LinkedIn and résumé details, as noted in `CONTENT.md`. Do not infer these from prototype approval.

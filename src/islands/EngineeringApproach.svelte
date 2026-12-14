@@ -1,111 +1,131 @@
 <script lang="ts">
   import { onMount, tick } from "svelte";
   import { gsap } from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+  import LayerDrawing from "../components/LayerDrawing.svelte";
+  import { observeWorkers } from "../scripts/workerMotion";
   import type { engineeringStages } from "../content/profile";
 
   let { stages }: { stages: typeof engineeringStages } = $props();
   let ready = $state(false);
   let active = $state(0);
-  let detail = $state<HTMLElement>();
-  let motion: gsap.core.Timeline | undefined;
-  let preference: MediaQueryList;
-  let revision = 0;
-
-  function reset() {
-    revision++;
-    motion?.revert();
-    motion = undefined;
-  }
+  let stack = $state<HTMLElement>();
+  let workers: ReturnType<typeof observeWorkers> | undefined;
+  let visualOrder = $derived(
+    stages.map((stage, index) => ({ stage, index })).reverse(),
+  );
 
   onMount(() => {
-    preference = matchMedia("(prefers-reduced-motion: reduce)");
-    preference.addEventListener("change", reset);
+    gsap.registerPlugin(ScrollTrigger);
+    const media = gsap.matchMedia();
+    let mounted = true;
+    let assembled = false;
     ready = true;
+    void tick().then(() => {
+      if (!mounted || !stack) return;
+      const drawing = stack;
+      workers = observeWorkers(
+        drawing.closest<HTMLElement>("#practice") ?? drawing,
+        drawing,
+      );
+      media.add("(prefers-reduced-motion: no-preference)", () => {
+        if (assembled) return;
+        let construction: gsap.core.Timeline | undefined;
+        const trigger = ScrollTrigger.create({
+          trigger: drawing,
+          start: "top 82%",
+          once: true,
+          onEnter() {
+            assembled = true;
+            const plates = Array.from(
+              drawing.querySelectorAll("[data-layer-build]"),
+            ).reverse();
+            const scenes = Array.from(
+              drawing.querySelectorAll("[data-layer-scene]"),
+            ).reverse();
+            construction = gsap.timeline({ defaults: { ease: "power3.out" } });
+            construction.from(
+              plates,
+              { y: 18, opacity: 0.48, duration: 0.43, stagger: 0.085 },
+              0,
+            );
+            construction.from(
+              scenes,
+              { opacity: 0.24, duration: 0.34, stagger: 0.07 },
+              0.22,
+            );
+          },
+        });
+        return () => {
+          trigger.kill();
+          construction?.revert();
+        };
+      });
+    });
+    function stop() {
+      mounted = false;
+      media.revert();
+      workers?.stop();
+      workers = undefined;
+    }
+    function onPageHide(event: PageTransitionEvent) {
+      if (!event.persisted) stop();
+    }
+    window.addEventListener("pagehide", onPageHide);
     return () => {
-      ready = false;
-      reset();
-      preference.removeEventListener("change", reset);
+      window.removeEventListener("pagehide", onPageHide);
+      stop();
     };
   });
 
-  async function select(index: number, event: MouseEvent) {
+  async function select(index: number) {
     if (index === active) return;
-    const plane = (event.currentTarget as HTMLButtonElement).querySelector(
-      ".plane",
-    );
-    reset();
-    const change = revision;
     active = index;
     await tick();
-    if (change !== revision || preference.matches || !plane || !detail) return;
-    motion = gsap.timeline({ defaults: { ease: "power3.out" } });
-    motion
-      .from(plane, { x: -14, duration: 0.42 }, 0)
-      .from(detail, { y: 7, opacity: 0.62, duration: 0.3 }, 0.04);
+    workers?.focusScene();
   }
 </script>
 
-{#snippet drawing(index: number)}
-  <svg class="plane" viewBox="0 0 340 80" fill="none" aria-hidden="true">
-    <path class="edge" d="M8 52 79 72 331 32v7L79 79 8 59Z" />
-    <path class="top" d="M8 52 260 12 331 32 79 72Z" />
-    {#if index === 0}
-      <path
-        class="seam"
-        d="m43 52 222-35m-194 46 222-35m-174 31-54-16m116 6-54-16m115 6-54-16"
-      />
-    {:else if index === 1}
-      <path
-        class="seam"
-        d="m45 52 62-10 35 10-62 10Zm83-14 76-12 35 10-76 12Zm90-15 43-7 42 12-43 7Z"
-      />
-    {:else if index === 2}
-      <path
-        class="seam"
-        d="m54 51 71-11 32 9 100-16m-105 7 45-7 32 8 61-10M98 62l67-11"
-      />
-      <circle cx="54" cy="51" r="3" /><circle cx="257" cy="33" r="3" /><circle
-        cx="290"
-        cy="31"
-        r="3"
-      />
-    {:else}
-      <path class="seam" d="m44 52 217-34 41 12L85 64Zm192-25 13 4 22-8" />
-    {/if}
-  </svg>
+{#snippet plate(index: number)}
+  <span class="plate">
+    <span data-layer-build><LayerDrawing {index} /></span>
+  </span>
 {/snippet}
 
 <div class="assembly" class:ready>
   <div
     class="stack"
+    bind:this={stack}
     role={ready ? "group" : undefined}
     aria-label={ready ? "Work layers" : undefined}
   >
-    {#each stages as stage, index (stage.id)}
+    {#each visualOrder as { stage, index } (stage.id)}
       {#if ready}
         <button
           class="layer"
           type="button"
+          data-layer={stage.id}
           aria-pressed={active === index}
           aria-controls="layer-detail"
-          onclick={(event) => select(index, event)}
+          onclick={() => select(index)}
         >
-          {@render drawing(index)}
-          <span>{stage.title}</span>
+          {@render plate(index)}<span class="label">{stage.title}</span>
         </button>
       {:else}
-        <div class="layer static" aria-hidden="true">
-          {@render drawing(index)}<span>{stage.title}</span>
+        <div
+          class="layer static"
+          aria-hidden="true"
+          class:foundation={index === 0}
+        >
+          {@render plate(index)}<span class="label">{stage.title}</span>
         </div>
       {/if}
     {/each}
   </div>
   {#if ready}
     <div id="layer-detail" class="detail" aria-live="polite" aria-atomic="true">
-      <div bind:this={detail}>
-        <h4>{stages[active].title}</h4>
-        <p>{stages[active].description}</p>
-      </div>
+      <h4>{stages[active].title}</h4>
+      <p>{stages[active].description}</p>
     </div>
   {:else}
     <dl class="detail">
@@ -122,87 +142,78 @@
 <style>
   .assembly {
     display: grid;
-    gap: 1.45rem 2rem;
+    gap: 1.3rem clamp(1.3rem, 3vw, 2.25rem);
     align-items: center;
     min-inline-size: 0;
   }
   .stack {
+    --extension: clamp(0.9rem, 2.4vw, 2.1rem);
     position: relative;
     isolation: isolate;
-    padding-block: 0.4rem;
+    padding-inline-start: var(--extension);
   }
   .stack::before {
     content: "";
     position: absolute;
-    inset: 8% 33% 8% 14%;
+    inset: 12% 31% 8% 22%;
     border-inline: 1px dashed var(--color-architectural);
     z-index: -1;
   }
   .layer {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(6rem, 24%);
+    grid-template-columns: minmax(0, 1fr) minmax(5.75rem, 21%);
     align-items: center;
-    gap: clamp(0.5rem, 2vw, 1.25rem);
+    gap: clamp(0.15rem, 1.5vw, 0.85rem);
     inline-size: 100%;
     min-block-size: 3rem;
     color: var(--color-muted);
     text-align: start;
-    font: 550 clamp(0.94rem, 1.6vw, 1.2rem)/1.2 var(--font-display);
+    font: 550 clamp(0.87rem, 1.4vw, 1.13rem)/1.2 var(--font-display);
   }
   button.layer {
     cursor: pointer;
     touch-action: manipulation;
   }
-  .layer span {
+  .label {
     display: flex;
-    gap: 0.5rem;
     align-items: center;
+    gap: 0.38rem;
   }
-  .layer span::before {
+  .label::before {
     content: "";
-    inline-size: 0.55em;
+    inline-size: 0.45em;
+    flex: none;
     border-block-start: 1px solid currentColor;
   }
+  .plate,
+  .plate > span {
+    display: block;
+    min-inline-size: 0;
+  }
+  .plate {
+    transition: translate var(--motion-standard) var(--motion-ease);
+  }
   .layer:hover,
-  .layer[aria-pressed="true"] {
+  .layer[aria-pressed="true"],
+  .foundation {
     color: var(--color-ink);
   }
-  .plane {
-    display: block;
-    width: 100%;
-    overflow: visible;
-  }
-  .edge,
-  .top {
-    fill: var(--color-surface);
-    stroke: var(--color-architectural);
-  }
-  .edge {
-    fill: var(--color-canvas);
-  }
-  .seam {
-    stroke: var(--color-accent-strong);
-    opacity: 0.6;
-  }
-  circle {
-    fill: var(--color-accent-strong);
-  }
-  .layer[aria-pressed="true"] .plane {
-    translate: 0.4rem 0;
-  }
-  .layer[aria-pressed="true"] .top {
-    fill: color-mix(
+  .layer[aria-pressed="true"],
+  .foundation {
+    --layer-top: color-mix(
       in srgb,
-      var(--color-accent-strong) 35%,
+      var(--color-accent-strong) 38%,
       var(--color-surface)
     );
-    stroke: var(--color-accent);
+    --layer-line: var(--color-accent);
+    --layer-seam: var(--color-ink);
   }
-  .layer[aria-pressed="true"] .seam {
-    stroke: var(--color-ink);
-    opacity: 1;
+  .layer[aria-pressed="true"] .plate,
+  .foundation .plate {
+    translate: calc(-1 * var(--extension)) 0;
   }
-  .layer[aria-pressed="true"] span::before {
+  .layer[aria-pressed="true"] .label::before,
+  .foundation .label::before {
     border-block-start-width: 3px;
     color: var(--color-accent);
   }
@@ -211,7 +222,7 @@
     padding-inline-start: 1.1rem;
   }
   .ready .detail {
-    min-block-size: 8.4rem;
+    min-block-size: 7rem;
   }
   h4,
   dt {
@@ -227,9 +238,9 @@
   dl > div + div {
     margin-block-start: 1rem;
   }
-  @media (min-width: 58rem) {
+  @media (min-width: 61rem) {
     .assembly {
-      grid-template-columns: minmax(0, 2.2fr) minmax(12rem, 1fr);
+      grid-template-columns: minmax(0, 2.5fr) minmax(10rem, 1fr);
     }
   }
 </style>

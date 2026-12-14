@@ -6,9 +6,16 @@ export const profile = {
   tagline: "Building software with a product mindset.",
 } as const;
 
-export const contactLinks: readonly { label: string; href: string }[] = [
-  { label: "GitHub", href: "https://github.com/solc1us" },
-];
+export const about = [
+  "I'm a Software Engineering student at Telkom University with a focus on full-stack development and product engineering.",
+  "My experience spans independent products, collaborative software development, and technical project management. I'm particularly interested in turning real-world problems into well-designed, maintainable software.",
+] as const;
+
+export const contact = {
+  email: "jeremimarcelino.jm@gmail.com",
+  github: "https://github.com/solc1us",
+  discord: "solc1us",
+} as const;
 
 export const engineeringStages = [
   {

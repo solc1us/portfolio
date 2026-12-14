@@ -1,0 +1,148 @@
+---
+import { contact } from "../content/profile";
+---
+
+<section
+  id="contact"
+  class="contact editorial-grid"
+  aria-labelledby="contact-heading"
+>
+  <h2 id="contact-heading">Contact</h2>
+  <div class="closing-content">
+    <a class="email" href={`mailto:${contact.email}`}>
+      {contact.email}
+    </a>
+    <div class="closing-rule" data-contact-rule aria-hidden="true"></div>
+    <dl class="channels" data-contact-channels>
+      <div>
+        <dt>GitHub</dt>
+        <dd>
+          <a href={contact.github}>View GitHub profile</a>
+        </dd>
+      </div>
+      <div>
+        <dt>Discord</dt>
+        <dd>
+          <span id="discord-username">{contact.discord}</span>
+          <button
+            type="button"
+            id="copy-discord"
+            aria-label="Copy Discord username"
+            hidden
+          >
+            Copy
+          </button>
+        </dd>
+      </div>
+    </dl>
+    <p id="copy-feedback" class="feedback" role="status"></p>
+  </div>
+</section>
+
+<script>
+  const username = document.querySelector("#discord-username");
+  const button = document.querySelector<HTMLButtonElement>("#copy-discord");
+  const feedback = document.querySelector("#copy-feedback");
+
+  if (username && button && feedback && navigator.clipboard?.writeText) {
+    button.hidden = false;
+    let pending = false;
+    button.addEventListener("click", async () => {
+      if (pending) return;
+      pending = true;
+      feedback.textContent = "";
+      try {
+        await navigator.clipboard.writeText(username.textContent ?? "");
+        feedback.textContent = "Discord username copied.";
+      } catch {
+        feedback.textContent =
+          "Couldn’t copy. Select and copy the username manually.";
+      } finally {
+        pending = false;
+      }
+    });
+  }
+</script>
+
+<style>
+  .contact {
+    align-items: start;
+    padding-block: clamp(2.9rem, 7vw, 7.25rem) clamp(3.25rem, 10vw, 9rem);
+  }
+  h2 {
+    font-size: clamp(2.15rem, 4.5vw, 4.25rem);
+    font-weight: 550;
+    line-height: 1;
+    letter-spacing: -0.055em;
+  }
+  .closing-content {
+    min-inline-size: 0;
+  }
+  dt {
+    color: var(--color-muted);
+    font: 0.875rem/1.4 var(--font-detail);
+  }
+  .email {
+    display: inline-block;
+    max-inline-size: 100%;
+    padding-block: 0.25rem 0.45rem;
+    font: 550 clamp(1.2rem, 3.3vw, 2.8rem)/1.3 var(--font-display);
+    letter-spacing: -0.035em;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+    color: var(--color-accent);
+    overflow-wrap: anywhere;
+  }
+  .email:hover {
+    color: var(--color-ink);
+  }
+  .closing-rule {
+    height: 1px;
+    margin-block: 1.15rem 1.1rem;
+    background: linear-gradient(
+      90deg,
+      var(--color-accent-strong),
+      var(--color-line) 65%,
+      transparent
+    );
+  }
+  .channels {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem clamp(2rem, 6vw, 5rem);
+  }
+  dd {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0 0.7rem;
+    min-block-size: 2.75rem;
+  }
+  dd a,
+  button {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+  }
+  button {
+    justify-content: center;
+    min-inline-size: 3rem;
+    color: var(--color-accent);
+    background: var(--color-surface);
+    font-size: 0.875rem;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: color var(--motion-micro) var(--motion-ease);
+  }
+  button:hover {
+    color: var(--color-ink);
+  }
+  button[hidden] {
+    display: none;
+  }
+  .feedback {
+    min-block-size: 1.5em;
+    color: var(--color-muted);
+    font-size: 0.875rem;
+  }
+</style>

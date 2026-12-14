@@ -93,13 +93,7 @@ const [firstName, ...lastName] = profile.name.split(" ");
   <div class="identity">
     <p class="profession">{profile.title}</p>
     <h1 id="name">
-      <span>{firstName}</span>{" "}
-      <span>
-        {lastName.join(" ")}
-        <span class="point" aria-hidden="true">
-          .
-        </span>
-      </span>
+      <span>{firstName}</span> <span>{lastName.join(" ")}</span>
     </h1>
     <p class="positioning">{profile.tagline}</p>
     <a class="work-link" href="#work">
@@ -494,9 +488,6 @@ const [firstName, ...lastName] = profile.name.split(" ");
   }
   h1 > span {
     display: block;
-  }
-  .point {
-    color: var(--color-accent);
   }
   .positioning {
     margin-block-start: 1.6rem;
